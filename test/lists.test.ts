@@ -9,3 +9,8 @@ test("UK and EU names are found with dots, case and accents changed", async () =
   for (const q of ["radic miroslav", "PALEA DOO", "ivan testovic", "Velinvestment d o o"]) expect((await c.lookup(q)).length).toBeGreaterThan(0); });
 test("a reply names every list it read", async () => {
   const c = sanctionsCheck([...uk, ...eu], "test"); expect(c.source).toBe("UK Sanctions List, EU Financial Sanctions"); expect((await withAlibi(c, "PALEA DOO")).status).not.toBe("clear"); });
+import { staleLists, oldest } from "../src/lists.js";
+const now = Date.parse("2026-12-27T12:00:00Z"), meta = { "a.csv": { fetched_at: "2026-12-27T06:00:00Z", last_modified: "Fri, 18 Dec 2026 16:32:31 GMT" }, "b.xml": { fetched_at: "2026-12-24T06:00:00Z", last_modified: "Wed, 16 Dec 2026 17:00:58 GMT" } };
+test("a list is in date for 72 hours after its last good download", () => { expect(staleLists(meta, ["a.csv"], now)).toEqual([]); expect(staleLists(meta, ["b.xml"], now)).toEqual(["b.xml was last downloaded 78 hours ago"]); });
+test("a list that was never downloaded counts as down", () => expect(staleLists(meta, ["c.csv"], now)).toEqual(["c.csv was never downloaded"]));
+test("the source date is the oldest list", () => { expect(oldest(meta, ["a.csv", "b.xml"])).toBe("Wed, 16 Dec 2026 17:00:58 GMT"); expect(oldest(meta, ["a.csv", "c.csv"])).toBeNull(); });
