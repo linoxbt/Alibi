@@ -33,8 +33,39 @@ export function loadUn(dir: string): Entry[] {
     for (const a of x.ENTITY_ALIAS ?? []) if (s(a.ALIAS_NAME)) out.push({ id: s(x.REFERENCE_NUMBER), name: s(a.ALIAS_NAME), list: "UN Security Council", person: false, alias: true }); }
   return out;
 }
+/** UK FCDO list. Line 1 is the report date, headers are on line 2. Given names sit in Name 1 to 5, the surname or entity name in Name 6.
+ *  Each designation repeats once per address, so rows are deduplicated. */
+export function loadUk(dir: string): Entry[] {
+  const [h, ...rows] = csv(readFileSync(`${dir}/uk.csv`, "utf8")), col = (n: string) => { const i = h.indexOf(n); if (i < 0) throw new Error(`UK list has no "${n}" column`); return i; };
+  const id = col("Unique ID"), type = col("Name type"), kind = col("Designation Type"), parts = [1, 2, 3, 4, 5, 6].map(i => col(`Name ${i}`));
+  const out: Entry[] = [], seen = new Set<string>();
+  for (const r of rows) { const name = parts.map(i => r[i]).filter(Boolean).join(" ").replace(/\s+/g, " ").trim(); if (!name) continue;
+    const alias = r[type].toLowerCase() !== "primary name", k = `${r[id]}|${name}|${alias}`; if (seen.has(k)) continue; seen.add(k);
+    out.push({ id: r[id], name, list: "UK Sanctions List", person: r[kind] === "Individual", alias }); }
+  return out;
+}
+/** EU consolidated financial sanctions list. Names are in `wholeName`; the first Latin-script name of each entity counts as its primary name. */
+export function loadEu(dir: string): Entry[] {
+  const d = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "", isArray: n => ["sanctionEntity", "nameAlias"].includes(n) }).parse(readFileSync(`${dir}/eu.xml`, "utf8"));
+  const out: Entry[] = [];
+  for (const x of d.export?.sanctionEntity ?? []) {
+    const id = String(x.euReferenceNumber || x.logicalId), person = x.subjectType?.code === "person";
+    type A = { wholeName?: unknown; lastName?: unknown; nameLanguage?: unknown };
+    const clean = (a: A) => String(a.wholeName ?? "").replace(/\s+/g, " ").trim(), latin = (n: string) => /^[\p{Script=Latin}\p{N}\p{P}\p{S}\p{Zs}\p{M}]+$/u.test(n);
+    const all: A[] = (x.nameAlias ?? []).filter((a: A) => clean(a)), names = [...new Set(all.map(clean))];
+    // The file has no primary flag. Prefer an untagged or English Latin name; for a person, one with a surname field.
+    const plain = (a: A) => ["", "EN"].includes(String(a.nameLanguage ?? "")) && latin(clean(a));
+    const pick = all.find(a => plain(a) && (!person || String(a.lastName ?? "").trim())) ?? all.find(plain) ?? all.find(a => latin(clean(a))) ?? all[0];
+    const primary = pick ? clean(pick) : "";
+    for (const name of names) out.push({ id, name, list: "EU Financial Sanctions", person, alias: name !== primary });
+  }
+  return out;
+}
+/** Every list the miner reads, by file name, with the label used in replies. */
+export const LISTS = [["sdn.csv", "US OFAC SDN"], ["cons_prim.csv", "US OFAC non-SDN"], ["consolidated.xml", "UN Security Council"], ["uk.csv", "UK Sanctions List"], ["eu.xml", "EU Financial Sanctions"]] as const;
+export const loadAll = (dir: string) => [...loadOfac(dir), ...loadUn(dir), ...loadUk(dir), ...loadEu(dir)];
 
-const SYL = ["qui", "ven", "tor", "bex", "lum", "dra", "fen", "mox", "pel", "zir", "hob", "wex", "tam", "gri"];
+const SYL =["qui", "ven", "tor", "bex", "lum", "dra", "fen", "mox", "pel", "zir", "hob", "wex", "tam", "gri"];
 export function sanctionsCheck(entries: Entry[], asOf: string, normaliser: (s: string) => string = key, fuzzy = true): Check<string, Hit> {
   const exact = new Map<string, Entry[]>(), tok = new Map<string, Set<number>>();
   const keys = entries.map(e => normaliser(e.name));
@@ -43,7 +74,7 @@ export function sanctionsCheck(entries: Entry[], asOf: string, normaliser: (s: s
   const primary = entries.filter(e => !e.alias && e.name.length > 5).map(e => ({ ...e, k: key(e.name), last: norm(e.name).at(-1) ?? "" }));
   const hit = (e: Entry, score: number): Hit => ({ list: e.list, listed_name: e.name, entry_id: e.id, score: +score.toFixed(3) });
   return {
-    source: "US, UN sanctions lists", asOf: async () => asOf,
+    source: [...new Set(entries.map(e => e.list))].join(", "), asOf: async () => asOf,
     async lookup(q) {
       const k = normaliser(q); if (!k) return [];
       const ex = exact.get(k) ?? (fuzzy ? exact.get(squash(q)) ?? exact.get(squash(swap(q))) : undefined); if (ex) return ex.slice(0, 10).map(e => hit(e, 1));
