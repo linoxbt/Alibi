@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { withAlibi } from "../src/alibi.js"; import { loadOfac, loadUn, sanctionsCheck } from "../src/miners/sanctions.js"; import { key, fold } from "../src/names.js";
-const E = [...loadOfac("data"), ...loadUn("data")]; console.log("entries", E.length, "US", E.filter(e => e.list.startsWith("US")).length, "UN", E.filter(e => e.list.startsWith("UN")).length);
+import { withAlibi } from "../src/alibi.js"; import { loadAll, sanctionsCheck } from "../src/miners/sanctions.js"; import { key, fold } from "../src/names.js";
+const E = loadAll("data"); console.log("entries", E.length, ...["US", "UN", "UK", "EU"].flatMap(p => [p, E.filter(e => e.list.startsWith(p)).length]));
 const good = sanctionsCheck(E, "2026-12-17"); const bad = sanctionsCheck(E, "2026-12-17", s => fold(s).trim(), false);
 const t = Date.now();
 for (const q of ["MERIDEIS D.O.O.", "MERIDEIS DOO", "palea doo", "Velinvestment d. o. o.", "ROBNA KUCA METAL DOO", "Quillfern Bakery Supplies Ltd", "Quillan Fernsby"]) {
@@ -15,4 +15,6 @@ console.log("US-listed companies", uniq.length, "found", f, "clear", cl, "cannot
 // every primary entry restyled five ways
 const P = E.filter(e => !e.alias && e.name.length > 5); const ways: Record<string, (s: string) => string> = {
   as_listed: s => s, no_dots: s => s.replace(/\./g, ""), lower: s => s.toLowerCase(), no_accents_commas: s => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/,/g, " "), reversed: s => s.split(/[\s,]+/).reverse().join(" ") };
-for (const [n, w] of Object.entries(ways)) { let m = 0; const mm: string[] = []; for (const e of P) if (!(await good.lookup(w(e.name))).length) { m++; mm.push(e.name); } console.log("recall", n, P.length - m, "/", P.length, mm.slice(0, 12)); }
+for (const [n, w] of Object.entries(ways)) { let m = 0; const mm: string[] = [], per = new Map<string, [number, number]>();
+  for (const e of P) { const p = e.list.slice(0, 2), c = per.get(p) ?? [0, 0]; c[1]++; if ((await good.lookup(w(e.name))).length) c[0]++; else { m++; mm.push(e.name); } per.set(p, c); }
+  console.log("recall", n, P.length - m, "/", P.length, [...per].map(([p, [a, b]]) => `${p} ${a}/${b}`).join(", "), mm.slice(0, 12)); }

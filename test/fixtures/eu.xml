@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<export xmlns="http://eu.europa.ec/fpi/fsd/export" generationDate="2026-12-16T17:36:34.526+01:00">
+  <sanctionEntity euReferenceNumber="EU.1.1" logicalId="1">
+    <subjectType code="person" classificationCode="P"/>
+    <nameAlias firstName="" lastName="" wholeName="Abu Test" nameLanguage="" strong="true"/>
+    <nameAlias firstName="Ivan" lastName="Testović" wholeName="Ivan Testović" nameLanguage="" strong="true"/>
+    <nameAlias firstName="Иван" lastName="Тестович" wholeName="Иван Тестович" nameLanguage="RU" strong="true"/>
+  </sanctionEntity>
+  <sanctionEntity euReferenceNumber="EU.2.2" logicalId="2">
+    <subjectType code="enterprise" classificationCode="E"/>
+    <nameAlias wholeName="VELINVESTMENT D.O.O." nameLanguage=""/>
+  </sanctionEntity>
+</export>
