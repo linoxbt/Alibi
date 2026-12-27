@@ -24,7 +24,7 @@
   "allows_paid_use": false,
   "limits": "none stated",
   "credit": "United Nations",
-  "note": "No licence specific to the list was found. The general UN terms allow download for personal, non-commercial use only, with no right to redistribute or build derivative works. Written permission needed for paid use. Open question for the human."
+  "note": "No licence specific to the list was found. The general UN terms allow download for personal, non-commercial use only, with no right to redistribute or build derivative works. Written permission needed for paid use. Open question for the human. Decision on 27 December 2026: keep it while running on the testnet, and ask the UN for permission at sc-sanctionslists@un.org, copying permissions@un.org. Request not sent yet."
  },
  {
   "source": "UK Sanctions List (FCDO)",
