@@ -1,6 +1,6 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 0 of 22 checks live on Telegraph. 0 of 9 targets met. Updated not yet.
+**Every "clear" needs an alibi.** 0 of 22 checks live on Telegraph. 2 of 9 targets met. Updated 27 December 2026.
 
 ## Score
 
@@ -9,8 +9,8 @@
 | Miners past the network's entry test | not measured | 18 or more | - | - |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
-| Broken matcher refused to clear | not measured | every run | - | - |
-| Ordinary companies refused by mistake | not measured | under 0.5% | - | - |
+| Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
+| Ordinary companies refused by mistake | 0 of 7,940 | under 0.5% | pass | [proof](evidence/quality/sanctions.json) |
 | Uptime since launch, checked every 5 minutes | not measured | 99.5% | - | - |
 | Slowest miner, 95th percentile | not measured | under 5 s | - | - |
 | Distinct questions asked through Telegraph MCP | not measured | 3 or more, on 2 dates | - | - |
@@ -44,7 +44,10 @@
 
 ## Points lost
 
-- Nothing measured yet.
+- Misses 23 of 35,000 listed names when the word order is fully reversed, mostly Latin American company names such as "S.A.DE C.V.".
+- An ordinary US-listed company named Sun matches a ship called SUN on the UK list, and Carvana Co. matches a listed "Carvana Company". Both are name matches, not proof of identity.
+- The UN list's terms allow personal, non-commercial use only. Permission for paid use has not been asked for yet.
+- Only the sanctions miner is built. No miner is registered yet.
 
 ## Check the score yourself
 

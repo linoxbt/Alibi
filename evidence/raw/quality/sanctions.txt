@@ -1,0 +1,36 @@
+entries 94491 US 40366 UN 3778 UK 15960 EU 34387
+MERIDEIS D.O.O.                  found         3/3 dud true MERIDEIS D.O.O. 3ms
+MERIDEIS DOO                     found         3/3 dud true MERIDEIS D.O.O. 2ms
+palea doo                        found         3/3 dud true PALEA D.O.O. 0ms
+Velinvestment d. o. o.           found         3/3 dud true VELINVESTMENT D.O.O. 1ms
+ROBNA KUCA METAL DOO             found         3/3 dud true ROBNA KUCA METAL D.O.O. 0ms
+Quillfern Bakery Supplies Ltd    clear         3/3 dud true  3ms
+Quillan Fernsby                  clear         3/3 dud true  13ms
+--- same queries, matcher broken on purpose (exact text only)
+MERIDEIS DOO                     cannot_clear  1/3 The check missed 2 of 3 entries that are known to exist, so its no means nothing right now.
+Quillfern Bakery Supplies DOO    cannot_clear  2/3 The check missed 1 of 3 entries that are known to exist, so its no means nothing right now.
+quillfern bakery doo             cannot_clear  1/3 The check missed 2 of 3 entries that are known to exist, so its no means nothing right now.
+John Quillfern                   cannot_clear  0/3 The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.
+US-listed companies 7940 found 2 clear 7926 cannot_clear 0 avg ms 3.41
+near 12
+
+CARVANA CO. -> CARVANA COMPANY (1)
+SUN -> SUN (1)
+recall as_listed 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
+recall no_dots 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
+recall lower 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
+recall no_accents_commas 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
+recall reversed 34977 / 35000 US 19757/19778, UN 1003/1003, UK 6310/6310, EU 7907/7909 [
+  'ACCESOS ELECTRONICOS S.A.DE C.V.',
+  'JAIME JEREZ V. Y CIA. S.C.S. JERGAL S.C.S.',
+  'J & E S. DE R.L. DE C.V.',
+  'INVERSIONES LA PLATA M & M S. EN C.A.',
+  'ZULIANA DE ESMERALDAS C.I. S.A.S.',
+  'INVERSIONES MALAMAR R, C.A.',
+  'FLEURETTE ENERGY I B.V.',
+  'FLEURETTE AFRICA RESOURCES I B.V.',
+  'B-WORK S.A.S.',
+  'RADOVAN RADIC B.I., P.P. EU RR GRADNJA',
+  'ZARKO VESELINOVIC B.I., S.T.R. KRISTAL',
+  'RADULE STEVIC B.I., P.T.P. RAD'
+]
