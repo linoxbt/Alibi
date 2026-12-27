@@ -1,0 +1,12 @@
+{
+  "id": "setup/types",
+  "claim": "The TypeScript compiles with no errors",
+  "command": "npx tsc --noEmit",
+  "exit_code": 0,
+  "ran_at": "2026-12-27T08:32:02.847Z",
+  "ms": 381,
+  "commit": "33506f361ff978149e02d193d4fbfb93985ea83f",
+  "dirty": true,
+  "raw": "evidence/raw/setup/types.txt",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
