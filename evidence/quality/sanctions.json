@@ -1,0 +1,12 @@
+{
+  "id": "quality/sanctions",
+  "claim": "All four lists load. Every listed name is found as listed, without dots, in lower case and without accents or commas. The broken matcher is refused.",
+  "command": "npx tsx test/run-sanctions.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-27T08:40:02.900Z",
+  "ms": 33836,
+  "commit": "b11e03ca1453867f6cc125817bcf00e62e1cd744",
+  "dirty": true,
+  "raw": "evidence/raw/quality/sanctions.txt",
+  "sha256": "2d5a1972b1a58062979e70a2e20292ca7ed9420ccf442d9e2d073316163aa79f"
+}
