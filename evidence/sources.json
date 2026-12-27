@@ -1,0 +1,8 @@
+[
+ {"source":"US OFAC SDN, non-SDN and alias files","url":"https://www.treasury.gov/ofac/downloads/sdn.csv","used_by":["alibi-sanctions","alibi-txrisk"],"terms_checked":null,"terms_url":null,"allows_paid_use":null,"limits":null,"credit":"US Treasury, OFAC"},
+ {"source":"UN Security Council consolidated list","url":"https://scsanctions.un.org/resources/xml/en/consolidated.xml","used_by":["alibi-sanctions"],"terms_checked":null,"terms_url":null,"allows_paid_use":null,"limits":null,"credit":"United Nations"},
+ {"source":"Spamhaus DROP","url":"https://www.spamhaus.org/drop/drop_v4.json","used_by":["alibi-ip"],"terms_checked":"2026-12-27","terms_url":"https://www.spamhaus.org/blocklists/do-not-route-or-peer/","allows_paid_use":true,"limits":"at most one download a day","credit":"The Spamhaus Project"},
+ {"source":"Team Cymru Malware Hash Registry","url":"https://hash.cymru.com/docs_dns","used_by":["alibi-hash","alibi-indicator"],"terms_checked":"2026-12-27","terms_url":"https://team-cymru.com/mhr","allows_paid_use":false,"limits":"free for non-commercial use; ask before mainnet","credit":"Team Cymru"},
+ {"source":"SEC EDGAR","url":"https://efts.sec.gov/LATEST/search-index","used_by":["alibi-filings"],"terms_checked":"2026-12-27","terms_url":"https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data","allows_paid_use":null,"limits":"10 calls per second, contact in User-Agent","credit":"US SEC"},
+ {"source":"MET Norway","url":"https://api.met.no/weatherapi/locationforecast/2.0/complete","used_by":["alibi-storm"],"terms_checked":"2026-12-27","terms_url":"https://api.met.no/doc/TermsOfService","allows_paid_use":null,"limits":"under 20 calls per second, real User-Agent, 4 decimals","credit":"MET Norway, CC BY 4.0"}
+]
