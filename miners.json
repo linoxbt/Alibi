@@ -1,0 +1,733 @@
+[
+ {
+  "slug": "alibi-cve",
+  "name": "Alibi CVE Score",
+  "intent": "CVE_LOOKUP_CVSS",
+  "path": "/cve",
+  "wave": 1,
+  "graded": "cvss_score",
+  "missions": [
+   "model-economy",
+   "web3-defi"
+  ],
+  "does": "Returns the CVSS v3 base score of a CVE, or says plainly that none has been published.",
+  "params": [
+   {
+    "name": "cve_id",
+    "type": "string",
+    "required": true,
+    "description": "CVE identifier such as CVE-2021-44228."
+   }
+  ],
+  "out": {
+   "cvss_score": "cvss_score"
+  },
+  "sources": "NVD API 2.0; CVE.org as fallback",
+  "plants": "3 scored CVEs from the same year",
+  "dud": "An unassigned number, CVE-<year>-9999991",
+  "trap": "No published score is null, never 0. NVD allows 5 calls per 30 s without a key, so refresh controls hourly."
+ },
+ {
+  "slug": "alibi-tls",
+  "name": "Alibi TLS Certificate",
+  "intent": "SSL_VERIFICATION_CERT",
+  "path": "/tls",
+  "wave": 1,
+  "graded": "certificate_valid",
+  "missions": [
+   "consumer-automation",
+   "business-commerce"
+  ],
+  "does": "Opens a TLS connection to a host and says whether its certificate is valid and trusted now.",
+  "params": [
+   {
+    "name": "host",
+    "type": "string",
+    "required": true,
+    "description": "Host name without scheme or path, such as github.com."
+   }
+  ],
+  "out": {
+   "certificate_valid": "certificate_valid"
+  },
+  "sources": "Direct TLS handshake from Node",
+  "plants": "expired, self-signed and wrong.host at badssl.com must all fail",
+  "dud": "example.com must pass",
+  "trap": "A network that re-signs traffic makes every certificate look valid. It happened in the sandbox where this spec was written."
+ },
+ {
+  "slug": "alibi-url-live",
+  "name": "Alibi Live URL Check",
+  "intent": "URL_SCAN_VERDICT",
+  "path": "/url-scan",
+  "wave": 1,
+  "graded": "safe",
+  "missions": [
+   "consumer-platform",
+   "consumer-automation"
+  ],
+  "does": "Fetches a URL safely, inspects what it serves and checks its domain, then says whether it is safe to visit.",
+  "params": [
+   {
+    "name": "url",
+    "type": "string",
+    "required": true,
+    "description": "Full URL including https://."
+   }
+  ],
+  "out": {
+   "safe": "safe"
+  },
+  "sources": "Live fetch; Cloudflare security DNS; Phishing.Database active list",
+  "plants": "The EICAR file at malware.wicar.org, Cloudflare's malware test domain, one domain from the current list",
+  "dud": "https://example.com/",
+  "trap": "Never fetch private or link-local addresses. Cap size at 2 MB and redirects at 5."
+ },
+ {
+  "slug": "alibi-indicator",
+  "name": "Alibi Threat Indicator",
+  "intent": "THREAT_INTELLIGENCE_INDICATOR",
+  "path": "/indicator",
+  "wave": 1,
+  "graded": "malicious",
+  "missions": [
+   "model-economy",
+   "web3-defi"
+  ],
+  "does": "Takes an IP, domain, file hash or CVE and says whether public threat feeds report it as malicious.",
+  "params": [
+   {
+    "name": "indicator",
+    "type": "string",
+    "required": true,
+    "description": "IP address, domain, file hash or CVE identifier."
+   }
+  ],
+  "out": {
+   "malicious": "malicious"
+  },
+  "sources": "IPsum; Tor exit list; Cloudflare security DNS; Phishing.Database; Team Cymru; CISA KEV",
+  "plants": "3 listed entries of the same kind as the query",
+  "dud": "A harmless entry of the same kind",
+  "trap": "8.8.8.8 and 1.1.1.1 must come back clean. 185.220.101.4 is on IPsum and on the Tor list."
+ },
+ {
+  "slug": "alibi-dns",
+  "name": "Alibi DNS Record",
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "path": "/dns",
+  "wave": 1,
+  "graded": "has_record",
+  "missions": [
+   "consumer-automation",
+   "business-commerce"
+  ],
+  "does": "Says whether a DNS name has a record of a given type, and proves the resolver could have found one.",
+  "params": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "description": "Domain name to look up."
+   },
+   {
+    "name": "record_type",
+    "type": "string",
+    "required": true,
+    "description": "One of A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, PTR."
+   }
+  ],
+  "out": {
+   "has_record": "has_record"
+  },
+  "sources": "Cloudflare DNS over HTTPS; Google DNS as fallback",
+  "plants": "3 names known to carry that record type",
+  "dud": "A random name under .invalid",
+  "trap": "A resolver error is not an empty answer. Only NOERROR and NXDOMAIN count as answers."
+ },
+ {
+  "slug": "alibi-sanctions",
+  "name": "Alibi Sanctions Screen",
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "path": "/sanctions",
+  "wave": 1,
+  "graded": "matched",
+  "missions": [
+   "business-commerce",
+   "legal",
+   "stablecoin",
+   "exchange",
+   "institutional-markets"
+  ],
+  "does": "Screens a person or company name against the US, UN, UK and EU sanctions lists and proves the check worked.",
+  "params": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "description": "Person or company name exactly as written in the request."
+   }
+  ],
+  "out": {
+   "name": "name",
+   "matched": "matched",
+   "matches": "matches",
+   "lists": "lists",
+   "match_score": "match_score"
+  },
+  "sources": "OFAC SDN, OFAC non-SDN, UN, UK and EU lists",
+  "plants": "3 listed names rewritten in the query's style, each with a mark the query lacks",
+  "dud": "A made-up name in the same style",
+  "trap": "A control already spelled like the query proves nothing. Section 4 explains the fix."
+ },
+ {
+  "slug": "alibi-papers",
+  "name": "Alibi Paper Finder",
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "path": "/papers",
+  "wave": 1,
+  "graded": "written answer",
+  "missions": [
+   "science-engineering",
+   "healthcare-life-sciences"
+  ],
+  "does": "Finds academic papers by topic or title, and says plainly when a cited paper does not exist.",
+  "params": [
+   {
+    "name": "query",
+    "type": "string",
+    "required": true,
+    "description": "Topic, title or citation to search for."
+   }
+  ],
+  "out": {
+   "answer": "answer",
+   "paper_titles": "paper_titles",
+   "dois": "dois",
+   "total_matches": "total_matches",
+   "brief": "brief"
+  },
+  "sources": "Crossref; OpenAlex",
+  "plants": "3 real papers from the same decade, searched by title",
+  "dud": "A made-up title",
+  "trap": "Crossref returns weak hits for nonsense. A title search counts only if the titles really match."
+ },
+ {
+  "slug": "alibi-balance",
+  "name": "Alibi Wallet Balance",
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "path": "/balance",
+  "wave": 1,
+  "graded": "balance",
+  "missions": [
+   "web3-defi",
+   "stablecoin"
+  ],
+  "does": "Reads a wallet's coin or token balance at a named block, and proves that a zero is a real zero.",
+  "params": [
+   {
+    "name": "address",
+    "type": "string",
+    "required": true,
+    "description": "Wallet address."
+   },
+   {
+    "name": "chain",
+    "type": "string",
+    "required": true,
+    "description": "Chain name such as ethereum or base."
+   },
+   {
+    "name": "token",
+    "type": "string",
+    "required": false,
+    "description": "Token symbol or contract. Empty means the chain's own coin."
+   }
+  ],
+  "out": {
+   "address": "address",
+   "chain": "chain",
+   "balance": "balance",
+   "token_symbol": "token_symbol",
+   "as_of": "as_of"
+  },
+  "sources": "The RPC nodes in section 6 of the spec",
+  "plants": "3 addresses known to hold that asset at that block",
+  "dud": "A fresh random address must hold 0",
+  "trap": "A wrong chain or token contract also returns 0. Check the chain id and the decimals first."
+ },
+ {
+  "slug": "alibi-filings",
+  "name": "Alibi Filing Monitor",
+  "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+  "path": "/filings",
+  "wave": 2,
+  "graded": "filing_count",
+  "missions": [
+   "legal",
+   "asset-management",
+   "business-commerce"
+  ],
+  "does": "Counts and lists US regulatory filings that match a company, product or concern in a period.",
+  "params": [
+   {
+    "name": "entity",
+    "type": "string",
+    "required": true,
+    "description": "Company, product or concern."
+   },
+   {
+    "name": "period",
+    "type": "string",
+    "required": true,
+    "description": "Period such as last 12 months or 2026-Q3."
+   }
+  ],
+  "out": {
+   "entity": "entity",
+   "filing_count": "filing_count",
+   "filings": "filings",
+   "urls": "urls"
+  },
+  "sources": "SEC EDGAR full-text search; Federal Register API",
+  "plants": "3 companies that filed in the same period",
+  "dud": "A made-up company name",
+  "trap": "Resolve the company to its SEC number first, or text hits inflate the count. SEC allows 10 calls per second and wants a contact in the User-Agent."
+ },
+ {
+  "slug": "alibi-registry",
+  "name": "Alibi Company Registry",
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "path": "/registry",
+  "wave": 2,
+  "graded": "active",
+  "missions": [
+   "business-commerce",
+   "legal",
+   "asset-management",
+   "institutional-markets"
+  ],
+  "does": "Looks a company up in public registers and says whether it is active.",
+  "params": [
+   {
+    "name": "company",
+    "type": "string",
+    "required": true,
+    "description": "Company name or registry identifier."
+   },
+   {
+    "name": "jurisdiction",
+    "type": "string",
+    "required": true,
+    "description": "Country or state of registration."
+   }
+  ],
+  "out": {
+   "legal_name": "legal_name",
+   "registration_id": "registration_id",
+   "active": "active",
+   "jurisdiction": "jurisdiction",
+   "registered_address": "registered_address",
+   "incorporated": "incorporated"
+  },
+  "sources": "GLEIF; SEC company list; Norway's Brreg",
+  "plants": "3 active companies from the same jurisdiction",
+  "dud": "A made-up company name",
+  "trap": "Not in GLEIF does not mean not registered. Return active: null and name the registers you read."
+ },
+ {
+  "slug": "alibi-tx",
+  "name": "Alibi Transaction Lookup",
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "path": "/tx",
+  "wave": 2,
+  "graded": "block_number",
+  "missions": [
+   "web3-defi",
+   "exchange"
+  ],
+  "does": "Looks up a transaction by hash and proves that not_found is real, at every age.",
+  "params": [
+   {
+    "name": "tx_hash",
+    "type": "string",
+    "required": true,
+    "description": "Transaction hash."
+   },
+   {
+    "name": "chain",
+    "type": "string",
+    "required": true,
+    "description": "Chain name such as ethereum or base."
+   }
+  ],
+  "out": {
+   "tx_hash": "tx_hash",
+   "status": "tx_status",
+   "from": "from",
+   "to": "to",
+   "block_number": "block_number",
+   "value_eth": "value_eth"
+  },
+  "sources": "The RPC nodes in section 6 of the spec",
+  "plants": "3 real transactions: new, 5% back and 40% back in the chain",
+  "dud": "A random hash",
+  "trap": "Pruned nodes forget old receipts. Two live miners call a year-old transaction pending because of this."
+ },
+ {
+  "slug": "alibi-triage",
+  "name": "Alibi Vulnerability Triage",
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "path": "/triage",
+  "wave": 2,
+  "graded": "cvss_base_score",
+  "missions": [
+   "model-economy",
+   "web3-defi"
+  ],
+  "does": "Scores how urgent a CVE is: severity, known exploitation and predicted exploitation.",
+  "params": [
+   {
+    "name": "cve_id",
+    "type": "string",
+    "required": true,
+    "description": "CVE identifier."
+   }
+  ],
+  "out": {
+   "cvss_base_score": "cvss_base_score"
+  },
+  "sources": "NVD; CISA Known Exploited Vulnerabilities; EPSS",
+  "plants": "3 CVEs on the current exploited list",
+  "dud": "An unassigned CVE number",
+  "trap": "The graded value is the NVD primary score, not EPSS. Not on the exploited list is not the same as safe."
+ },
+ {
+  "slug": "alibi-blocklists",
+  "name": "Alibi Blocklist Count",
+  "intent": "URL_SAFE_GENERAL",
+  "path": "/blocklists",
+  "wave": 2,
+  "graded": "detections",
+  "missions": [
+   "consumer-platform",
+   "consumer-automation"
+  ],
+  "does": "Counts how many independent blocklists flag a URL's domain, and names each list with its date.",
+  "params": [
+   {
+    "name": "url",
+    "type": "string",
+    "required": true,
+    "description": "Full URL including https://."
+   }
+  ],
+  "out": {
+   "url": "url",
+   "verdict": "verdict",
+   "detections": "detections",
+   "summary": "summary"
+  },
+  "sources": "Phishing.Database; Block List Project; Cloudflare security DNS",
+  "plants": "One domain taken from each list",
+  "dud": "example.com",
+  "trap": "Block List Project's phishing list was last changed in July 2026. Print each list's date, and never count a stale list as clean."
+ },
+ {
+  "slug": "alibi-hash",
+  "name": "Alibi File Hash",
+  "intent": "MALWARE_DETECTION_HASH",
+  "path": "/hash",
+  "wave": 2,
+  "graded": "malicious",
+  "missions": [
+   "model-economy",
+   "consumer-platform"
+  ],
+  "does": "Says whether a file hash is reported as malware, and proves the registry was answering.",
+  "params": [
+   {
+    "name": "indicator",
+    "type": "string",
+    "required": true,
+    "description": "MD5, SHA-1 or SHA-256 of the file."
+   }
+  ],
+  "out": {
+   "malicious": "malicious"
+  },
+  "sources": "Team Cymru Malware Hash Registry over DNS",
+  "plants": "The EICAR test file and its two zip versions",
+  "dud": "A random hash of the same length",
+  "trap": "The registry says 37% of engines flag an empty file. Its SHA-256 (e3b0c442...) is one of the two inputs the network grades. Treat known-harmless hashes as harmless."
+ },
+ {
+  "slug": "alibi-uptime",
+  "name": "Alibi Uptime Check",
+  "intent": "SERVER_UPTIME_MONITOR_GENERAL",
+  "path": "/uptime",
+  "wave": 2,
+  "graded": "written answer",
+  "missions": [
+   "consumer-automation",
+   "autonomous-systems"
+  ],
+  "does": "Says whether a site or server is reachable now, and proves that down does not mean our own network is down.",
+  "params": [
+   {
+    "name": "target",
+    "type": "string",
+    "required": true,
+    "description": "Host or URL to check."
+   }
+  ],
+  "out": null,
+  "sources": "Direct HTTP request",
+  "plants": "3 sites known to be up, at the same moment",
+  "dud": "A random name under .invalid",
+  "trap": "The checker's own outage looks like the target's outage. Report down only when all 3 controls answer."
+ },
+ {
+  "slug": "alibi-txrisk",
+  "name": "Alibi Transaction Risk",
+  "intent": "TRANSACTION_RISK_GENERAL",
+  "path": "/tx-risk",
+  "wave": 3,
+  "graded": "risk level",
+  "missions": [
+   "stablecoin",
+   "mining-and-power"
+  ],
+  "does": "Grades a transaction or address by checking both sides against sanctioned crypto addresses.",
+  "params": [
+   {
+    "name": "transaction",
+    "type": "string",
+    "required": true,
+    "description": "Transaction hash, address or a short description that contains one."
+   }
+  ],
+  "out": {
+   "risk_level": "risk_level",
+   "risk_score": "risk_score",
+   "signals": "signals",
+   "summary": "summary"
+  },
+  "sources": "521 crypto addresses in the OFAC file of 17 December; the RPC nodes in section 6 of the spec",
+  "plants": "3 listed addresses on the same chain",
+  "dud": "A random address",
+  "trap": "No sanctions hit is one signal, not a clean bill. Say which signals were checked."
+ },
+ {
+  "slug": "alibi-vat",
+  "name": "Alibi VAT Check",
+  "intent": "VENDOR_VERIFY_GENERAL",
+  "path": "/vat",
+  "wave": 3,
+  "graded": "valid",
+  "missions": [
+   "business-commerce"
+  ],
+  "does": "Checks an EU VAT number and whether it belongs to the vendor who gave it.",
+  "params": [
+   {
+    "name": "vendor",
+    "type": "string",
+    "required": true,
+    "description": "Vendor or company name."
+   },
+   {
+    "name": "vat_number",
+    "type": "string",
+    "required": true,
+    "description": "VAT number with its country prefix."
+   }
+  ],
+  "out": {
+   "vendor": "vendor",
+   "vat_number": "vat_number",
+   "valid": "valid",
+   "registered_name": "registered_name",
+   "registered_address": "registered_address"
+  },
+  "sources": "EU VIES REST API",
+  "plants": "3 known valid numbers from the same member state",
+  "dud": "A number with a broken check digit",
+  "trap": "A national register that is down can look like invalid. Read VIES check-status first. Put a name mismatch in the summary."
+ },
+ {
+  "slug": "alibi-mail",
+  "name": "Alibi Mail Security",
+  "intent": "EMAIL_SECURITY_GENERAL",
+  "path": "/mail",
+  "wave": 3,
+  "graded": "lookup_ok",
+  "missions": [
+   "business-commerce",
+   "consumer-platform"
+  ],
+  "does": "Reads a domain's mail records (MX, SPF, DMARC) and says what is missing.",
+  "params": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": true,
+    "description": "Mail domain."
+   },
+   {
+    "name": "record_type",
+    "type": "string",
+    "required": true,
+    "description": "MX or TXT."
+   }
+  ],
+  "out": {
+   "lookup_ok": "lookup_ok"
+  },
+  "sources": "Cloudflare and Google DNS over HTTPS",
+  "plants": "3 domains that publish DMARC",
+  "dud": "A random name under .invalid",
+  "trap": "lookup_ok means the DNS lookup returned NOERROR. It does not mean the domain is secure. Put the security result in its own fields."
+ },
+ {
+  "slug": "alibi-ip",
+  "name": "Alibi IP Reputation",
+  "intent": "THREAT_IP_REPUTATION_GENERAL",
+  "path": "/ip",
+  "wave": 3,
+  "graded": "written answer",
+  "missions": [
+   "model-economy",
+   "autonomous-systems"
+  ],
+  "does": "Checks an IP address against blocklists and network blocks, and names every list read.",
+  "params": [
+   {
+    "name": "ip",
+    "type": "string",
+    "required": true,
+    "description": "IPv4 or IPv6 address."
+   }
+  ],
+  "out": null,
+  "sources": "IPsum (150,327 addresses on 27 December); Spamhaus DROP; Tor exit list",
+  "plants": "One address from each list, including one inside a DROP block",
+  "dud": "8.8.8.8",
+  "trap": "DROP holds ranges, not single addresses. Match by range. Spamhaus asks for at most one download a day and a credit line."
+ },
+ {
+  "slug": "alibi-transfer",
+  "name": "Alibi Transfer Proof",
+  "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+  "path": "/transfer",
+  "wave": 3,
+  "graded": "written answer",
+  "missions": [
+   "web3-defi",
+   "stablecoin"
+  ],
+  "does": "Verifies that a claimed token transfer happened: right token, amount, sender and recipient.",
+  "params": [
+   {
+    "name": "tx_hash",
+    "type": "string",
+    "required": true,
+    "description": "Transaction hash."
+   },
+   {
+    "name": "chain",
+    "type": "string",
+    "required": true,
+    "description": "Chain name."
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "required": false,
+    "description": "Claimed recipient."
+   },
+   {
+    "name": "amount",
+    "type": "string",
+    "required": false,
+    "description": "Claimed amount in whole tokens."
+   }
+  ],
+  "out": null,
+  "sources": "The RPC nodes in section 6 of the spec",
+  "plants": "3 real transfers read from recent and older blocks",
+  "dud": "A real transfer with its amount changed must fail",
+  "trap": "Read the Transfer log, not the transaction's own value field. Use the token's real decimals."
+ },
+ {
+  "slug": "alibi-packages",
+  "name": "Alibi Package Review",
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "path": "/packages",
+  "wave": 3,
+  "graded": "vulnerability_count",
+  "missions": [
+   "model-economy",
+   "web3-defi",
+   "exchange"
+  ],
+  "does": "Counts known vulnerabilities in a package version, or known weaknesses in a code snippet.",
+  "params": [
+   {
+    "name": "target",
+    "type": "string",
+    "required": true,
+    "description": "Package and version such as npm:lodash@4.17.15, or a code snippet."
+   }
+  ],
+  "out": {
+   "verdict": "verdict",
+   "vulnerability_count": "vulnerability_count",
+   "issues": "issues",
+   "summary": "summary"
+  },
+  "sources": "OSV; npm and PyPI registries",
+  "plants": "3 known-vulnerable versions from the same registry",
+  "dud": "A made-up package must come back as does not exist",
+  "trap": "OSV answers a misspelled package exactly like a clean one. Check that the package and version exist first."
+ },
+ {
+  "slug": "alibi-storm",
+  "name": "Alibi Storm Alert",
+  "intent": "STORM_ALERT_GENERAL",
+  "path": "/storm",
+  "wave": 4,
+  "graded": "risk_score",
+  "missions": [
+   "resources-and-agriculture",
+   "consumer-automation"
+  ],
+  "does": "Grades storm risk for a place in a time window, and proves that no alert is real.",
+  "params": [
+   {
+    "name": "location",
+    "type": "string",
+    "required": true,
+    "description": "Place name."
+   },
+   {
+    "name": "window_hours",
+    "type": "integer",
+    "required": false,
+    "description": "Hours ahead to assess, 1 to 240."
+   }
+  ],
+  "out": {
+   "location": "location",
+   "risk_score": "risk_score",
+   "risk_level": "risk_level",
+   "peak_gust_kmh": "peak_gust_kmh",
+   "precipitation_mm": "precipitation_mm",
+   "window": "window"
+  },
+  "sources": "US National Weather Service; MET Norway forecast; GeoNames",
+  "plants": "3 places under an active alert now",
+  "dud": "A place with no alert",
+  "trap": "US alerts cover the US only. Elsewhere, score from the forecast and say so."
+ }
+]

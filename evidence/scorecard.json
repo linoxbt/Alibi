@@ -1,0 +1,17 @@
+{
+  "updated": "not yet",
+  "rows": [
+    { "measure": "Miners past the network's entry test", "result": null, "target": "18 or more", "pass": false, "proof": null },
+    { "measure": "Listed entries cleared by mistake, all miners", "result": null, "target": "0", "pass": false, "proof": null },
+    { "measure": "Same test on other live sanctions miners", "result": null, "target": "reported, not scored", "pass": false, "proof": null },
+    { "measure": "Broken matcher refused to clear", "result": null, "target": "every run", "pass": false, "proof": null },
+    { "measure": "Ordinary companies refused by mistake", "result": null, "target": "under 0.5%", "pass": false, "proof": null },
+    { "measure": "Uptime since launch, checked every 5 minutes", "result": null, "target": "99.5%", "pass": false, "proof": null },
+    { "measure": "Slowest miner, 95th percentile", "result": null, "target": "under 5 s", "pass": false, "proof": null },
+    { "measure": "Distinct questions asked through Telegraph MCP", "result": null, "target": "3 or more, on 2 dates", "pass": false, "proof": null },
+    { "measure": "Hosting cost per day", "result": null, "target": "under $1", "pass": false, "proof": null }
+  ],
+  "miners": {},
+  "misses": ["Nothing measured yet."],
+  "reproduce": ["git clone https://github.com/YOUR_GITHUB/alibi && cd alibi && npm ci", "npm test", "npm run evidence"]
+}
