@@ -12,11 +12,11 @@ const [cmd, ...a] = process.argv.slice(2);
 
 if (cmd === "record") {
   const i = a.indexOf("--"), [id, claim] = a, run = a.slice(i + 1); if (i < 2 || !run.length) throw new Error('record <group>/<id> "<claim>" -- <command>');
-  const t = Date.now(), r = spawnSync(run[0], run.slice(1), { encoding: "utf8", maxBuffer: 5e7 }), out = (r.stdout ?? "") + (r.stderr ? `\n[stderr]\n${r.stderr}` : "");
+  const dirty = git("status --porcelain") !== "", t = Date.now(), r = spawnSync(run[0], run.slice(1), { encoding: "utf8", maxBuffer: 5e7 }), out = (r.stdout ?? "") + (r.stderr ? `\n[stderr]\n${r.stderr}` : "");
   if (SECRET.test(out)) throw new Error("The output looks like it holds a secret. Nothing was saved.");
   const raw = `evidence/raw/${id}.txt`; mkdirSync(dirname(raw), { recursive: true }); writeFileSync(raw, out);
   const f = `evidence/${id}.json`; mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(f, JSON.stringify({ id, claim, command: run.join(" "), exit_code: r.status, ran_at: new Date(t).toISOString(), ms: Date.now() - t, commit: git("rev-parse HEAD"), dirty: git("status --porcelain") !== "", raw, sha256: sha(out) }, null, 2));
+  writeFileSync(f, JSON.stringify({ id, claim, command: run.join(" "), exit_code: r.status, ran_at: new Date(t).toISOString(), ms: Date.now() - t, commit: git("rev-parse HEAD"), dirty, raw, sha256: sha(out) }, null, 2));
   console.log(`${r.status === 0 ? "saved" : "saved a FAILING run"}: ${f}`);
 }
 if (cmd === "verify") {
