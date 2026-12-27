@@ -1,0 +1,12 @@
+{
+  "id": "quality/sanctions-fresh-live",
+  "claim": "20 inputs not used while building, asked of the hosted miner: at least 18 right and 0 false clears",
+  "command": "npx tsx test/fresh-sanctions.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-27T20:05:55.925Z",
+  "ms": 3001,
+  "commit": "929f05f0dc28a7288b332ce33ab989c6665060e5",
+  "dirty": false,
+  "raw": "evidence/raw/quality/sanctions-fresh-live.txt",
+  "sha256": "fdb89c9331b638c0ab81ae8a2bb3fa50dd436547fdd3b63ed529ffbe6e307d22"
+}
