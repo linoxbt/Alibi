@@ -12,3 +12,4 @@ test("a dead source is refused, not cleared", async () => expect((await withAlib
 test("one missed control is enough to refuse", async () => expect((await withAlibi(fake({ lookup: async q => q === "bad1" || q === "bad2" ? [q] : [] }), "x")).status).toBe("cannot_clear"));
 test("too few controls is a refusal", async () => expect((await withAlibi(fake({ plant: async () => ["bad1"] }), "x")).status).toBe("cannot_clear"));
 test("the same question gets the same controls", async () => { const a = await withAlibi(good, "Quillfern DOO"), b = await withAlibi(good, "Quillfern DOO"); expect(a.alibi.controls).toEqual(b.alibi.controls); });
+test("a control drops dotted initials whole", () => { expect(restyle("STELLAR WAVE L.L.C.", styleOf("Toronto Dominion Bank"))).toBe("Stellar Wave Llc"); expect(restyle("VIDA, S.A. DE C.V.", styleOf("vida sa de cv"))).toBe("sa de cv vida"); });

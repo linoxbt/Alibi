@@ -1,0 +1,12 @@
+{
+  "id": "quality/sanctions-fresh-before-fix",
+  "claim": "20 fresh inputs before the fix: 18 right, 2 false clears (Cyrillic name, listed wallet address)",
+  "command": "npx tsx test/fresh-sanctions.ts",
+  "exit_code": 1,
+  "ran_at": "2026-12-27T19:55:47.730Z",
+  "ms": 509,
+  "commit": "4d8b2ceecb3521765098333e008fca5984e7fffe",
+  "dirty": false,
+  "raw": "evidence/raw/quality/sanctions-fresh-before-fix.txt",
+  "sha256": "964b4f7c0ec212540d2f224a219833c2a7449ed1e63b70b03286cf5e818e1ea5"
+}

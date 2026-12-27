@@ -14,9 +14,9 @@ const sanctions: ReturnType<typeof sanctionsCheck> = { source: "", asOf: () => l
 Object.defineProperty(sanctions, "source", { get: () => list.source });
 app.get("/health", c => { const bad = staleLists(META, FILES); return c.json({ ok: !bad.length, lists: Object.fromEntries(FILES.map(f => [f, META[f]?.fetched_at ?? null])), problems: bad }, bad.length ? 503 : 200); });
 app.get("/sanctions", async c => {
-  const name = z.string().trim().min(2).max(300).parse(c.req.query("name")); const v = await withAlibi(sanctions, name); const top = v.hits[0], exact = top?.score === 1;
+  const name = z.string().trim().min(1).max(300).parse(c.req.query("name")); const v = await withAlibi(sanctions, name); const top = v.hits[0], exact = !!top && (top.how === "same" || (top.how === "one_word_more" && top.middle && top.person));
   return c.json({ name, matched: v.status === "cannot_clear" ? null : exact, matches: exact ? v.hits.map(h => h.listed_name) : [], possible_matches: exact ? [] : v.hits.map(h => h.listed_name), lists: LIST_NAMES, match_score: top?.score ?? 0,
-    status: v.status, summary: v.status === "found" ? (exact ? `${name} matches ${top.listed_name} on ${top.list}. A name match is not proof it is the same person or company.` : `No exact match. ${v.hits.length} similar name(s) need a person to look.`) : v.why, alibi: v.alibi });
+    status: v.status, summary: v.status === "found" ? (exact ? `${name} matches ${top.listed_name} on ${top.list}${top.how === "same" ? "" : ", which has one more middle name"}. A name match is not proof it is the same person or company.` : `No exact match. ${v.hits.length} similar name(s) need a person to look.`) : v.why, alibi: v.alibi });
 });
 app.get("/dns", async c => {
   const q = z.object({ name: z.string().trim().max(253), record_type: z.string().toUpperCase().refine(t => t in KNOWN) }).parse({ name: c.req.query("name"), record_type: c.req.query("record_type") ?? "A" }), dq = { name: q.name, type: q.record_type };
