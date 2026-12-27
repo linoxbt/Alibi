@@ -29,7 +29,7 @@ let right = 0, falseClears = 0; const ms: number[] = [];
 for (const c of cases) {
   const t = Date.now(), r = await fetch(`${BASE}/sanctions?name=${encodeURIComponent(c.q)}`), b = await r.json() as Record<string, any>; ms.push(Date.now() - t);
   // A listed name must never come back "clear". A name that is not listed must not come back matched: true.
-  const ok = c.want === "listed" ? b.status === "found" : c.want === "not_listed" ? b.matched !== true : b.status !== "clear" || c.q === "X";
+  const ok = c.want === "listed" ? b.status === "found" : c.want === "not_listed" ? b.matched !== true : c.q === "X" ? r.status === 200 : b.status !== "clear";
   if (c.want !== "not_listed" && b.status === "clear" && c.q !== "X") falseClears++;
   if (ok) right++;
   console.log(`${ok ? "ok  " : "MISS"} HTTP ${r.status} ${String(b.status).padEnd(12)} matched=${String(b.matched).padEnd(5)} ${c.want.padEnd(10)} ${c.q.padEnd(44)} ${c.note} | ${b.matches?.[0] ?? b.possible_matches?.[0] ?? b.summary}`);

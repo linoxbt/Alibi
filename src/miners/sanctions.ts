@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { XMLParser } from "fast-xml-parser";
 import { type Check, rng } from "../alibi.js";
-import { key, norm, restyle, squash, styleOf, swap, jw } from "../names.js";
+import { key, norm, restyle, squash, styleOf, swap, jw, scriptOf, addrFormat, words } from "../names.js";
 
-export type Entry = { id: string; name: string; list: string; person: boolean; alias: boolean };
-/** score 1 = same name once spelling habits are removed. Below 1 = similar, a person must look. */
-export type Hit = { list: string; listed_name: string; entry_id: string; score: number };
+export type Entry = { id: string; name: string; list: string; person: boolean; alias: boolean; addr?: boolean };
+/** how: "same" = the same name once spelling habits are removed. "one_word_more" = every word of the question is in the listed name,
+ *  which has one more word. "similar" = a close spelling. Only "same", and "one_word_more" for a dropped middle name of a person, count as a match. */
+export type Hit = { list: string; listed_name: string; entry_id: string; score: number; how: "same" | "one_word_more" | "similar"; middle: boolean; person: boolean };
 
 /** Minimal RFC 4180 reader; Treasury's files are Latin-1 and end in a 0x1A byte. */
 export function csv(t: string) {
@@ -19,7 +20,9 @@ export function csv(t: string) {
 export function loadOfac(dir: string): Entry[] {
   const rd = (f: string) => csv(readFileSync(`${dir}/${f}`, "latin1")); const out: Entry[] = [], kind = new Map<string, boolean>();
   for (const [f, list] of [["sdn.csv", "US OFAC SDN"], ["cons_prim.csv", "US OFAC non-SDN"]] as const)
-    for (const r of rd(f)) { const p = r[2] === "individual"; kind.set(r[0], p); out.push({ id: r[0], name: r[1], list, person: p, alias: false }); }
+    for (const r of rd(f)) { const p = r[2] === "individual"; kind.set(r[0], p); out.push({ id: r[0], name: r[1], list, person: p, alias: false });
+      // Wallet addresses sit in the remarks, written as "Digital Currency Address - ETH 0x...;".
+      for (const [, a] of (r[11] ?? "").matchAll(/Digital Currency Address - [A-Za-z0-9]+ ([A-Za-z0-9]{20,})/g)) out.push({ id: r[0], name: a, list, person: false, alias: true, addr: true }); }
   for (const r of rd("alt.csv")) out.push({ id: r[0], name: r[3], list: "US OFAC SDN", person: kind.get(r[0]) ?? false, alias: true });
   return out;
 }
@@ -37,11 +40,13 @@ export function loadUn(dir: string): Entry[] {
  *  Each designation repeats once per address, so rows are deduplicated. */
 export function loadUk(dir: string): Entry[] {
   const [h, ...rows] = csv(readFileSync(`${dir}/uk.csv`, "utf8")), col = (n: string) => { const i = h.indexOf(n); if (i < 0) throw new Error(`UK list has no "${n}" column`); return i; };
-  const id = col("Unique ID"), type = col("Name type"), kind = col("Designation Type"), parts = [1, 2, 3, 4, 5, 6].map(i => col(`Name ${i}`));
+  const id = col("Unique ID"), type = col("Name type"), kind = col("Designation Type"), parts = [1, 2, 3, 4, 5, 6].map(i => col(`Name ${i}`)), script = h.indexOf("Name non-latin script");
   const out: Entry[] = [], seen = new Set<string>();
   for (const r of rows) { const name = parts.map(i => r[i]).filter(Boolean).join(" ").replace(/\s+/g, " ").trim(); if (!name) continue;
     const alias = r[type].toLowerCase() !== "primary name", k = `${r[id]}|${name}|${alias}`; if (seen.has(k)) continue; seen.add(k);
-    out.push({ id: r[id], name, list: "UK Sanctions List", person: r[kind] === "Individual", alias }); }
+    out.push({ id: r[id], name, list: "UK Sanctions List", person: r[kind] === "Individual", alias });
+    // The same name in its own script, such as Cyrillic or Arabic, counts as an alias.
+    const ns = script >= 0 ? r[script]?.replace(/\s+/g, " ").trim() : ""; if (ns && !seen.has(`${r[id]}|${ns}`)) { seen.add(`${r[id]}|${ns}`); out.push({ id: r[id], name: ns, list: "UK Sanctions List", person: r[kind] === "Individual", alias: true }); } }
   return out;
 }
 /** EU consolidated financial sanctions list. Names are in `wholeName`; the first Latin-script name of each entity counts as its primary name. */
@@ -65,38 +70,66 @@ export function loadEu(dir: string): Entry[] {
 export const LISTS = [["sdn.csv", "US OFAC SDN"], ["cons_prim.csv", "US OFAC non-SDN"], ["consolidated.xml", "UN Security Council"], ["uk.csv", "UK Sanctions List"], ["eu.xml", "EU Financial Sanctions"]] as const;
 export const loadAll = (dir: string) => [...loadOfac(dir), ...loadUn(dir), ...loadUk(dir), ...loadEu(dir)];
 
-const SYL =["qui", "ven", "tor", "bex", "lum", "dra", "fen", "mox", "pel", "zir", "hob", "wex", "tam", "gri"];
+const SYL = ["qui", "ven", "tor", "bex", "lum", "dra", "fen", "mox", "pel", "zir", "hob", "wex", "tam", "gri"];
+const HEX = "0123456789abcdef", B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const caps = (s: string, q: string) => q === q.toLowerCase() ? s.toLowerCase() : q === q.toUpperCase() ? s.toUpperCase() : s;
+
 export function sanctionsCheck(entries: Entry[], asOf: string, normaliser: (s: string) => string = key, fuzzy = true): Check<string, Hit> {
-  const exact = new Map<string, Entry[]>(), tok = new Map<string, Set<number>>();
-  const keys = entries.map(e => normaliser(e.name));
-  entries.forEach((e, i) => { for (const k of new Set(fuzzy ? [keys[i], squash(e.name), squash(swap(e.name))] : [keys[i]])) (exact.get(k) ?? exact.set(k, []).get(k)!).push(e);
-    for (const w of new Set(keys[i].split(" "))) if (w.length > 3) (tok.get(w) ?? tok.set(w, new Set()).get(w)!).add(i); });
-  const primary = entries.filter(e => !e.alias && e.name.length > 5).map(e => ({ ...e, k: key(e.name), last: norm(e.name).at(-1) ?? "" }));
-  const hit = (e: Entry, score: number): Hit => ({ list: e.list, listed_name: e.name, entry_id: e.id, score: +score.toFixed(3) });
+  const exact = new Map<string, Entry[]>(), tok = new Map<string, Set<number>>(), every = new Map<string, number[]>();
+  const keys = entries.map(e => normaliser(e.name)), toks = keys.map(k => k.split(" "));
+  entries.forEach((e, i) => { for (const k of new Set(fuzzy && !e.addr ? [keys[i], squash(e.name), squash(swap(e.name))] : [keys[i]])) (exact.get(k) ?? exact.set(k, []).get(k)!).push(e);
+    if (e.addr) return; for (const w of new Set(toks[i])) { if (w.length > 3) (tok.get(w) ?? tok.set(w, new Set()).get(w)!).add(i); (every.get(w) ?? every.set(w, []).get(w)!).push(i); } });
+  type P = Entry & { k: string; last: string; n: number; script: string; w: string[] };
+  const prep = (e: Entry): P => { const w = words(e.name); return { ...e, k: key(e.name), last: norm(e.name).at(-1) ?? "", n: norm(e.name).length, script: scriptOf(e.name), w }; };
+  const primary = entries.filter(e => !e.alias && !e.addr && e.name.length > 5).map(prep);
+  const named = entries.filter(e => !e.addr && scriptOf(e.name) !== "Latin" && scriptOf(e.name) !== "none").map(prep); // non-Latin names, aliases included
+  const wallets = entries.filter(e => e.addr).map(prep);
+  const hit = (e: Entry, score: number, how: Hit["how"], middle = false): Hit => ({ list: e.list, listed_name: e.name, entry_id: e.id, score: +score.toFixed(3), how, middle, person: e.person });
   return {
     source: [...new Set(entries.map(e => e.list))].join(", "), asOf: async () => asOf,
     async lookup(q) {
       const k = normaliser(q); if (!k) return [];
-      const ex = exact.get(k) ?? (fuzzy ? exact.get(squash(q)) ?? exact.get(squash(swap(q))) : undefined); if (ex) return ex.slice(0, 10).map(e => hit(e, 1));
-      const words = k.split(" "); if (!fuzzy || words.length < 2) return [];
+      const ex = exact.get(k) ?? (fuzzy ? exact.get(squash(q)) ?? exact.get(squash(swap(q))) : undefined); if (ex) return ex.slice(0, 10).map(e => hit(e, 1, "same"));
+      const qw = k.split(" "); if (!fuzzy || qw.length < 2) return [];
+      // Every word of the question is in a listed name that has exactly one more word. Start from the rarest word.
+      const seed = qw.map(w => every.get(w) ?? []).sort((a, b) => a.length - b.length)[0], sub: Hit[] = [];
+      for (const i of seed) { const t = toks[i]; if (t.length !== qw.length + 1) continue; const rest = [...t]; let ok = true;
+        for (const w of qw) { const j = rest.indexOf(w); if (j < 0) { ok = false; break; } rest.splice(j, 1); } if (!ok) continue;
+        const order = norm(swap(entries[i].name)), at = order.indexOf(rest[0]); sub.push(hit(entries[i], 0.97, "one_word_more", at > 0 && at < order.length - 1)); }
+      if (sub.length) return sub.sort((a, b) => Number(b.middle && b.person) - Number(a.middle && a.person)).slice(0, 10);
       const cand = new Map<number, number>();
-      for (const w of words) for (const i of tok.get(w) ?? []) cand.set(i, (cand.get(i) ?? 0) + 1);
-      return [...cand.keys()].map(i => ({ i, s: Math.min(jw(k, keys[i]), 1) * (keys[i].split(" ").length === words.length ? 1 : 0.95) }))
-        .filter(x => x.s >= 0.955).sort((a, b) => b.s - a.s).slice(0, 5).map(x => hit(entries[x.i], x.s));
+      for (const w of qw) for (const i of tok.get(w) ?? []) cand.set(i, (cand.get(i) ?? 0) + 1);
+      return [...cand.keys()].map(i => ({ i, s: Math.min(jw(k, keys[i]), 1) * (toks[i].length === qw.length ? 1 : 0.95) }))
+        .filter(x => x.s >= 0.955).sort((a, b) => b.s - a.s).slice(0, 5).map(x => hit(entries[x.i], x.s, "similar"));
     },
     async plant(q, n, seed) {
-      const st = styleOf(q), qk = key(q), last = norm(q).at(-1) ?? "", r = rng(seed);
+      const st = styleOf(q), qk = key(q), r = rng(seed), out: string[] = [];
+      const pickFrom = (p: P[]) => { const e = p[Math.floor(r() * p.length)]; return e; };
+      // A wallet address: listed addresses of the same format, in the question's letter case.
+      const af = addrFormat(q); if (af) { let p = wallets.filter(e => addrFormat(e.name) === af && e.k !== qk);
+        while (out.length < n && p.length) { const e = pickFrom(p); p = p.filter(x => x !== e); out.push(caps(e.name, q)); } return out; }
+      const qs = scriptOf(q), qn = norm(q).length, last = norm(q).at(-1) ?? "";
       const looksCompany = /^(doo|llc|ltd|inc|corp|co|gmbh|sa|srl|sarl|jsc|fze|fzco|plc|bv|nv|ag|as|kft)$/.test(last);
-      let pool = primary.filter(e => e.k !== qk && (looksCompany ? !e.person && e.last === last : true));
-      if (pool.length < n) pool = primary.filter(e => e.k !== qk && e.person === !looksCompany);
-      // One control per way this query could be missed: a listed name that has the mark the query lacks.
+      // Names in another script are only tested against listed names in that script.
+      let pool = qs === "Latin" || qs === "none" ? primary.filter(e => e.k !== qk && e.script === "Latin" && (looksCompany ? !e.person && e.last === last : true)) : named.filter(e => e.script === qs && e.k !== qk);
+      if (pool.length < n && (qs === "Latin" || qs === "none")) pool = primary.filter(e => e.k !== qk && e.script === "Latin" && e.person === !looksCompany);
+      const take = (p: P[], f = (e: P) => restyle(e.name, st)) => { const e = pickFrom(p); pool = pool.filter(x => x !== e); out.push(f(e)); };
+      // A short question may have left out a middle name. One control is a listed name with one middle word removed.
+      if (qn >= 2 && qn <= 3) { const p = pool.filter(e => e.w.length === qn + 1 && e.n === qn + 1);
+        if (p.length) take(p, e => { const w = [...e.w]; w.splice(1 + Math.floor(r() * (w.length - 2)), 1); return restyle(w.join(" "), { ...st, comma: false }); }); }
+      // One control per other way this question could be missed: a listed name that has the mark the question lacks.
       const marks: [boolean, RegExp][] = [[st.dotted, /\p{L}\.(\s?\p{L}\.)+/u], [st.comma, /^[^,]+,\s*\S/], [st.accents, /[^\x00-\x7f]/], [/[-'’]/.test(q), /[-'’]/]];
-      const out: string[] = [], take = (p: typeof pool) => { const e = p[Math.floor(r() * p.length)]; pool = pool.filter(x => x !== e); out.push(restyle(e.name, st)); };
       for (const [has, re] of marks) if (!has && out.length < n) { const p = pool.filter(e => re.test(e.name)); if (p.length) take(p); }
       while (out.length < n && pool.length) take(pool);
       return out;
     },
-    async dud(q, seed) { const r = rng(seed ^ 0xdeadbeef), w = () => Array.from({ length: 3 }, () => SYL[Math.floor(r() * SYL.length)]).join("");
+    async dud(q, seed) { const r = rng(seed ^ 0xdeadbeef), pick = (a: string) => a[Math.floor(r() * a.length)];
+      const af = addrFormat(q); if (af === "evm") return caps("0x" + Array.from({ length: 40 }, () => pick(HEX)).join(""), q);
+      if (af) return q[0] + Array.from({ length: q.length - 1 }, () => pick(B58)).join("");
+      const qs = scriptOf(q);
+      // In another script, the harmless input is the question's own letters shuffled within each word.
+      if (qs !== "Latin" && qs !== "none") return q.split(/\s+/).map(w => [...w].map(c => ({ c, o: r() })).sort((a, b) => a.o - b.o).map(x => x.c).join("")).join(" ");
+      const w = () => Array.from({ length: 3 }, () => SYL[Math.floor(r() * SYL.length)]).join("");
       return restyle(`${w()} ${w()}`, styleOf(q)); },
   };
 }

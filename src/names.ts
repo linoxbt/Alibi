@@ -28,7 +28,7 @@ const title = (s: string) => s.toLowerCase().replace(/(^|[\s\-(])(\p{L})/gu, (_,
 /** Rewrite a listed name so it has the same habits as the query. */
 export function restyle(listed: string, st: Style) {
   let s = listed;
-  if (!st.dotted) s = s.replace(/\b(\p{L})\.(?=\s?\p{L}\.)/gu, "$1").replace(/(?<=\b\p{L}{2,6})\.(?=\s|$|,)/gu, "").replace(/(\p{L})\.(?=$|\s|,)/gu, "$1");
+  if (!st.dotted) s = s.replace(/\b(?:\p{L}\.\s?){2,}/gu, m => m.replace(/[.\s]/g, "") + (/\s$/.test(m) ? " " : "")).replace(/(?<=\b\p{L}{2,6})\.(?=\s|$|,)/gu, "").replace(/(\p{L})\.(?=$|\s|,)/gu, "$1");
   if (!st.comma && /^[^,]+,\s*\S/.test(s) && !/\b(ltd|inc|llc|co|corp|limited)\b\.?$/i.test(s)) { const [a, ...b] = s.split(","); s = `${b.join(",").trim()} ${a.trim()}`; }
   if (!st.accents) s = s.normalize("NFKD").replace(/\p{M}/gu, "");
   return st.caps === "upper" ? s.toUpperCase() : st.caps === "lower" ? s.toLowerCase() : title(s);
@@ -44,3 +44,18 @@ export function jw(a: string, b: string) {
   const j = (m / a.length + m / b.length + (m - t / 2) / m) / 3; let p = 0; while (p < 4 && a[p] === b[p]) p++;
   return j + p * 0.1 * (1 - j);
 }
+
+const SCRIPTS = ["Latin", "Cyrillic", "Arabic", "Greek", "Hebrew", "Han", "Hangul", "Armenian", "Georgian", "Thai"] as const;
+const SCRIPT_RE = Object.fromEntries(SCRIPTS.map(s => [s, new RegExp(`\\p{Script=${s}}`, "gu")])) as Record<string, RegExp>;
+/** The writing system most of the letters use, such as Latin or Cyrillic. "none" when there are no letters. */
+export function scriptOf(s: string): string {
+  let best = "none", n = 0; for (const sc of SCRIPTS) { const c = s.match(SCRIPT_RE[sc])?.length ?? 0; if (c > n) { best = sc; n = c; } }
+  return n || !/\p{L}/u.test(s) ? best : "other";
+}
+/** A crypto wallet address: "evm" for 0x and 40 hex digits, "other" for a long letters-and-digits string with no spaces, else null. */
+export function addrFormat(s: string): "evm" | "other" | null {
+  const t = s.trim(); if (/^0x[0-9a-fA-F]{40}$/.test(t)) return "evm";
+  return /^[A-Za-z0-9]{25,100}$/.test(t) && /\d/.test(t) && /[A-Za-z]/.test(t) ? "other" : null;
+}
+/** Words in reading order, with a "LAST, First" listing turned around first. */
+export const words = (s: string) => swap(s).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));

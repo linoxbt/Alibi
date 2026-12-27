@@ -18,3 +18,7 @@ const P = E.filter(e => !e.alias && e.name.length > 5); const ways: Record<strin
 for (const [n, w] of Object.entries(ways)) { let m = 0; const mm: string[] = [], per = new Map<string, [number, number]>();
   for (const e of P) { const p = e.list.slice(0, 2), c = per.get(p) ?? [0, 0]; c[1]++; if ((await good.lookup(w(e.name))).length) c[0]++; else { m++; mm.push(e.name); } per.set(p, c); }
   console.log("recall", n, P.length - m, "/", P.length, [...per].map(([p, [a, b]]) => `${p} ${a}/${b}`).join(", "), mm.slice(0, 12)); }
+// every listed person with three or more words, written without one middle word
+{ const { words } = await import("../src/names.js"); const PP = P.filter(e => e.person && words(e.name).length >= 3); let m = 0, matched = 0; const mm: string[] = [];
+  for (const e of PP) { const w = words(e.name); w.splice(1, 1); const h = await good.lookup(w.join(" ")); if (!h.length) { m++; mm.push(e.name); } else if (h[0].how === "same" || (h[0].middle && h[0].person)) matched++; }
+  console.log("recall middle_word_dropped", PP.length - m, "/", PP.length, "counted as a match", matched, mm.slice(0, 8)); }
