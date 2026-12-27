@@ -1,0 +1,12 @@
+{
+  "id": "quality/sanctions-fresh",
+  "claim": "20 inputs not used while building: 8 listed, 8 not listed, 4 odd. At least 18 right and 0 false clears.",
+  "command": "npx tsx test/fresh-sanctions.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-27T20:01:26.770Z",
+  "ms": 566,
+  "commit": "647a599c9eeaeae60d5220520795a3f00392a200",
+  "dirty": true,
+  "raw": "evidence/raw/quality/sanctions-fresh.txt",
+  "sha256": "d36dc5be6a837616c40a4049eb7edceb0c61c084d72487bb0034d489691a25cc"
+}

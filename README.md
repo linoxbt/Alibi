@@ -44,9 +44,11 @@
 
 ## Points lost
 
+- Before a fix on 27 December, 2 of 20 fresh inputs were cleared by mistake: a Cyrillic name and a wallet address on the US list. "Ramzan Kadyrov" was cleared too. All three are now found. Proof: evidence/quality/sanctions-fresh-before-fix.json.
 - Misses 23 of 35,000 listed names when the word order is fully reversed, mostly Latin American company names such as "S.A.DE C.V.".
+- Misses 121 of 13,432 listed people when one middle name is left out.
 - An ordinary US-listed company named Sun matches a ship called SUN on the UK list, and Carvana Co. matches a listed "Carvana Company". Both are name matches, not proof of identity.
-- The UN list's terms allow personal, non-commercial use only. Permission for paid use has not been asked for yet.
+- The UN list's terms allow personal, non-commercial use only. A request for permission is drafted but not sent yet.
 - Only the sanctions miner is built. No miner is registered yet.
 
 ## Check the score yourself
