@@ -1,16 +1,30 @@
-// Build one YAML per miner from miners.json. Usage: BASE_URL=https://api.example.com REPO_URL=https://github.com/you/alibi node scripts/make-yaml.mjs
+// Build one YAML per miner from miners.json. Usage: BASE_URL=https://api.example.com REPO_URL=https://github.com/you/alibi node scripts/make-yaml.mjs [slug ...]
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import YAML from "yaml";
 const { BASE_URL, REPO_URL } = process.env;
 if (!/^https:\/\//.test(BASE_URL ?? "") || !/^https:\/\//.test(REPO_URL ?? "")) throw new Error("Set BASE_URL and REPO_URL to https:// addresses");
 mkdirSync("yaml", { recursive: true });
-for (const m of JSON.parse(readFileSync("miners.json", "utf8"))) {
+// Each answer field's type comes from the intent's live contract. A field the miner may leave unset when it cannot check is nullable.
+const TYPE = { string: "string", bool: "boolean", list: "array", number: "number", integer: "integer", object: "object" };
+const live = async i => { const r = await fetch(`https://devnode.telegraphprotocol.com/engine/v1/intents/${i}`); if (!r.ok) throw new Error(`intent ${i} answered ${r.status}`); return (await r.json()).response?.fields ?? []; };
+const only = process.argv.slice(2); // slugs to build; none means every miner
+for (const m of JSON.parse(readFileSync("miners.json", "utf8")).filter(x => !only.length || only.includes(x.slug))) {
+  const fields = Object.fromEntries((await live(m.intent)).map(f => [f.name, f]));
+  const outType = f => { const t = TYPE[fields[f]?.type]; if (!t) throw new Error(`${m.slug}: ${f} has no type in the live ${m.intent} contract`); return t === "string" || t === "array" ? t : [t, "null"]; };
   const p = x => ({ name: x.name, type: x.type, intents: ["*"], description: x.description });
   const req = m.params.filter(x => x.required).map(p), opt = m.params.filter(x => !x.required).map(p);
   const doc = {
     version: "1", kind: "miner", slug: m.slug, protocol: "generic", name: m.name,
     description: `${m.does} Every "not found" is tested against known entries at the same moment. Sources: ${m.sources}.`,
     base_url: BASE_URL, docs: { repository: REPO_URL }, auth: { type: "none" },
+    // The node's schema requires both blocks, top level only. Its docs list them as optional; the node refused a YAML without them on 28 December.
+    input_schema: { type: "object", ...(req.length && { required: req.map(x => x.name) }),
+      properties: Object.fromEntries(m.params.map(x => [x.name, { type: x.type, description: x.description }])) },
+    output_schema: { type: "object", required: ["status", "summary", "alibi"], properties: {
+      ...Object.fromEntries(Object.keys(m.out ?? {}).map(f => [f, { type: outType(f), description: fields[f].description }])),
+      status: { type: "string", enum: ["found", "clear", "cannot_clear"], description: "found, clear, or cannot_clear when the check could not prove it would have found a known entry" },
+      summary: { type: "string", description: "One plain sentence a person can act on" },
+      alibi: { type: "object", description: "Source, source date, controls planted and caught, harmless control ignored, seed and time taken" } } },
     rate_limit_per_sec: 5, circuit_threshold: 5, circuit_cooldown_seconds: 30,
     errors: { message_path: "summary" },
     endpoints: [{ path: m.path, external_path: m.path, method: "GET", description: m.does, intents: [m.intent],

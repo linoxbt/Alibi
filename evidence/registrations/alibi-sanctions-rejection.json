@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-rejection",
+  "claim": "The network rejected registration 7579: its schema requires input_schema and output_schema",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/engine/validator/v1/miners/alibi-sanctions",
+  "exit_code": 0,
+  "ran_at": "2026-12-28T20:35:44.356Z",
+  "ms": 796,
+  "commit": "e9eec25e997a3a8f7aa068682a8354e382b9e284",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-sanctions-rejection.txt",
+  "sha256": "f7bdd5bae5de2b3ea46c1bab4b9de94942cdc8e4a64e1fac6f01aed7d466781b"
+}
