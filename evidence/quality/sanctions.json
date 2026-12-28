@@ -1,12 +1,12 @@
 {
   "id": "quality/sanctions",
-  "claim": "All four lists load. Every listed name is found as listed, without dots, in lower case and without accents or commas. People are found with a middle name dropped. The broken matcher is refused.",
+  "claim": "Finds every listed name with its dots, case and accents changed, and with words around it",
   "command": "npx tsx test/run-sanctions.ts",
   "exit_code": 0,
-  "ran_at": "2026-12-27T20:00:44.310Z",
-  "ms": 36351,
-  "commit": "647a599c9eeaeae60d5220520795a3f00392a200",
-  "dirty": false,
+  "ran_at": "2026-12-28T21:41:55.258Z",
+  "ms": 76376,
+  "commit": "bc08ea37ccd333029de07987470037871ee66449",
+  "dirty": true,
   "raw": "evidence/raw/quality/sanctions.txt",
-  "sha256": "cb0114714e1af9aadf8dd70ae6a005cc4aa3bcbaae291487552d65ce2b102d83"
+  "sha256": "3bb0465ab4a57bc0918448b1f93054c7ae1b28c6a50f3692aaff37056c6d8a55"
 }

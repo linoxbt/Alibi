@@ -1,0 +1,22 @@
+ok   HTTP 200 found        matched=true  listed     Qais al-Khazali, Iraq                        US SDN AL-KHAZALI, Qais, with a country | AL-KHAZALI, Qais
+ok   HTTP 200 found        matched=true  listed     Abdiqadir Mumin (Somalia)                    US SDN MUMIN, Abdiqadir, with a country in brackets | MUMIN, Abdiqadir
+ok   HTTP 200 found        matched=true  listed     Is Michel Rukunda sanctioned?                UN list, inside a question | RUKUNDA, Michel
+ok   HTTP 200 found        matched=true  listed     JAMAAH ANSHARUT DAULAH, Indonesia            UN list entity, with a country | JAMAAH ANSHARUT DAULAH
+ok   HTTP 200 found        matched=true  listed     Sergey Nikolayevich Perminov, born 1968      UK list, with a year of birth | PERMINOV, Sergey Nikolayevich
+ok   HTTP 200 found        matched=true  listed     vladimir zalmanovich litvin russia           UK list, lower case, country with no comma | LITVIN, Vladimir Zalmanovich
+ok   HTTP 200 found        matched=true  listed     Anton Vladimirovich Shipulin, Russian Federation EU list, with a country | SHIPULIN, Anton Vladimirovich
+ok   HTTP 200 found        matched=true  listed     Screen Nazir Mohammad Abdul Basir            EU list, with a request word in front | NAZIR MOHAMMAD ABDUL BASIR
+ok   HTTP 200 clear        matched=false not_listed Nestle S.A., Switzerland                     ordinary company with a country | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Samsung Electronics Co., Ltd. (Korea)        ordinary company with a country in brackets | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Is Unilever PLC on a sanctions list?         ordinary company inside a question | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Priya Raman, India                           made-up person with a country | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Tomasz Wierzbicki, born 1981                 made-up person with a year of birth | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Harbourline Freight Ltd, Kenya               made-up company with a country | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Olusegun Adeyemi-Clarke (Nigeria)            made-up person, hyphenated, country in brackets | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Check Lumenvale Analytics GmbH               made-up company with a request word in front | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 found        matched=true  odd        KU, Sung Sop, DPRK                           US SDN written as on the list, with a country after a second comma | KU, Sung Sop
+ok   HTTP 200 found        matched=true  odd        Alexander Banakh                             UK list Alexander Sergeevich BANAKH, middle name dropped | Alexander Sergeevich BANAKH
+ok   HTTP 200 found        matched=true  odd        Mohammed Yusip Karim Mohammed Yusip Karim    UN list name written twice | MOHAMMED YUSIP KARIM
+ok   HTTP 200 clear        matched=false odd        Mr. Q                                        a title and one letter | Not found. The same check caught 3 of 3 known entries tested the same way.
+
+20 of 20 right. False clears: 0. Slowest reply 64 ms, 95th percentile 32 ms.

@@ -2,8 +2,8 @@
  RUN  v5.1.2 /home/user/Alibi
 
 
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  08:32:03
-   Duration  173ms (import 59%, transform 19%, tests 17%, worker 5%)
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  21:44:01
+   Duration  206ms (import 59%, tests 24%, transform 12%, worker 5%)
 

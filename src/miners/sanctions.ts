@@ -4,9 +4,11 @@ import { type Check, rng } from "../alibi.js";
 import { key, norm, restyle, squash, styleOf, swap, jw, scriptOf, addrFormat, words } from "../names.js";
 
 export type Entry = { id: string; name: string; list: string; person: boolean; alias: boolean; addr?: boolean };
-/** how: "same" = the same name once spelling habits are removed. "one_word_more" = every word of the question is in the listed name,
- *  which has one more word. "similar" = a close spelling. Only "same", and "one_word_more" for a dropped middle name of a person, count as a match. */
-export type Hit = { list: string; listed_name: string; entry_id: string; score: number; how: "same" | "one_word_more" | "similar"; middle: boolean; person: boolean };
+/** how: "same" = the same name once spelling habits are removed. "within" = the listed name, word for word and in order, inside a longer
+ *  question such as "Kim Jong Un, North Korea". "one_word_more" = every word of the question is in the listed name, which has one more word.
+ *  "similar" = a close spelling. "same", "within", and "one_word_more" for a dropped middle name
+ *  of a person count as a match. span = the number of words of the listed name. */
+export type Hit = { list: string; listed_name: string; entry_id: string; score: number; how: "same" | "within" | "one_word_more" | "similar"; middle: boolean; person: boolean; span: number };
 
 /** Minimal RFC 4180 reader; Treasury's files are Latin-1 and end in a 0x1A byte. */
 export function csv(t: string) {
@@ -84,13 +86,24 @@ export function sanctionsCheck(entries: Entry[], asOf: string, normaliser: (s: s
   const primary = entries.filter(e => !e.alias && !e.addr && e.name.length > 5).map(prep);
   const named = entries.filter(e => !e.addr && scriptOf(e.name) !== "Latin" && scriptOf(e.name) !== "none").map(prep); // non-Latin names, aliases included
   const wallets = entries.filter(e => e.addr).map(prep);
-  const hit = (e: Entry, score: number, how: Hit["how"], middle = false): Hit => ({ list: e.list, listed_name: e.name, entry_id: e.id, score: +score.toFixed(3), how, middle, person: e.person });
+  const hit = (e: Entry, score: number, how: Hit["how"], middle = false): Hit => ({ list: e.list, listed_name: e.name, entry_id: e.id, score: +score.toFixed(3), how, middle, person: e.person, span: norm(e.name).length });
+  // Each listed name of two or more words in both word orders ("PETROV, Ivan" and "Ivan PETROV"), by its first word, to find it inside a
+  // longer question. A one-word listed name inside a longer question ("General" in "General Motors Co") is left out: it matched 579 of 7,940
+  // ordinary US-listed companies on 28 December.
+  const start = new Map<string, [number, string[]][]>();
+  if (fuzzy) entries.forEach((e, i) => { if (e.addr) return; const seen = new Set<string>();
+    for (const w of [norm(e.name), norm(swap(e.name))]) { const j = w.join(" "); if (w.length < 2 || seen.has(j) || squash(j).length < 5) continue; seen.add(j);
+      (start.get(w[0]) ?? start.set(w[0], []).get(w[0])!).push([i, w]); } });
   return {
     source: [...new Set(entries.map(e => e.list))].join(", "), asOf: async () => asOf,
     async lookup(q) {
       const k = normaliser(q); if (!k) return [];
       const ex = exact.get(k) ?? (fuzzy ? exact.get(squash(q)) ?? exact.get(squash(swap(q))) : undefined); if (ex) return ex.slice(0, 10).map(e => hit(e, 1, "same"));
       const qw = k.split(" "); if (!fuzzy || qw.length < 2) return [];
+      // A listed name, word for word and in order, inside a longer question. Longest listed name first.
+      const qo = norm(q), inside = new Map<number, number>();
+      qo.forEach((w, p) => { for (const [i, t] of start.get(w) ?? []) if (t.length < qo.length && t.every((x, j) => qo[p + j] === x)) inside.set(i, Math.max(inside.get(i) ?? 0, t.length)); });
+      if (inside.size) return [...inside].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([i]) => hit(entries[i], 0.95, "within"));
       // Every word of the question is in a listed name that has exactly one more word. Start from the rarest word.
       const seed = qw.map(w => every.get(w) ?? []).sort((a, b) => a.length - b.length)[0], sub: Hit[] = [];
       for (const i of seed) { const t = toks[i]; if (t.length !== qw.length + 1) continue; const rest = [...t]; let ok = true;
@@ -99,8 +112,9 @@ export function sanctionsCheck(entries: Entry[], asOf: string, normaliser: (s: s
       if (sub.length) return sub.sort((a, b) => Number(b.middle && b.person) - Number(a.middle && a.person)).slice(0, 10);
       const cand = new Map<number, number>();
       for (const w of qw) for (const i of tok.get(w) ?? []) cand.set(i, (cand.get(i) ?? 0) + 1);
-      return [...cand.keys()].map(i => ({ i, s: Math.min(jw(k, keys[i]), 1) * (toks[i].length === qw.length ? 1 : 0.95) }))
+      const close = [...cand.keys()].map(i => ({ i, s: Math.min(jw(k, keys[i]), 1) * (toks[i].length === qw.length ? 1 : 0.95) }))
         .filter(x => x.s >= 0.955).sort((a, b) => b.s - a.s).slice(0, 5).map(x => hit(entries[x.i], x.s, "similar"));
+      return close;
     },
     async plant(q, n, seed) {
       const st = styleOf(q), qk = key(q), r = rng(seed), out: string[] = [];
@@ -114,6 +128,9 @@ export function sanctionsCheck(entries: Entry[], asOf: string, normaliser: (s: s
       let pool = qs === "Latin" || qs === "none" ? primary.filter(e => e.k !== qk && e.script === "Latin" && (looksCompany ? !e.person && e.last === last : true)) : named.filter(e => e.script === qs && e.k !== qk);
       if (pool.length < n && (qs === "Latin" || qs === "none")) pool = primary.filter(e => e.k !== qk && e.script === "Latin" && e.person === !looksCompany);
       const take = (p: P[], f = (e: P) => restyle(e.name, st)) => { const e = pickFrom(p); pool = pool.filter(x => x !== e); out.push(f(e)); };
+      // Words around the name ("Kim Jong Un, North Korea"). One control is a listed name put before or after the question's own words.
+      if (qn >= 3 || /[,;:()?!]/.test(q)) { const p = pool.filter(e => e.n >= 2 && e.n <= 3 && !/,/.test(e.name) && squash(e.name).length >= 5);
+        if (p.length) take(p, e => { const w = q.trim().split(/\s+/), at = r() < 0.5 ? 0 : w.length; w.splice(at, 0, restyle(e.name, { ...st, comma: false })); return w.join(" "); }); }
       // A short question may have left out a middle name. One control is a listed name with one middle word removed.
       if (qn >= 2 && qn <= 3) { const p = pool.filter(e => e.w.length === qn + 1 && e.n === qn + 1);
         if (p.length) take(p, e => { const w = [...e.w]; w.splice(1 + Math.floor(r() * (w.length - 2)), 1); return restyle(w.join(" "), { ...st, comma: false }); }); }

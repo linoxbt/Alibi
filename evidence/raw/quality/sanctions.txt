@@ -1,18 +1,28 @@
 entries 98900 US 40887 UN 3778 UK 19848 EU 34387
-MERIDEIS D.O.O.                  found         3/3 dud true MERIDEIS D.O.O. 4ms
-MERIDEIS DOO                     found         3/3 dud true MERIDEIS D.O.O. 3ms
+MERIDEIS D.O.O.                  found         3/3 dud true MERIDEIS D.O.O. 5ms
+MERIDEIS DOO                     found         3/3 dud true MERIDEIS D.O.O. 4ms
 palea doo                        found         3/3 dud true PALEA D.O.O. 1ms
 Velinvestment d. o. o.           found         3/3 dud true VELINVESTMENT D.O.O. 2ms
-ROBNA KUCA METAL DOO             found         3/3 dud true ROBNA KUCA METAL D.O.O. 1ms
-Quillfern Bakery Supplies Ltd    clear         3/3 dud true  4ms
-Quillan Fernsby                  clear         3/3 dud true  12ms
+ROBNA KUCA METAL DOO             found         3/3 dud true ROBNA KUCA METAL D.O.O. 2ms
+Quillfern Bakery Supplies Ltd    clear         3/3 dud true  6ms
+Quillan Fernsby                  clear         3/3 dud true  14ms
 --- same queries, matcher broken on purpose (exact text only)
 MERIDEIS DOO                     cannot_clear  0/3 The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.
-Quillfern Bakery Supplies DOO    cannot_clear  2/3 The check missed 1 of 3 entries that are known to exist, so its no means nothing right now.
+Quillfern Bakery Supplies DOO    cannot_clear  0/3 The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.
 quillfern bakery doo             cannot_clear  0/3 The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.
 John Quillfern                   cannot_clear  1/3 The check missed 2 of 3 entries that are known to exist, so its no means nothing right now.
-US-listed companies 7940 found 2 clear 7924 cannot_clear 0 avg ms 3.55
-near 14
+US-listed companies 7940 found 2 clear 7915 cannot_clear 0 avg ms 6.19
+near 23
+US-listed companies that contain a listed name 9 of which two words or more (counted as a match) 9
+M&T BANK CORP -> T-BANK (2 words)
+Londian Wason New Energy Tech Inc. -> NEW ENERGY (2 words)
+DAQO NEW ENERGY CORP. -> NEW ENERGY (2 words)
+Black Rock Coffee Bar, Inc. -> BLACK ROCK (2 words)
+Ping An Biomedical Co., Ltd. -> PING AN (2 words)
+Bogd FT Ltd -> FT Ltd (2 words)
+ZKGC New Energy Ltd -> NEW ENERGY (2 words)
+Clean Vision Corp -> CLEAN VISION (2 words)
+Japan Post Bank Co., Ltd. -> Post Bank (2 words)
 
 CARVANA CO. -> CARVANA COMPANY (1)
 SUN -> SUN (1)
@@ -20,7 +30,7 @@ recall as_listed 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 79
 recall no_dots 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
 recall lower 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
 recall no_accents_commas 35000 / 35000 US 19778/19778, UN 1003/1003, UK 6310/6310, EU 7909/7909 []
-recall reversed 34977 / 35000 US 19757/19778, UN 1003/1003, UK 6310/6310, EU 7907/7909 [
+recall reversed 34980 / 35000 US 19760/19778, UN 1003/1003, UK 6310/6310, EU 7907/7909 [
   'ACCESOS ELECTRONICOS S.A.DE C.V.',
   'JAIME JEREZ V. Y CIA. S.C.S. JERGAL S.C.S.',
   'J & E S. DE R.L. DE C.V.',
@@ -30,17 +40,21 @@ recall reversed 34977 / 35000 US 19757/19778, UN 1003/1003, UK 6310/6310, EU 790
   'FLEURETTE ENERGY I B.V.',
   'FLEURETTE AFRICA RESOURCES I B.V.',
   'B-WORK S.A.S.',
-  'RADOVAN RADIC B.I., P.P. EU RR GRADNJA',
   'ZARKO VESELINOVIC B.I., S.T.R. KRISTAL',
-  'RADULE STEVIC B.I., P.T.P. RAD'
+  'T.G.A. D.O.O. ZA TRGOVINU I USLUGE',
+  'JOINT STOCK COMPANY MACHINE-BUILDING ENGINEERING OFFICE FAKEL NAMED AFTER AKADEMIKA P. D. GRUSHINA'
 ]
-recall middle_word_dropped 13311 / 13432 counted as a match 13268 [
+recall middle_word_dropped 13317 / 13432 counted as a match 13074 [
   'HUSAYN, Zayn al-Abidin Muhammad',
   'AL-IRAQI, Abd al-Hadi',
-  'AL-LIBI, Abd al-Muhsin',
   'AL-TIKRITI, Hani abd-al-Latif Tilfah',
   'AL-TIKRITI, Rafi abd-al-Latif Tilfah',
   "MA'RUF, Taha Muhyi-al-Din",
   "AL-SAD'UN, Abd-al-Baqi abd-al-Karim Abdallah",
-  'ABD-AL-GHAFUR, Humam abd-al-Khaliq'
+  'ABD-AL-GHAFUR, Humam abd-al-Khaliq',
+  "AL-TIKRITI, Sa'd abd-al-Majid al-Faysal"
 ]
+recall words_around
+frame 1 "NAME, Russia": found 34064 / 35000, counted as a match 34061, missed CUBAEXPORT ; CUBAFRUTAS ; CUBANATUR ; CUBATABACO ; HAVANATUR ; INTERCONSULT
+frame 2 "NAME (born 1970)": found 34061 / 35000, counted as a match 34061, missed CUBAEXPORT ; CUBAFRUTAS ; CUBANATUR ; CUBATABACO ; HAVANATUR ; INTERCONSULT
+frame 3 "Is NAME sanctioned?": found 34061 / 35000, counted as a match 34061, missed CUBAEXPORT ; CUBAFRUTAS ; CUBANATUR ; CUBATABACO ; HAVANATUR ; INTERCONSULT
