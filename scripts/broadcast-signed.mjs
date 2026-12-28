@@ -26,7 +26,10 @@ for (const [i, { t, from }] of txs.entries()) {
 let rc, tx;
 for (const [i, { r, t }] of txs.entries()) {
   if (t.nonce < start) { console.log(`skip ${i + 1}: nonce ${t.nonce} is already used`); continue; }
-  if (i === txs.length - 1) { const sim = await pub.call({ account: me, to: t.to, data: t.data }).catch(e => stop(`the contract refuses the registration: ${e.shortMessage ?? e.message}`)); console.log("ok   the contract accepts the registration"); }
+  if (i === txs.length - 1) { await pub.call({ account: me, to: t.to, data: t.data }).catch(e => stop(`the contract refuses the registration: ${e.shortMessage ?? e.message}`));
+    // A call has no gas limit, so it can pass while the signed transaction would run out. Compare with an estimate.
+    const need = await pub.estimateGas({ account: me, to: t.to, data: t.data }); if (t.gas < need * 11n / 10n) stop(`the registration allows ${t.gas} gas and needs about ${need}`);
+    console.log(`ok   the contract accepts the registration, needs about ${need} gas of ${t.gas}`); }
   tx = await pub.sendRawTransaction({ serializedTransaction: r }); rc = await pub.waitForTransactionReceipt({ hash: tx, confirmations: 1, timeout: 300_000 });
   console.log(`${rc.status === "success" ? "sent" : "FAILED"} ${i + 1}: ${tx} in block ${rc.blockNumber}`); if (rc.status !== "success") stop(`transaction ${i + 1} reverted`);
 }
