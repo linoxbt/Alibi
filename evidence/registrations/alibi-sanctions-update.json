@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-update",
+  "claim": "Miner 7579 updated to the YAML with input_schema and output_schema",
+  "command": "node scripts/broadcast-signed.mjs alibi-sanctions evidence/registrations/alibi-sanctions-signed-update.json https://raw.githubusercontent.com/linoxbt/Alibi/4063bebbf8994b0fd3a719ab15d4adc01ddca2ec/yaml/alibi-sanctions.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-28T21:15:15.443Z",
+  "ms": 13488,
+  "commit": "b8b9cd0b6891467ae7da7cc2fb2135e143231d72",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-sanctions-update.txt",
+  "sha256": "a693d5d79fdce2b49dee803d503b3b7eb1e126aed564b4f665425797b208053d"
+}
