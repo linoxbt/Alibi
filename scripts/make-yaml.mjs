@@ -29,11 +29,12 @@ for (const m of JSON.parse(readFileSync("miners.json", "utf8")).filter(x => !onl
     errors: { message_path: "summary" },
     endpoints: [{ path: m.path, external_path: m.path, method: "GET", description: m.does, intents: [m.intent],
       params: { query: { ...(req.length && { required: req }), ...(opt.length && { optional: opt }) } } }],
-    semantics: { signal_mapping: { label_field: "status", reason_field: "summary" }, supported_intents: [m.intent] },
+    // The primary decision is the field the intent is scored on, when the miner returns it.
+    semantics: { signal_mapping: { label_field: Object.keys(m.out ?? {}).find(f => fields[f]?.scored) ?? "status", reason_field: "summary" }, supported_intents: [m.intent] },
   };
   if (m.out) doc.intent_mapping = { [m.intent]: { endpoint: m.path,
     input: Object.fromEntries(m.params.map(x => [x.name, { from: x.name, how: x.description }])),
-    output: Object.fromEntries(Object.entries(m.out).map(([field, path]) => [field, { path }])) } };
+    output: Object.fromEntries(Object.entries(m.out).map(([field, path]) => [field, { path, ...(fields[field]?.unit && { unit: fields[field].unit }) }])) } };
   writeFileSync(`yaml/${m.slug}.yaml`, YAML.stringify(doc, { lineWidth: 0 }));
 }
 console.log("wrote yaml/ for every miner in miners.json");

@@ -1,12 +1,12 @@
 {
   "id": "setup/unit-tests",
-  "claim": "10 of 10 unit tests pass on the starter kit",
+  "claim": "Unit tests pass",
   "command": "npx vitest run",
   "exit_code": 0,
-  "ran_at": "2026-12-27T08:32:03.270Z",
-  "ms": 627,
-  "commit": "33506f361ff978149e02d193d4fbfb93985ea83f",
+  "ran_at": "2026-12-28T21:44:00.560Z",
+  "ms": 682,
+  "commit": "bc08ea37ccd333029de07987470037871ee66449",
   "dirty": true,
   "raw": "evidence/raw/setup/unit-tests.txt",
-  "sha256": "c39f0700a8b53be78fc8554c787c967404c3f5f7d2d49085fd3a7aa95cbf9ed4"
+  "sha256": "1664f91cc1055ac84d5e0afe6caad55cfa17b63ae6d9fe500429c36bbe200207"
 }

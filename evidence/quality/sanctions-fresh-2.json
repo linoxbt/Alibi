@@ -1,0 +1,12 @@
+{
+  "id": "quality/sanctions-fresh-2",
+  "claim": "20 new inputs with words around the names: 20 of 20 right, 0 false clears",
+  "command": "npx tsx test/fresh-sanctions-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-28T21:43:59.600Z",
+  "ms": 908,
+  "commit": "bc08ea37ccd333029de07987470037871ee66449",
+  "dirty": true,
+  "raw": "evidence/raw/quality/sanctions-fresh-2.txt",
+  "sha256": "4e8a29311879ea19ff7e0ab6ebfe6e5fccd93ee0f9622d90f5dd29854f2be1fe"
+}

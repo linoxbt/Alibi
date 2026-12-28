@@ -75,8 +75,9 @@
     "The first registration transaction for alibi-sanctions ran out of gas: it was given 1,500,000 and needed about 2,330,000. It cost about 0.0014 test ETH. The second attempt registered it as miner 7579. Proof: evidence/registrations/alibi-sanctions-broadcast.json.",
     "The network rejected registration 7579 on 28 December: its schema requires top-level input_schema and output_schema, which the YAML builder did not write. Telegraph's docs list both as optional. Proof: evidence/registrations/alibi-sanctions-rejection.json.",
     "After the YAML fix the network tested miner 7579 and rejected it: 0 of 5 graded answers passed, 3 needed. Proof: evidence/registrations/alibi-sanctions-rejection-2.json.",
-    "A listed name with other words around it, such as \"Vladimir Putin, Russia\", is answered clear. The controls never carry extra words, so they do not catch this. Not fixed yet.",
-    "Only the sanctions miner is built. It is registered as miner 7579 and not approved."
+    "A listed name of one word, or of fewer than 5 letters, is not found when other words are around it: 939 of 35,000 listed names, such as CUBAEXPORT in \"CUBAEXPORT, Russia\". The controls never test that shape. Proof: evidence/quality/sanctions.json.",
+    "9 of 7,940 ordinary US-listed companies now count as a match because they contain a listed name of two words, such as \"Japan Post Bank\" containing \"Post Bank\". Before this change it was 2. Proof: evidence/quality/sanctions.json.",
+    "Only the sanctions miner is built. It is registered as miner 7579 and not approved; the fix for names with words around them is not yet sent to the network."
   ],
   "reproduce": [
     "git clone https://github.com/YOUR_GITHUB/alibi && cd alibi && npm ci",
