@@ -74,7 +74,9 @@
     "The UN list's terms allow personal, non-commercial use only. A request for permission is drafted but not sent yet.",
     "The first registration transaction for alibi-sanctions ran out of gas: it was given 1,500,000 and needed about 2,330,000. It cost about 0.0014 test ETH. The second attempt registered it as miner 7579. Proof: evidence/registrations/alibi-sanctions-broadcast.json.",
     "The network rejected registration 7579 on 28 December: its schema requires top-level input_schema and output_schema, which the YAML builder did not write. Telegraph's docs list both as optional. Proof: evidence/registrations/alibi-sanctions-rejection.json.",
-    "Only the sanctions miner is built. Its fixed YAML is not yet sent to the network."
+    "After the YAML fix the network tested miner 7579 and rejected it: 0 of 5 graded answers passed, 3 needed. Proof: evidence/registrations/alibi-sanctions-rejection-2.json.",
+    "A listed name with other words around it, such as \"Vladimir Putin, Russia\", is answered clear. The controls never carry extra words, so they do not catch this. Not fixed yet.",
+    "Only the sanctions miner is built. It is registered as miner 7579 and not approved."
   ],
   "reproduce": [
     "git clone https://github.com/YOUR_GITHUB/alibi && cd alibi && npm ci",
