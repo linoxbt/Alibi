@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-rejection-2",
+  "claim": "The network rejected miner 7579 after the update: 0 of 5 graded answers passed, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7579/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-28T21:32:28.398Z",
+  "ms": 850,
+  "commit": "0310d853507c7940950c42303b51bb529a6c0702",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-sanctions-rejection-2.txt",
+  "sha256": "81d813062948772dd37888a3717a9dad3852984a50537c8ac3a536cc0c046747"
+}
