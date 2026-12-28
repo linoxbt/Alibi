@@ -1,0 +1,12 @@
+{
+  "id": "quality/sanctions-fresh-2-live",
+  "claim": "The 20 new inputs against the hosted miner",
+  "command": "npx tsx test/fresh-sanctions-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-28T21:46:08.391Z",
+  "ms": 3373,
+  "commit": "4e240cd6f354960041e3d82063cf060e7ef74992",
+  "dirty": false,
+  "raw": "evidence/raw/quality/sanctions-fresh-2-live.txt",
+  "sha256": "b8a4cf389078ff98c2c26a29c2e5398cf263858c8a3aed6187cfd3b632bc774f"
+}
