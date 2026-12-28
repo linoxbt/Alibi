@@ -9,6 +9,53 @@ docs:
   repository: https://github.com/linoxbt/Alibi
 auth:
   type: none
+input_schema:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      description: Person or company name exactly as written in the request.
+output_schema:
+  type: object
+  required:
+    - status
+    - summary
+    - alibi
+  properties:
+    name:
+      type: string
+      description: The person or entity screened
+    matched:
+      type:
+        - boolean
+        - "null"
+      description: Whether the name matched a sanctions-list entry
+    matches:
+      type: array
+      description: Matching sanctions-list entries
+    lists:
+      type: array
+      description: Sanctions lists checked or matched (e.g. OFAC SDN)
+    match_score:
+      type:
+        - number
+        - "null"
+      description: Best fuzzy-match score, 0 to 1
+    status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+    summary:
+      type: string
+      description: One plain sentence a person can act on
+    alibi:
+      type: object
+      description: Source, source date, controls planted and caught, harmless control ignored, seed and time taken
 rate_limit_per_sec: 5
 circuit_threshold: 5
 circuit_cooldown_seconds: 30

@@ -50,7 +50,8 @@
 - An ordinary US-listed company named Sun matches a ship called SUN on the UK list, and Carvana Co. matches a listed "Carvana Company". Both are name matches, not proof of identity.
 - The UN list's terms allow personal, non-commercial use only. A request for permission is drafted but not sent yet.
 - The first registration transaction for alibi-sanctions ran out of gas: it was given 1,500,000 and needed about 2,330,000. It cost about 0.0014 test ETH. The second attempt registered it as miner 7579. Proof: evidence/registrations/alibi-sanctions-broadcast.json.
-- Only the sanctions miner is built. It is registered and waiting for the network's test.
+- The network rejected registration 7579 on 28 December: its schema requires top-level input_schema and output_schema, which the YAML builder did not write. Telegraph's docs list both as optional. Proof: evidence/registrations/alibi-sanctions-rejection.json.
+- Only the sanctions miner is built. Its fixed YAML is not yet sent to the network.
 
 ## Check the score yourself
 

@@ -8,7 +8,7 @@ for (const f of process.argv.slice(2)) {
   const raw = readFileSync(f), e = []; let d; try { d = YAML.parse(raw.toString("utf8")); } catch (x) { e.push("not valid YAML: " + x.message); d = {}; }
   const only = (o, ok, w) => { for (const k of Object.keys(o ?? {})) if (!ok.includes(k)) e.push(`${w}: ${k} is not an allowed field`); };
   only(d, TOP, "root"); only(d.auth, AUTH, "auth"); only(d.semantics?.signal_mapping, SIG, "signal_mapping");
-  for (const k of ["version", "kind", "slug", "name", "base_url"]) if (!d[k]) e.push(`root: ${k} is required`);
+  for (const k of ["version", "kind", "slug", "name", "base_url", "input_schema", "output_schema"]) if (!d[k]) e.push(`root: ${k} is required`); // the node requires both schemas though its docs say optional
   if (d.version !== "1") e.push('version must be the string "1"');
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug ?? "") || !/[a-z]/.test(d.slug ?? "")) e.push("slug must be kebab-case with a letter");
   if (!/^https?:\/\//.test(d.base_url ?? "")) e.push("base_url must start with http:// or https://");
