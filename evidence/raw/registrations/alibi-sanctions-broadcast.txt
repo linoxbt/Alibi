@@ -1,0 +1,8 @@
+ok   1: nonce 0, mint, signed by 0x4842b371cf0f44f772333a528de5c51d6e947ccd
+ok   2: nonce 1, approve, signed by 0x4842b371cf0f44f772333a528de5c51d6e947ccd
+ok   3: nonce 2, registerMiner, signed by 0x4842b371cf0f44f772333a528de5c51d6e947ccd
+sent 1: 0xfa5eb50c14b771a1b4b62aac06858420654be113ae1d2aacdcd25237626b1e3a in block 12432035
+sent 2: 0x961531a9e3a159bd7d86fc4ac1a1e9033fb4c9b9b25e2d1f38f9ee4de337a2c8 in block 12432036
+ok   the contract accepts the registration
+FAILED 3: 0x8411d4b141fcd675f84da23a65c143255651993177602218bc0d08b62340d5c5 in block 12432037
+STOP transaction 3 reverted
