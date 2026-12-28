@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-broadcast",
+  "claim": "alibi-sanctions registered on Sepolia from transactions the owner signed in PayBox",
+  "command": "node scripts/broadcast-signed.mjs alibi-sanctions evidence/registrations/alibi-sanctions-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/2a46e69cf948cd3f0e2533fc48005b5bdfb9e7d1/yaml/alibi-sanctions.yaml",
+  "exit_code": 1,
+  "ran_at": "2026-12-28T20:08:17.350Z",
+  "ms": 34931,
+  "commit": "2a46e69cf948cd3f0e2533fc48005b5bdfb9e7d1",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-sanctions-broadcast.txt",
+  "sha256": "2d07b587480f5c39979dceea37aa38df8f0cab769f01a6c2422c62e53b4f620b"
+}
