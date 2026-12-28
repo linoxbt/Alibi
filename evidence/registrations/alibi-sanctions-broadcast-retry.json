@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-broadcast-retry",
+  "claim": "alibi-sanctions registered on Sepolia, second attempt with enough gas",
+  "command": "node scripts/broadcast-signed.mjs alibi-sanctions evidence/registrations/alibi-sanctions-signed-retry.json https://raw.githubusercontent.com/linoxbt/Alibi/2a46e69cf948cd3f0e2533fc48005b5bdfb9e7d1/yaml/alibi-sanctions.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-28T20:17:13.884Z",
+  "ms": 17796,
+  "commit": "baf2650abbffce835269e42d943d8e3ffd9275f0",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-sanctions-broadcast-retry.txt",
+  "sha256": "4cde47f01af1ae90c1824180cccb19e684800ebb6459e78a4922a5d54d209456"
+}
