@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-fresh-local",
+  "claim": "Checks 20 new addresses on a local server: 8 listed, 8 public services, 4 odd",
+  "command": "npx tsx test/fresh-ip.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:49:30.204Z",
+  "ms": 1609,
+  "commit": "6fbe39bc510d4b1582d945ae44dbcc5444173d74",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-fresh-local.txt",
+  "sha256": "ee9dbe50486729c3044363ba930969b83b5d83cc2f175156cced14c44b9c03ca"
+}

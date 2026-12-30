@@ -248,7 +248,8 @@
     "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
     "used_by": [
       "alibi-indicator",
-      "alibi-blocklists"
+      "alibi-blocklists",
+      "alibi-ip"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://raw.githubusercontent.com/stamparm/ipsum/master/LICENSE",
@@ -262,7 +263,8 @@
     "url": "https://check.torproject.org/torbulkexitlist",
     "used_by": [
       "alibi-indicator",
-      "alibi-blocklists"
+      "alibi-blocklists",
+      "alibi-ip"
     ],
     "terms_checked": null,
     "terms_url": "https://check.torproject.org/torbulkexitlist",

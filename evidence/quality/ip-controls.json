@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-controls",
+  "claim": "Clears clean addresses only with 3 of 3 controls caught (IPsum, inside a DROP block, Tor exit) and the dud ignored, and refuses broken lists",
+  "command": "npx tsx test/run-ip.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:49:28.038Z",
+  "ms": 2124,
+  "commit": "6fbe39bc510d4b1582d945ae44dbcc5444173d74",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-controls.txt",
+  "sha256": "b2a145a40e2e566f0ce168f8256fbae690a880c2e1790bcff612cfa00210be42"
+}
