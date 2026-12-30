@@ -39,7 +39,7 @@
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | not measured | built, not registered | 0 of 20 new inputs | not measured | 3551 | [proof](evidence/quality/transfer-fresh-live.json) |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
 | Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | registered, not tested yet | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/quality/storm-fresh-live.json) |
 
