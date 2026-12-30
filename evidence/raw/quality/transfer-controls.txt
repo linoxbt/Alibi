@@ -1,0 +1,13 @@
+ok   ethereum  false claim on a real tx clear 3/3 dud_ignored=true 791 ms controls {"hash":"0xce2fb00ce65e685021c99d109917de8e3deb0a0f61c60495aa8b41c8ceebf6f6","to":"0x64557 | {"hash":"0xea6f1cdb66a2be39871f9aec76ba00a33e839f59084ac338fb2a011b7cb305f6","to":"0xf9321 | {"hash":"0x86d1d5e6e2ed407fff3693e7e7c32230b85e2b6c4105b9f4e889baef97ff91b1","to":"0x03f34
+ok   ethereum  hash nobody made      clear 3/3 dud_ignored=true 646 ms controls {"hash":"0x0daa2e5f82e1d77f80c29120ebd773adbc9139b3c8dd1093e18434b8993308bb"} | {"hash":"0x4ae718ecd21549c969ba205f48dad98c670a371c20992e8994abaaa5e17a0203"} | {"hash":"0xc5b9fdbf8ec4712cd20da3e31ebb4382029baeb14772dec1ab8201082959b974"}
+ok   base      false claim on a real tx clear 3/3 dud_ignored=true 1207 ms controls {"hash":"0x604a02e6d095d7bf7869195f70005ab2a882946a5393b7a3a51d72061b9276de","to":"0x8c37f | {"hash":"0xea704a1b8dab5ce2dce598cc0a46828369a17d4f90aea00514e75cdaa51b684e","to":"0x278d8 | {"hash":"0xe196ae04798585552fd8034117e2afb412a60e381ed13e9530b924217a16b94e","to":"0x52a49
+ok   base      hash nobody made      clear 3/3 dud_ignored=true 458 ms controls {"hash":"0x7042a0671351e7a5e6a35426607a97d75e95ea5ece692d4e3d1e65ce27480f40"} | {"hash":"0x46bdcfbd5af6d8e4325b5439a59415563a5f3542718766f532e923716d7bce96"} | {"hash":"0x8ca8d62b229c135f14f6ab50ba47e4d314edc876b2a5824770bc2d5ebd6e51e0"}
+ok   bnb       false claim on a real tx clear 3/3 dud_ignored=true 1287 ms controls {"hash":"0x2dc7c54bf8ac8069d5f340148f0e8ac392b5bb4a63a84733da0e4ddb05f1d0d6","to":"0x16967 | {"hash":"0xcb6715befd71f6ea93ca944a9bb67475e514409f3e2c35f6b0ed2db0ec66b4ce","to":"0x6ed60 | {"hash":"0x53b4d2872f22d2e562506b295f4962ab9cab131fa2f2d8b870fa84fc83dbb1d3","to":"0xd9c50
+ok   bnb       hash nobody made      clear 3/3 dud_ignored=true 386 ms controls {"hash":"0x109973680f1ed5918274548e249ec0a2ce88bd544298fe2a4995af40295b8ec0"} | {"hash":"0x57a80a47af810d92dd977dd81205da04d8a6886aebab090bcb45733401ffc3a3"} | {"hash":"0xd9ad4a931e8738c7e5aa7fa46fb16ac0c9bbacd8a8da322ed6f5e20fa6def29a"}
+ok   bitcoin   hash nobody made      clear 3/3 dud_ignored=true 1355 ms
+ok   broken (503): cannot_clear
+ok   broken (503): cannot_clear
+ok   broken (throw): cannot_clear
+ok   broken (throw): cannot_clear
+
+7 of 7 false claims answered "not confirmed" with 3 of 3 real transfers caught and the doctored one refused; 4 of 4 broken lookups refused
