@@ -1,0 +1,11 @@
+Phishing.Database 393374 domains
+ok   https://www.mozilla.org/ clear 3/3 controls https://172.86.124.240/, https://malware.testcategory.com/, https://secure.eicar.org/eicar.com.txt
+ok   https://docs.python.org/3/ clear 3/3 controls https://1211-afe5.vercel.app/, https://malware.testcategory.com/, https://secure.eicar.org/eicar.com.txt
+ok   https://en.wikipedia.org/wiki/Certificate_authority clear 3/3 controls https://42fcct5fauthorize2fcallb5ponsemode3d.weebly.com/, https://malware.testcategory.com/, https://secure.eicar.org/eicar.com
+scanner that never reads the content: cannot_clear
+ok   refused: http://127.0.0.1/
+ok   refused: http://169.254.169.254/latest/meta-data/
+ok   refused: http://[::1]/
+ok   refused: http://10.0.0.5/
+a public name that points to 127.0.0.1: refused (getaddrinfo ENOTFOUND localtest.me)
+harmless pages safe with 3 of 3 controls caught; blind scanner, private addresses and a name pointing inside refused

@@ -1,0 +1,12 @@
+{
+  "id": "quality/urlscan-controls",
+  "claim": "With the real phishing list, harmless pages are safe only with 3 of 3 controls caught; a blind scanner and private addresses are refused",
+  "command": "npx tsx test/run-urlscan.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:36:38.362Z",
+  "ms": 4789,
+  "commit": "796807915a143408d49dfa6f3b291dba89ee2682",
+  "dirty": true,
+  "raw": "evidence/raw/quality/urlscan-controls.txt",
+  "sha256": "6c7caec54bfffd9e6ef89511fd3796461eae5e485cc370538d38b67b00a8517d"
+}

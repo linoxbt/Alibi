@@ -262,7 +262,8 @@
     "source": "Phishing.Database active domains",
     "url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
     "used_by": [
-      "alibi-indicator"
+      "alibi-indicator",
+      "alibi-url-live"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/LICENSE",
@@ -275,7 +276,8 @@
     "source": "Cloudflare security DNS (1.1.1.2)",
     "url": "https://security.cloudflare-dns.com/dns-query",
     "used_by": [
-      "alibi-indicator"
+      "alibi-indicator",
+      "alibi-url-live"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://developers.cloudflare.com/1.1.1.1/terms-of-use/",
@@ -283,5 +285,18 @@
     "limits": "none stated",
     "credit": "Cloudflare 1.1.1.1 for Families",
     "note": "The same free public resolver service, and the same terms, as the DNS miner's Cloudflare entry; this address answers 0.0.0.0 for malware and phishing names. Its test names malware.testcategory.com and phishing.testcategory.com are blocked and serve as controls."
+  },
+  {
+    "source": "EICAR test file",
+    "url": "https://secure.eicar.org/eicar.com, https://secure.eicar.org/eicar.com.txt, https://malware.wicar.org/data/eicar.com",
+    "used_by": [
+      "alibi-url-live"
+    ],
+    "terms_checked": null,
+    "terms_url": "https://www.eicar.org/download-anti-malware-testfile/",
+    "allows_paid_use": null,
+    "limits": "one 68-byte download per question",
+    "credit": "EICAR",
+    "note": "The EICAR test file is a harmless string that antivirus software is built to flag. Served by EICAR itself and by WICAR, a site of test pages for scanners. Used only as a control for the content scan. Terms page not read; the file exists to be downloaded for testing."
   }
 ]

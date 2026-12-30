@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -105,6 +105,15 @@ app.get("/indicator", async c => {
     : v.status === "clear" ? `${k.value} is on none of the lists checked${tor ? " for abuse, though it is a Tor exit node" : ""}. ${v.why}` : v.why;
   return c.json({ malicious: v.status === "found" ? true : v.status === "clear" ? false : null, indicator: raw, kind: k.kind, status: v.status, summary,
     listings: v.status === "cannot_clear" ? null : v.hits, tor_exit: k.kind === "ip" ? tor : undefined, alibi: v.alibi });
+});
+const urls = urlCheck();
+app.get("/url-scan", async c => {
+  const raw = z.string().trim().min(1, "url is missing").max(2000).parse(c.req.query("url")), u = urlOf(raw);
+  if (!u) throw new Error(`${raw} is not a public http or https address`);
+  const v = await withAlibi(urls, u.href);
+  const summary = v.status === "found" ? `Not safe: ${v.hits.map(h => h.detail).join("; ")}.` : v.status === "clear"
+    ? `No warning for ${u.href}: not on the phishing list, not blocked by Cloudflare's security resolver, and the page did not serve the test malware file. ${v.why}` : v.why;
+  return c.json({ safe: v.status === "clear" ? true : v.status === "found" ? false : null, url: u.href, status: v.status, summary, findings: v.status === "cannot_clear" ? null : v.hits, alibi: v.alibi });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {
