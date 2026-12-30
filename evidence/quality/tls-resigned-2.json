@@ -1,0 +1,12 @@
+{
+  "id": "quality/tls-resigned-2",
+  "claim": "With the four badssl.com controls: in this container, which re-signs all TLS traffic, every TLS answer is cannot_clear",
+  "command": "npx tsx test/run-tls.ts expect-resigned",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:17:38.049Z",
+  "ms": 608,
+  "commit": "80e4ee6b1bb409120da85e31951813df5503fc11",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tls-resigned-2.txt",
+  "sha256": "a2cbe1692ad464d36a73ec057fe678741785eefe91c494cae47ac135f42b04e3"
+}

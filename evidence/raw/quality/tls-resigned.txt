@@ -1,0 +1,13 @@
+ok   expired.badssl.com           wants a problem  -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   self-signed.badssl.com       wants a problem  -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   wrong.host.badssl.com        wants a problem  -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   untrusted-root.badssl.com    wants a problem  -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   expired-rsa-dv.ssl.com       wants a problem  -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   example.com                  wants no problem -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   example.org                  wants no problem -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   badssl.com                   wants no problem -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   www.iana.org                 wants no problem -> no problem | issuer Anthropic, Egress Gateway SDS Issuing CA (production)
+ok   question github.com: cannot_clear, 0 of 3 known-bad caught (The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.)
+ok   question example.net: cannot_clear, 0 of 3 known-bad caught (The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.)
+ok   question expired.badssl.com: cannot_clear, 0 of 3 known-bad caught (The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.)
+every answer was cannot_clear, as it must be on a network that re-signs certificates

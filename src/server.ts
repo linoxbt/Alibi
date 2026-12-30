@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -77,6 +77,18 @@ app.get("/papers", async c => {
   return c.json({ answer, paper_titles: v.status === "cannot_clear" ? null : top.map(p => p.title), dois: v.status === "cannot_clear" ? null : top.map(p => p.doi),
     total_matches: v.status === "found" ? f.papers.length : v.status === "clear" ? 0 : null, brief, query: raw,
     status: v.status, summary: v.status === "found" ? `${f.papers.length} matching paper${f.papers.length === 1 ? "" : "s"}, first: "${top[0].title}"${top[0].year ? ` (${top[0].year})` : ""}.` : v.status === "clear" ? `No paper matches "${q}". ${v.why}` : v.why, alibi: v.alibi });
+});
+const tlsc = tlsCheck();
+app.get("/tls", async c => {
+  const raw = z.string().trim().min(1, "host is missing").max(300).parse(c.req.query("host") ?? c.req.query("domain") ?? c.req.query("url")), t = target(raw);
+  if (!t) throw new Error(`${raw} is not a host name such as github.com`);
+  const key = t.port === 443 ? t.host : `${t.host}:${t.port}`, v = await withAlibi(tlsc, key), i = tlsc.info.get(key);
+  const valid = v.status === "clear" ? true : v.status === "found" ? false : null;
+  const summary = v.status === "found" ? `The certificate of ${key} is not valid: ${v.hits.map(p => p.problem).join(", ")}. Browsers will warn or refuse.`
+    : v.status === "clear" ? `The certificate of ${key} is valid and trusted${i?.days_left != null ? ` for ${i.days_left} more days` : ""}, issued by ${i?.issuer ?? "an unnamed issuer"}. The same check caught ${v.alibi.caught} of ${v.alibi.planted} known-bad certificates.`
+    : v.why;
+  return c.json({ certificate_valid: valid, host: key, status: v.status, summary, problems: v.status === "cannot_clear" ? null : v.hits,
+    issuer: i?.issuer ?? null, subject: i?.subject ?? null, valid_from: i?.valid_from ?? null, valid_to: i?.valid_to ?? null, days_left: i?.days_left ?? null, alibi: v.alibi });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {
