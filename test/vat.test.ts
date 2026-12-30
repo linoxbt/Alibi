@@ -29,3 +29,9 @@ test("a broken lookup answers cannot_clear, never clear", async () => {
     const v = await withAlibi(vatCheck(cc).check, q); expect(v.status).toBe("cannot_clear"); } }
   finally { vi.unstubAllGlobals(); }
 });
+test("a Finnish record is reused for as long as PRH's cache-control allows, and a 429 is retried once", async () => {
+  const { prhGet } = await import("../src/miners/vat.js"); let calls = 0;
+  vi.stubGlobal("fetch", (async () => { calls++; return calls === 1 ? new Response("slow down", { status: 429 })
+    : new Response(JSON.stringify({ totalResults: 0, companies: [] }), { status: 200, headers: { "cache-control": "max-age=3600" } }); }) as unknown as typeof fetch);
+  try { await prhGet("1234567-1"); await prhGet("1234567-1"); expect(calls).toBe(2); } finally { vi.unstubAllGlobals(); }
+}, 10000);
