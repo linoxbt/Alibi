@@ -1,0 +1,1 @@
+{"registration_id":7805,"slug":"alibi-papers","activation_status":"pending","mode":"enforce","intents":[{"intent_id":"ACADEMIC_SEARCH_GENERAL","state":"approved","basis":"graded","asked":5,"answered":5,"graded":5,"passed":5,"reason":"passed 5 of 5 graded questions; needed 3","decided_at":"2026-12-30T08:17:34Z","attempts":1,"routable":false}]}

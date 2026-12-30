@@ -3,10 +3,10 @@
   "rows": [
     {
       "measure": "Miners past the network's entry test",
-      "result": "1 of 22",
+      "result": "6 of 22",
       "target": "18 or more",
       "pass": false,
-      "proof": "evidence/registrations/alibi-sanctions-approved.json"
+      "proof": "evidence/registrations/"
     },
     {
       "measure": "Listed entries cleared by mistake, all miners",
@@ -45,10 +45,10 @@
     },
     {
       "measure": "Slowest miner, 95th percentile",
-      "result": null,
+      "result": "4.7 s (alibi-papers)",
       "target": "under 5 s",
-      "pass": false,
-      "proof": null
+      "pass": true,
+      "proof": "evidence/quality/papers-fresh-live-2.json"
     },
     {
       "measure": "Distinct questions asked through Telegraph MCP",
@@ -73,6 +73,58 @@
       "refusals": "0 of 7,940 ordinary companies",
       "p95_ms": 153,
       "proof": "evidence/registrations/alibi-sanctions-approved.json"
+    },
+    "alibi-dns": {
+      "id": 7807,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 750,
+      "proof": "evidence/registrations/alibi-dns-approved.json"
+    },
+    "alibi-balance": {
+      "id": 7801,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 563,
+      "proof": "evidence/registrations/alibi-balance-approved.json",
+      "note": "speed measured from the build container, not the hosted miner"
+    },
+    "alibi-tls": {
+      "id": 7802,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 615,
+      "proof": "evidence/registrations/alibi-tls-approved.json"
+    },
+    "alibi-papers": {
+      "id": 7805,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 4687,
+      "proof": "evidence/registrations/alibi-papers-approved.json"
+    },
+    "alibi-cve": {
+      "id": 7806,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 3836,
+      "proof": "evidence/registrations/alibi-cve-approved.json"
+    },
+    "alibi-indicator": {
+      "id": 7803,
+      "state": "queued",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 229,
+      "proof": "evidence/registrations/alibi-indicator.json",
+      "note": "registered, waiting in the network's test queue"
+    },
+    "alibi-url-live": {
+      "id": 7804,
+      "state": "queued",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 1016,
+      "proof": "evidence/registrations/alibi-url-live.json",
+      "note": "registered, waiting in the network's test queue"
     }
   },
   "misses": [
@@ -88,7 +140,13 @@
     "9 of 7,940 ordinary US-listed companies now count as a match because they contain a listed name of two words, such as \"Japan Post Bank\" containing \"Post Bank\". Before this change it was 2. Proof: evidence/quality/sanctions.json.",
     "Miner 7579 passed the entry test on its third try, 4 of 5 graded answers on 30 December. The first try had a YAML without input_schema and output_schema; the second passed 0 of 5 because names with words around them came back clear. Proof: evidence/registrations/.",
     "The DNS run in the build container missed 1 of 20: bbc.co.uk came back cannot_clear because the container's own network policy blocks any DNS question that names bbc. The miner refused rather than answering wrong. Proof: evidence/quality/dns-fresh.json.",
-    "Only the sanctions miner is built. 21 more are planned."
+    "The first bond approval for wave 1 ran out of gas: it was given 100,000 and needed about 129,000. It cost about 0.0001 test ETH. The second one went through. Proof: evidence/registrations/alibi-dns-broadcast.json.",
+    "alibi-cve failed its first three live runs: 9, 18 and 19 of 20 right. The misses were slow replies (up to 10.9 s) and controls missed, which gave cannot_clear. No scored CVE was answered as unscored in any run. The fourth run was 20 of 20, slowest 4.0 s. Proof: evidence/quality/cve-fresh-live.json to cve-fresh-live-4.json.",
+    "alibi-tls and alibi-cve were approved on 1 graded question each, so the network's test of them is thin.",
+    "alibi-indicator does not check file hashes or threat actor names; it answers cannot_clear for both.",
+    "alibi-balance reads Ethereum and Polygon through one public node each. If that node is down the answer is cannot_clear.",
+    "alibi-cve uses NVD without an API key, so NVD allows few calls. When NVD does not answer and CVE.org has no score, the answer is cannot_clear.",
+    "15 of the 22 planned miners are not built yet."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",

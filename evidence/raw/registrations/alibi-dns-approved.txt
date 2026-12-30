@@ -1,0 +1,1 @@
+{"registration_id":7807,"slug":"alibi-dns","activation_status":"pending","mode":"enforce","intents":[{"intent_id":"DNS_RECORD_LOOKUP_GENERAL","state":"approved","basis":"graded","asked":5,"answered":5,"graded":4,"passed":3,"reason":"passed 3 of 4 graded questions; needed 3","decided_at":"2026-12-30T08:16:59Z","attempts":1,"routable":false}]}
