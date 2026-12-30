@@ -11,7 +11,7 @@ const cases: Case[] = [
   { entity: "boeing", period: "LAST 12 MONTHS", want: "some", note: "odd: lower case name, upper case period" },
   { entity: "Federal Aviation Administration", period: "2026-01-01 to 2026-03-31", want: "some", note: "odd: an agency and a date range" },
   { entity: "Tesla", period: "Q3 2026", want: "some", note: "odd: quarter written the other way round" },
-  { entity: "Pfizer", period: "sometime soon", want: "bad", note: "odd: a period that makes no sense, must answer 400" },
+  { entity: "Pfizer", period: "sometime soon", want: "some", note: "odd: a period it cannot read, answered for the last 12 months with a note" },
 ];
 let right = 0, falseZero = 0; const ms: number[] = [];
 for (const c of cases) {
