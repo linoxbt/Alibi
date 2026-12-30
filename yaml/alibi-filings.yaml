@@ -1,0 +1,108 @@
+version: "1"
+kind: miner
+slug: alibi-filings
+protocol: generic
+name: Alibi Filing Monitor
+description: 'Counts and lists US regulatory filings that match a company, product or concern in a period. Every "not found" is tested against known entries at the same moment. Sources: SEC EDGAR full-text search; Federal Register API.'
+base_url: https://alibi-sanctions-production.up.railway.app
+docs:
+  repository: https://github.com/linoxbt/Alibi
+auth:
+  type: none
+input_schema:
+  type: object
+  required:
+    - entity
+    - period
+  properties:
+    entity:
+      type: string
+      description: Company, product or concern.
+    period:
+      type: string
+      description: Period such as last 12 months or 2026-Q3.
+output_schema:
+  type: object
+  required:
+    - status
+    - summary
+    - alibi
+  properties:
+    entity:
+      type: string
+      description: The company, product or concern searched
+    filing_count:
+      type:
+        - number
+        - "null"
+      description: Number of matching filings found
+    filings:
+      type: array
+      description: Titles of the matching filings, newest first
+    urls:
+      type: array
+      description: URLs of the matching filings, in the same order
+    status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+    summary:
+      type: string
+      description: One plain sentence a person can act on
+    alibi:
+      type: object
+      description: Source, source date, controls planted and caught, harmless control ignored, seed and time taken
+rate_limit_per_sec: 5
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: summary
+endpoints:
+  - path: /filings
+    external_path: /filings
+    method: GET
+    description: Counts and lists US regulatory filings that match a company, product or concern in a period.
+    intents:
+      - REGULATORY_FILING_MONITOR_GENERAL
+    params:
+      query:
+        required:
+          - name: entity
+            type: string
+            intents:
+              - "*"
+            description: Company, product or concern.
+          - name: period
+            type: string
+            intents:
+              - "*"
+            description: Period such as last 12 months or 2026-Q3.
+semantics:
+  signal_mapping:
+    label_field: filing_count
+    reason_field: summary
+  supported_intents:
+    - REGULATORY_FILING_MONITOR_GENERAL
+intent_mapping:
+  REGULATORY_FILING_MONITOR_GENERAL:
+    endpoint: /filings
+    input:
+      entity:
+        from: entity
+        how: Company, product or concern.
+      period:
+        from: period
+        how: Period such as last 12 months or 2026-Q3.
+    output:
+      entity:
+        path: entity
+      filing_count:
+        path: filing_count
+        unit: filings
+      filings:
+        path: filings
+      urls:
+        path: urls
