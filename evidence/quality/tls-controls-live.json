@@ -1,0 +1,12 @@
+{
+  "id": "quality/tls-controls-live",
+  "claim": "On the hosted miner, every expired control site is invalid and every good control host is valid",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-tls.ts controls",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:26:17.865Z",
+  "ms": 3637,
+  "commit": "172a217e087f2661c2da7f371230d9768a288eb1",
+  "dirty": false,
+  "raw": "evidence/raw/quality/tls-controls-live.txt",
+  "sha256": "1c5bc8efe8e1ba25ef69f566bb12af710fd156778650c0b4564cdf4216f565f2"
+}
