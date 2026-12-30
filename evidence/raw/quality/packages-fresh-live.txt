@@ -1,0 +1,22 @@
+ok   HTTP 200 found        count=20   Insecure      handlebars@4.0.10                      known advisories | npm handlebars 4.0.10 has 20 known vulnerabilities in OSV, the worst rated critical: GHSA-2cf5-4w76-
+ok   HTTP 200 found        count=3    Insecure      moment@2.18.1                          known advisories | npm moment 2.18.1 has 3 known vulnerabilities in OSV, the worst rated high: GHSA-446m-mv8f-q348, GHS
+ok   HTTP 200 found        count=2    Insecure      underscore@1.12.0                      known advisories | npm underscore 1.12.0 has 2 known vulnerabilities in OSV, the worst rated critical: GHSA-cf4h-3jhx-x
+ok   HTTP 200 found        count=41   Insecure      tar@4.4.1                              known advisories | npm tar 4.4.1 has 41 known vulnerabilities in OSV, the worst rated critical: GHSA-23hp-3jrh-7fpw, GH
+ok   HTTP 200 found        count=4    Insecure      pypi:flask==0.12                       known advisories | PyPI Flask 0.12 has 4 known vulnerabilities in OSV, the worst rated high: GHSA-562c-5r94-xh97, GHSA-
+ok   HTTP 200 found        count=14   Insecure      pypi:cryptography==2.0                 known advisories | PyPI cryptography 2.0 has 14 known vulnerabilities in OSV, the worst rated high: GHSA-3ww4-gg4f-jr7f
+ok   HTTP 200 found        count=5    Insecure      pypi:numpy==1.16.0                     known advisories | PyPI numpy 1.16.0 has 5 known vulnerabilities in OSV, the worst rated critical: GHSA-5545-2q6w-2gh6,
+ok   HTTP 200 found        count=12   Insecure      pypi:werkzeug==0.14                    known advisories | PyPI Werkzeug 0.14 has 12 known vulnerabilities in OSV, the worst rated high: GHSA-29vq-49wr-vm6x, G
+ok   HTTP 200 clear        count=0    Secure        npm:is-even@1.0.0                      no advisory expected | npm is-even 1.0.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries test
+ok   HTTP 200 clear        count=0    Secure        npm:has-flag@4.0.0                     no advisory expected | npm has-flag 4.0.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries tes
+ok   HTTP 200 clear        count=0    Secure        npm:color-name@1.1.4                   no advisory expected | npm color-name 1.1.4 has no known vulnerability in OSV. The same check caught 3 of 3 known entries t
+ok   HTTP 200 clear        count=0    Secure        npm:camelcase@6.3.0                    no advisory expected | npm camelcase 6.3.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries te
+ok   HTTP 200 clear        count=0    Secure        pypi:tomli==2.0.2                      no advisory expected | PyPI tomli 2.0.2 has no known vulnerability in OSV. The same check caught 3 of 3 known entries teste
+ok   HTTP 200 clear        count=0    Secure        pypi:pluggy==1.5.0                     no advisory expected | PyPI pluggy 1.5.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries test
+ok   HTTP 200 clear        count=0    Secure        pypi:wheel-filename==1.4.1             no advisory expected | PyPI wheel-filename 1.4.1 has no known vulnerability in OSV. The same check caught 3 of 3 known entr
+ok   HTTP 200 clear        count=0    Secure        pypi:typing-extensions==4.12.2         no advisory expected | PyPI typing-extensions 4.12.2 has no known vulnerability in OSV. The same check caught 3 of 3 known 
+ok   HTTP 200 cannot_clear count=null null          lodahs@4.17.15                         odd: a misspelled name, must not be called clean | lodahs is on npm but has no version 4.17.15; the latest is 0.0.1-security. Nothing was reviewed.
+ok   HTTP 200 cannot_clear count=null null          react@99.0.0                           odd: a version never published | react is on npm and PyPI but has no version 99.0.0; the latest is 19.3.1 / 4.3.0. Nothing was review
+ok   HTTP 200 cannot_clear count=null null          https://github.com/expressjs/express   odd: a web address, not a package | This miner reviews published npm and PyPI package versions, such as lodash@4.17.15 or requests==2.19
+ok   HTTP 200 found        count=2    Insecure      pkg:npm/minimist@0.0.8                 odd: a package URL | npm minimist 0.0.8 has 2 known vulnerabilities in OSV, the worst rated critical: GHSA-vh95-rmgr-6w4m
+
+20 of 20 right. Flawed or unknown packages called clean: 0. Slowest reply 2906 ms, 95th percentile 837 ms.

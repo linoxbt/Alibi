@@ -1,0 +1,12 @@
+{
+  "id": "quality/mail-fresh-live",
+  "claim": "20 new inputs asked of the hosted mail route",
+  "command": "npx tsx test/fresh-mail.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:41:15.939Z",
+  "ms": 3019,
+  "commit": "c44387e915402bd25ff7f0dae7cafe504536736a",
+  "dirty": true,
+  "raw": "evidence/raw/quality/mail-fresh-live.txt",
+  "sha256": "7f4cffa15f7a50454facd43fb3c73e0073e595ca1ca92f8ee1c1bd91cd4906cf"
+}

@@ -1,0 +1,22 @@
+MISS HTTP 200 cannot_clear Unknown    null http://zortreewallet.webflow.io/                   on Phishing.Database | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null http://zovrin.click/                               on Phishing.Database | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null http://zimbra-gcg1.vercel.app/                     on Phishing.Database | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://winstonsalemtimes.com                      on Block List Project | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://yeswevibe.com                              on Block List Project | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://wphackedhelp.com                           on Block List Project | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://login.zimbra-mail-login.pages.dev/verify?i a page under a listed domain | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://login.zorqui.sbs/verify?id=1               a page under a listed domain | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.wikipedia.org/                         a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://github.com/about                           a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.nasa.gov                               a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.python.org/downloads/                  a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.gov.uk/                                a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.mozilla.org/en-US/                     a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.debian.org                             a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null https://www.who.int/                               a well-known clean site | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null HTTPS://WWW.APACHE.ORG/Licenses/                   odd: upper case with a path | The source could not answer: Phishing.Database is not loaded.
+MISS HTTP 200 cannot_clear Unknown    null www.openstreetmap.org                              odd: no scheme | The source could not answer: Phishing.Database is not loaded.
+ok   HTTP 200 cannot_clear Unknown    null http://203.0.113.10/login                          odd: an IP address, the lists hold names only | 203.0.113.10 is a private or reserved address, which public blocklists do not cover.
+ok   HTTP 400 bad_request  undefined  undefined this is not a url                                  odd: makes no sense, must answer 400 | this is not a url is not a web address such as https://example.com/page
+
+2 of 20 right. Listed domains called Safe: 0. Slowest reply 145 ms, 95th percentile 111 ms.

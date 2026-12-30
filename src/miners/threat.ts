@@ -1,12 +1,20 @@
+import { readFileSync } from "node:fs"; import { gunzipSync } from "node:zlib"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
 import { isIP } from "node:net"; import { type Check, rng } from "../alibi.js";
 /** Lists read into memory at boot and every 6 hours. A failed or short download keeps the last good copy. */
 export type Lists = { ipsum: Map<string, number>; tor: Set<string>; phish: Set<string>; kev: Set<string>; fetched: Record<string, string> };
+/** The dated copy of Phishing.Database kept in snapshots/, used only when the download fails. Its date is read from snapshots/README.md. */
+export function snapshot(dir = join(dirname(fileURLToPath(import.meta.url)), "../../snapshots")) {
+  const text = gunzipSync(readFileSync(join(dir, "phishing-domains-ACTIVE.txt.gz"))).toString("utf8"), date = readFileSync(join(dir, "README.md"), "utf8").match(/phishing-domains-ACTIVE\.txt\.gz \| \S+ \| (\S+) \|/)?.[1];
+  if (!date) throw new Error("snapshots/README.md does not give the copy's date"); return { text, date }; }
 const SRC = { ipsum: "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt", tor: "https://check.torproject.org/torbulkexitlist",
   phish: "https://phish.co.za/latest/phishing-domains-ACTIVE.txt", kev: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" };
 export const lists: Lists = { ipsum: new Map(), tor: new Set(), phish: new Set(), kev: new Set(), fetched: {} };
 export async function refresh(fetcher: typeof fetch = fetch): Promise<string[]> {
   const bad: string[] = [], get = async (u: string) => { const r = await fetcher(u, { signal: AbortSignal.timeout(120_000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); };
-  const step = async (k: keyof typeof SRC, parse: (t: string) => void, min: number) => { try { const t = await get(SRC[k]); if (t.length < min) throw new Error(`only ${t.length} bytes`); parse(t); lists.fetched[k] = new Date().toISOString(); } catch (e) { bad.push(`${k}: ${(e as Error).message}`); } };
+  // A failed download names its cause (fetch only says "fetch failed"). The phishing list then falls back to the dated copy in snapshots/.
+  const why = (e: any) => [e?.message, e?.cause?.code ?? e?.cause?.message].filter(Boolean).join(": ");
+  const step = async (k: keyof typeof SRC, parse: (t: string) => void, min: number) => { try { const t = await get(SRC[k]); if (t.length < min) throw new Error(`only ${t.length} bytes`); parse(t); lists.fetched[k] = new Date().toISOString(); } catch (e) { bad.push(`${k}: ${why(e)}`);
+    if (k === "phish" && !lists.phish.size) { try { const c = snapshot(); parse(c.text); lists.fetched.phish = c.date; bad.push(`phish: loaded the copy of ${c.date} from snapshots/`); } catch (e2) { bad.push(`phish copy: ${why(e2)}`); } } } };
   await Promise.all([
     step("ipsum", t => { const m = new Map<string, number>(); for (const l of t.split("\n")) { const [ip, n] = l.trim().split(/\s+/); if (ip && !ip.startsWith("#") && isIP(ip)) m.set(ip, Number(n)); } lists.ipsum = m; }, 1e6),
     step("tor", t => { lists.tor = new Set(t.split("\n").map(s => s.trim()).filter(s => isIP(s))); }, 5e3),
