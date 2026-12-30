@@ -1,0 +1,12 @@
+{
+  "id": "quality/tx-fresh-live-2",
+  "claim": "20 new inputs asked of the hosted tx route",
+  "command": "npx tsx test/fresh-tx.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:40:30.790Z",
+  "ms": 17090,
+  "commit": "c44387e915402bd25ff7f0dae7cafe504536736a",
+  "dirty": false,
+  "raw": "evidence/raw/quality/tx-fresh-live-2.txt",
+  "sha256": "5168140bef46eb5c6beea474e94909aa714893f8e399de7ccd566e57cef98519"
+}

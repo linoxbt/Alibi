@@ -1,0 +1,12 @@
+{
+  "id": "quality/packages-fresh-live",
+  "claim": "20 new inputs asked of the hosted packages route",
+  "command": "npx tsx test/fresh-packages.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:41:19.006Z",
+  "ms": 12815,
+  "commit": "c44387e915402bd25ff7f0dae7cafe504536736a",
+  "dirty": true,
+  "raw": "evidence/raw/quality/packages-fresh-live.txt",
+  "sha256": "e304878b601a95585b3bd1e6ea376b08489d3be9d72e82ce56bd41a88256455c"
+}

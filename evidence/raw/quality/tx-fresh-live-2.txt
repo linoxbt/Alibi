@@ -1,0 +1,22 @@
+ok   HTTP 200 found        confirmed  26475450   ethereum     a real transaction 1% back | 0x3342ad5fa56d39e59239c17908e46dda379004bd7ae392bdea27376370fa8874 is confirmed on ethereum in block 26475450: 0.01863811534497982
+ok   HTTP 200 found        confirmed  18720015   ethereum     a real transaction 30% back | 0x6bc990ebff86ddfbd5e612bf47d7b88755ad21207142bb6a7211aa65027904c5 is confirmed on ethereum in block 18720015: 0 ETH from 0x99199a
+ok   HTTP 200 found        confirmed  61761826   base         a real transaction 20% back | 0x9ce5abe1d23aacfe2b0cca22575fa5bb028ebfd3a3ce70dcc5a051f5e779901d is confirmed on base in block 61761826: 0 ETH from 0x1016874995
+ok   HTTP 200 found        confirmed  430430980  arbitrum     a real transaction 20% back | 0x480ae84ac5ae066ec91c0e6a9c70031bc1990b98fb467b59fb615c741e7ab9ea is confirmed on arbitrum in block 430430980: 0 ETH from 0xcbed1
+ok   HTTP 200 found        confirmed  48454808   optimism     a real transaction 70% back | 0x3c2d2fe90bbff5d46deb929884b09a8374ffd934d291a430f2d21cdff57e1e99 is confirmed on optimism in block 48454808: 0 ETH from 0x8f289a
+ok   HTTP 200 found        confirmed  113889102  bnb          a real transaction 20% back | 0x9eec2397b6ed4b9b42525168e2cd183e18f743d8c423ba3aabeeb68d6a4a93a2 is confirmed on bnb in block 113889102: 0.000931534206742451 BN
+ok   HTTP 200 found        reverted   99850247   polygon      a real transaction 0.1% back | 0x3b8e60b992b5b4c43ca7ea5875fbabf771fe30f800c21908301da22c73432641 is in a block but reverted, so it changed nothing on polygon in
+ok   HTTP 200 found        confirmed  76430269   base         a real transaction 1% back | 0x2b6b1eb15d905c00a44d0d1ba5d8f5185eccd26e5ad08ff7ba835f394e796ec2 is confirmed on base in block 76430269: 0 ETH from 0x983e9de990
+ok   HTTP 200 clear        not_found  null       ethereum     a made-up hash | No transaction 0x3ee349e4808f48779d52bb5db502b0753e98933c7056ed67abe629c6f7580a41 exists on ethereum. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       base         a made-up hash | No transaction 0xc02955d2e4df14984997a51f8be04f9b002f87fa43a3b71df8b7b1ceecfd0b08 exists on base. The same check caught 3 of 3 kno
+ok   HTTP 200 clear        not_found  null       arbitrum     a made-up hash | No transaction 0xf7c5281dbbc9e86f2ffca64a7ec37e9f9d8ae699151d873ad1cb9d86acd36272 exists on arbitrum. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       optimism     a made-up hash | No transaction 0x8441a8007e3a14387dd6a088a7e5a05ebd952f6eb968cfefd10342ec9482f534 exists on optimism. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       bnb          a made-up hash | No transaction 0xb4a673203a90c982864bab6728747150234b8c782732032b7828a283e4efb346 exists on bnb. The same check caught 3 of 3 know
+ok   HTTP 200 clear        not_found  null       ethereum     a made-up hash | No transaction 0xd83e67ff6386ce2bc8b7bf8fad6634e36a514eb55720b10ca1a9ccdd4c0bc6bf exists on ethereum. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       base         a made-up hash | No transaction 0xbb84c231e4bbe1a6e0b8514f91cd84cbcee36113e48ab60e2bfdfd79752b03f8 exists on base. The same check caught 3 of 3 kno
+ok   HTTP 200 clear        not_found  null       bnb          a made-up hash | No transaction 0x58a22de4292a9e19b94b6db39e80ce728b00d1b2f7ccdd4c38abb04c88207e51 exists on bnb. The same check caught 3 of 3 know
+ok   HTTP 200 found        confirmed  537500692  Arbitrum One odd: upper case hash and a long chain name | 0x6b26f830d5bcf8be472c9dc3fd6129678cfb2664926b59a9a2867b513e47cd48 is confirmed on arbitrum in block 537500692: 0 ETH from 0x1dc47
+ok   HTTP 200 clear        not_found  null       polygon      odd: a made-up hash on polygon, read from a node that keeps history | No transaction 0x567110deab240f3c42af6e9866e5f841a25082ca8db43671c89ec644049f900c exists on polygon. The same check caught 3 of 3 
+ok   HTTP 200 cannot_clear null       null       solana       odd: a chain this miner does not read | solana is not covered. This miner reads ethereum, base, arbitrum, optimism, polygon, bnb.
+ok   HTTP 400 undefined    bad_request undefined  ethereum     odd: too short, must answer 400 | 0x1234 is not a transaction hash (0x and 64 hex characters)
+
+20 of 20 right. Real transactions answered not_found: 0. Slowest reply 1445 ms, 95th percentile 1396 ms.

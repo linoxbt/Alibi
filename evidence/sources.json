@@ -280,7 +280,7 @@
     "allows_paid_use": true,
     "limits": "one download every 6 hours",
     "credit": "Phishing.Database by Mitchell Krog, Nissar Chababy and contributors (MIT License)",
-    "note": "MIT License. 393,374 domains on 30 December 2026."
+    "note": "MIT License. 393,374 domains on 30 December 2026. From 30 December the hosted server could not download it (logged as 'fetch failed'); a dated copy is kept in snapshots/ with the MIT licence and is used only when the download fails. Answers then carry the copy's date."
   },
   {
     "source": "Cloudflare security DNS (1.1.1.2)",
