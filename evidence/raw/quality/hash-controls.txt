@@ -1,0 +1,19 @@
+ok   control EICAR test file md5 44d88612fea8a8f36de82e1278abb02f 100% last seen 2026-12-27
+ok   control EICAR test file sha1 3395856ce81f2b7382dee72602f798b642f14140 100% last seen 2026-12-27
+ok   control EICAR test file sha256 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f 100% last seen 2026-12-27
+ok   control EICAR test file in a zip md5 6ce6f415d8475545be5ba114f208b0ff 73% last seen 2026-08-08
+ok   control EICAR test file in a zip sha1 d27265074c9eac2e2122ed69294dbc4d7cce9141 73% last seen 2026-08-08
+ok   control EICAR test file in a zip sha256 2546dcffc5ad854d4ddc64fbf056871cd5a00f2471cb7a5bfd4ac23b6e9eedad 73% last seen 2026-08-08
+ok   control WannaCry sample md5 84c82835a5d21bbcf75a61706d8ab549 97% last seen 2026-11-28
+ok   control WannaCry sample sha1 5ff465afaabcbf0150d1a3ab2c2e74f3a4426467 97% last seen 2026-11-28
+ok   control WannaCry sample sha256 ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa 97% last seen 2026-11-28
+ok   control WannaCry sample md5 db349b97c37d22f5ea1d1841e3c89eb4 97% last seen 2026-12-08
+ok   control WannaCry sample sha1 e889544aff85ffaf8b0d0da705105dee7c97fe26 97% last seen 2026-12-08
+ok   control WannaCry sample sha256 24d004a104d4d54034dbcffc2a4b19a11f39008a575aa614ea04703480b1022c 97% last seen 2026-12-08
+ok   cloudflare-dns.com   32 hex: clear 3/3 dud_ignored=true 79 ms
+ok   cloudflare-dns.com   40 hex: clear 3/3 dud_ignored=true 25 ms
+ok   cloudflare-dns.com   64 hex: clear 3/3 dud_ignored=true 75 ms
+ok   dns.google           32 hex: clear 3/3 dud_ignored=true 51 ms
+ok   dns.google           40 hex: clear 3/3 dud_ignored=true 26 ms
+ok   dns.google           64 hex: clear 3/3 dud_ignored=true 29 ms
+12 of 12 control hashes listed; 6 of 6 random hashes clear with 3 of 3 controls caught and the harmless control ignored; 6 broken lookups refused
