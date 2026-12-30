@@ -12,6 +12,14 @@ export const CONTROLS: { name: string; md5: string; sha1: string; sha256: string
 export type HashHit = { detection_pct: number; last_seen: string };
 const FORM: Record<number, "md5" | "sha1" | "sha256"> = { 32: "md5", 40: "sha1", 64: "sha256" };
 export const hashForm = (h: string) => FORM[h.length] ?? null;
+/** The file hash in an input written any common way: bare hex in any case, with a type prefix such as "sha256:" or "SHA-256 ",
+ *  a 0x prefix, quotes, or one hash inside a longer line such as "a1b2... evil.exe". More than one hash, or none, is null. */
+export function hashIn(s: string): string | null {
+  const t = s.trim().replace(/^["'`]+|["'`]+$/g, "").replace(/^(md5|sha-?1|sha-?256)\s*[:= ]\s*/i, "").replace(/^0x/i, "").trim();
+  if (/^([a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64})$/i.test(t)) return t.toLowerCase();
+  const runs = [...s.matchAll(/(?<![a-z0-9])(?:0x)?([a-f0-9]{64}|[a-f0-9]{40}|[a-f0-9]{32})(?![a-z0-9])/gi)].map(m => m[1].toLowerCase());
+  return new Set(runs).size === 1 ? runs[0] : null;
+}
 
 /** Team Cymru's Malware Hash Registry over DNS: <hash>.hash.cymru.com, a SHA-256 split into two labels of 32.
  *  A TXT answer "<unix time> <percent>" means listed; NXDOMAIN means not listed. Asked through a DNS-over-HTTPS resolver. */

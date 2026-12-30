@@ -12,13 +12,15 @@ export const MAIL_KNOWN: Record<MailQ["type"], string[]> = { MX: ["gmail.com", "
   A: ["example.com", "iana.org", "wikipedia.org"], AAAA: ["google.com", "wikipedia.org", "facebook.com"], NS: ["iana.org", "example.com", "wikipedia.org"], CAA: ["google.com", "wikipedia.org", "letsencrypt.org"] };
 export type MailHit = { record: string };
 export type Raw = { status: number; answers: string[] };
-/** One DNS-over-HTTPS question. Status 0 (NOERROR) and 3 (NXDOMAIN) are answers; anything else, or no reply, is an error. */
+/** DNS response codes by number, as RFC 1035 names them. */
+export const RCODE: Record<number, string> = { 0: "NOERROR", 1: "FORMERR", 2: "SERVFAIL", 3: "NXDOMAIN", 4: "NOTIMP", 5: "REFUSED" };
+/** One DNS-over-HTTPS question. Any DNS status is an answer, since the status is what was asked; no reply, or an HTTP error, is an error. */
 export async function doh(resolver: string, name: string, type: string): Promise<Raw> {
   const ask = () => fetch(`${resolver}?name=${encodeURIComponent(name)}&type=${type}`, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(3000) });
   let r = await ask(); if (r.status === 429 || r.status >= 500) { await new Promise(f => setTimeout(f, 400)); r = await ask(); }
   if (!r.ok) throw new Error(`resolver answered HTTP ${r.status}`);
   const d = await r.json() as { Status: number; Answer?: { type: number; data: string }[] };
-  if (d.Status !== 0 && d.Status !== 3) throw new Error(`resolver answered DNS status ${d.Status}`);
+  if (!Number.isInteger(d.Status)) throw new Error("resolver gave no DNS status");
   return { status: d.Status, answers: (d.Answer ?? []).filter(a => a.type === TYPE_CODE[type]).map(a => a.data) };
 }
 export function mailCheck(resolver = "https://cloudflare-dns.com/dns-query", last = new Map<string, Raw>()): Check<MailQ, MailHit> & { last: Map<string, Raw> } {
