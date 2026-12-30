@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-blocklists-update-2",
+  "claim": "Miner 7846 updated on chain to the YAML at commit 3b27a10",
+  "command": "node scripts/broadcast-signed.mjs alibi-blocklists evidence/registrations/alibi-blocklists-signed-4.json https://raw.githubusercontent.com/linoxbt/Alibi/3b27a107069d1345e48e0e000bd6bc89868c4073/yaml/alibi-blocklists.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:33:06.310Z",
+  "ms": 13064,
+  "commit": "3b27a107069d1345e48e0e000bd6bc89868c4073",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-blocklists-update-2.txt",
+  "sha256": "c79f9dcd16ca7fc6750a5db31249765f703bbef00e5651ca7b261b2de6ee08e8"
+}

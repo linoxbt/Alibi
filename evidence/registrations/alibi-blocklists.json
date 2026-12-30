@@ -2,12 +2,12 @@
   "slug": "alibi-blocklists",
   "intent": "URL_SAFE_GENERAL",
   "registration_id": "7846",
-  "tx": "0xb6f9d89d29c20308e2cd88e24dfc0975d50a82daed9bcaed30551ecabca6f134",
-  "block": 12442956,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-blocklists.yaml",
-  "yaml_sha256": "0x66a4269f0e79adc4f22328472b7eef28d35a611bd41480d03ce8f2185b5daadf",
+  "tx": "0x9904ece9ad258dc169e8f8cb7709227734cf6ca58041a9a0c1563a9226e52385",
+  "block": 12444178,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/3b27a107069d1345e48e0e000bd6bc89868c4073/yaml/alibi-blocklists.yaml",
+  "yaml_sha256": "0x8dda3c77c6a6fc9d084c721e15a36ab3d3b5a9b928197fba0bd60cae05926728",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-30T12:41:49.333Z"
+  "sent_at": "2026-12-30T17:33:15.540Z"
 }
