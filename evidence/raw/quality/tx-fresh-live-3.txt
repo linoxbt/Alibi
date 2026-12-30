@@ -1,0 +1,22 @@
+ok   HTTP 200 found        confirmed  block=12444096   sepolia          a real transaction in block 12444096 | 0x4e8d29598a63b5124fcb371cec5fb3afaaf90cb5ce5129af870413bca34c8b71 is confirmed on sepolia in block 12444096: 
+ok   HTTP 200 found        confirmed  block=78647406   base sepolia     a real transaction in block 78647406 | 0x0ad25328a422fcff3eaa2a2b7a1a7522a15c39c8c223ed8f2bd283c5159055cf is confirmed on base sepolia in block 78647
+ok   HTTP 200 found        confirmed  block=104468792  avalanche        a real transaction in block 104468792 | 0x78cb7b804434048f81ee58e0a01e4fde178cfb908904f7efe83d2ab99a300b89 is confirmed on avalanche in block 10446879
+ok   HTTP 200 found        confirmed  block=50058134   gnosis           a real transaction in block 50058134 | 0x4a0eb3e921e776e7232a043359f098d38e8b93ec3a9c52eb591ae8d16d5d21ec is confirmed on gnosis in block 50058134: 0
+ok   HTTP 200 found        confirmed  block=33039319   linea            a real transaction in block 33039319 | 0xe9a487f3614c22ae66d0aeb5eba1d13510f0277032d44fbb40055c55258cade1 is confirmed on linea in block 33039319: 0.
+ok   HTTP 200 found        confirmed  block=37411682   scroll           a real transaction in block 37411682 | 0xf9d5bb3fa99aa4f94b20340a68ca78388c6d35e75a5746445b7a037497dec885 is confirmed on scroll in block 37411682: 0
+ok   HTTP 200 found        confirmed  block=86748653   celo             a real transaction in block 86748653 | 0x3795c71d77925a510807774a60b961b3df934a430ded840bebb21c9956819010 is confirmed on celo in block 86748653: 0 C
+ok   HTTP 200 found        confirmed  block=982302     bitcoin          a real transaction in block 982302 | 950b657131aa25121606d68e69c3fc4b4ba500a2271e703b6cbaebe388978009 is confirmed on bitcoin in block 982302, with
+ok   HTTP 200 clear        not_found  block=null       sepolia          random, should not exist | No transaction 0x93ddea36ff9c2283b6d0944f85e9ddc332e10751489671c11d53334b9d1bf649 exists on sepolia. The same 
+ok   HTTP 200 clear        not_found  block=null       hoodi            random, should not exist | No transaction 0xae507765657233523b8307fcff21b35c1d4511b5ea92818ea7c41b686408b9bf exists on hoodi. The same ch
+ok   HTTP 200 clear        not_found  block=null       optimism sepolia random, should not exist | No transaction 0x4b75285c27dbb7bcd7070ad4b8ffa407d93f1187cca7160907c83baa31725d89 exists on optimism sepolia. 
+ok   HTTP 200 clear        not_found  block=null       bnb testnet      random, should not exist | No transaction 0x06ddf17c37d1ddaa9b8c5a5af23671316b4600ac6e2591334852eb11c71557da exists on bnb testnet. The s
+ok   HTTP 200 clear        not_found  block=null       linea            random, should not exist | No transaction 0x0ecd3fac3bb2013d015e143d25e4eb234f8cf15c1f0957b32bd961ca7b1a2734 exists on linea. The same ch
+ok   HTTP 200 clear        not_found  block=null       celo             random, should not exist | No transaction 0xca16de9cc995176bcd9e78f35b338c0938347ba349252f1c7429ea5e98925784 exists on celo. The same che
+ok   HTTP 200 clear        not_found  block=null       unichain         random, should not exist | No transaction 0xc0153341f418255fa2c8807c1ada6dbc10c0c4a262dcf1283fab0fae76a07b15 exists on unichain. The same
+ok   HTTP 200 clear        not_found  block=null       bitcoin          random, should not exist | No transaction b9783b6831d1148beb0a5ba2617697ce98c782590130bb57aff8d757385f8c00 exists on bitcoin. The same ch
+ok   HTTP 200 found        confirmed  block=12444096   eip155:11155111  odd: chain as eip155 id, hash in capitals without 0x | 0x4e8d29598a63b5124fcb371cec5fb3afaaf90cb5ce5129af870413bca34c8b71 is confirmed on sepolia in block 12444096: 
+ok   HTTP 200 found        confirmed  block=104468792  AVAX             odd: chain as a ticker | 0x78cb7b804434048f81ee58e0a01e4fde178cfb908904f7efe83d2ab99a300b89 is confirmed on avalanche in block 10446879
+ok   HTTP 200 cannot_clear null       block=null       solana           odd: a chain this miner does not read | solana is not covered. This miner reads ethereum, base, arbitrum, optimism, polygon, bnb, sepolia, hoodi, base
+ok   HTTP 400 bad_request  bad_request block=undefined  ethereum         odd: too short, must answer 400 | 0xabc is not a transaction hash (64 hex characters, with 0x on EVM chains)
+
+20 of 20 right. Real transactions answered not_found: 0. Slowest reply 1383 ms, 95th percentile 1316 ms.

@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-fresh-live-5",
+  "claim": "The 20 inputs of the first blocklists live run, asked again after CERT Polska and DNS4EU were added",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-blocklists.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:24:10.602Z",
+  "ms": 12325,
+  "commit": "834f47eb8bc5872ccfa0101997ebf79ca236e093",
+  "dirty": true,
+  "raw": "evidence/raw/quality/blocklists-fresh-live-5.txt",
+  "sha256": "9db9eb55ff476d3d248aec2a69f1a65da8de5c303a90551f0b212624ac4a9b4f"
+}
