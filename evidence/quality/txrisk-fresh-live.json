@@ -1,0 +1,12 @@
+{
+  "id": "quality/txrisk-fresh-live",
+  "claim": "Grades 20 new inputs on the hosted miner: listed addresses CRITICAL, real transactions with no sanctions hit, odd inputs refused",
+  "command": "npx tsx test/fresh-txrisk.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:20:24.947Z",
+  "ms": 5025,
+  "commit": "19c099061d20144780def84ab2ddaf7ba9bf63fd",
+  "dirty": false,
+  "raw": "evidence/raw/quality/txrisk-fresh-live.txt",
+  "sha256": "06a39339824f9e2cee771e7622e9f818ebf574c1d30a027248919b9b5bdf4d7b"
+}

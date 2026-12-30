@@ -193,6 +193,14 @@
       "p95_ms": 2626,
       "proof": "evidence/quality/vat-fresh-live-2.json",
       "note": "Finland and Norway only; other countries answer cannot_clear because VIES forbids passing its answers on"
+    },
+    "alibi-txrisk": {
+      "id": null,
+      "state": "built, not registered",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 395,
+      "proof": "evidence/quality/txrisk-fresh-live.json",
+      "note": "checks every party against OFAC's 521 crypto addresses; sanctions only, not stolen funds or scams"
     }
   },
   "misses": [
