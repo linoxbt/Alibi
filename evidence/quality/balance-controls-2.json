@@ -1,0 +1,12 @@
+{
+  "id": "quality/balance-controls-2",
+  "claim": "With PublicNode first: on every chain and asset, a fresh address is clear only with 3 of 3 controls caught, and a lookup that always reads 0 is refused",
+  "command": "npx tsx test/run-balance.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:55:22.312Z",
+  "ms": 6796,
+  "commit": "cd617a22b07f3f001a0f1bdf6efcc2eca966c207",
+  "dirty": true,
+  "raw": "evidence/raw/quality/balance-controls-2.txt",
+  "sha256": "7b6e6a9c74511a707e2f8a9ba4379b311808f975326fbab4710ad9d89a8214f6"
+}

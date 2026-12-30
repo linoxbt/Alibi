@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -29,7 +29,7 @@ app.get("/dns", async c => {
 });
 const cve = cveCheck();
 // Fill the cache with the controls slowly after boot, one NVD call every 15 seconds, so at most 2 of the 5 calls NVD allows in 30 seconds go to it, through the same lookup as every question. Again every 5 hours.
-const warm = async () => { for (const id of Object.entries(POOL).flatMap(([y, ids]) => [...ids, `CVE-${y}-9999991`])) { await cve.lookup(id).catch(() => {}); await new Promise(r => setTimeout(r, 15000)); } };
+const warm = async () => { for (const id of Object.entries(POOL).flatMap(([y, ids]) => [...ids, `CVE-${y}-9999991`])) { for (let i = 0; i < 3 && !(await cve.lookup(id).then(() => true, () => false)); i++) await new Promise(r => setTimeout(r, 15000)); await new Promise(r => setTimeout(r, 15000)); } };
 if (process.env.NODE_ENV !== "test") { setTimeout(warm, 5000); setInterval(warm, 5 * 3600_000); }
 app.get("/cve", async c => {
   const raw = z.string().trim().min(1, "cve_id is missing").max(100).parse(c.req.query("cve_id") ?? c.req.query("cve") ?? c.req.query("id")), id = cveId(raw);
@@ -40,6 +40,25 @@ app.get("/cve", async c => {
     : i.nvd_status === "Rejected" ? `${id} was rejected and has no score.` : `NVD has ${id} but publishes no CVSS v3 score for it yet (NVD status: ${i.nvd_status}).`;
   return c.json({ cve_id: id, cvss_score: v.status === "found" ? h.score : null, cvss_version: h?.version ?? null, scored_by: h?.scored_by ?? null, nvd_status: i?.nvd_status ?? null,
     status: v.status, summary, alibi: v.alibi });
+});
+app.get("/balance", async c => {
+  const given = z.string().trim().min(1, "address is missing").max(200).parse(c.req.query("address")), chainIn = (c.req.query("chain") ?? "ethereum").trim(), token = c.req.query("token") ?? undefined;
+  const chain = chainOf(chainIn), base = { address: given, chain: chain ?? chainIn, balance: null as number | null, token_symbol: null as string | null, as_of: null as string | null };
+  if (!chain) return c.json({ ...base, status: "cannot_clear", summary: `${chainIn} is not covered. This miner reads ${Object.keys(CHAINS).join(", ")}.` });
+  // An address that is neither a 0x address nor a name with a dot makes no sense: 400. A name that points nowhere is answered below.
+  if (!/^0x[0-9a-fA-F]{40}$/.test(given) && !/^[^\s]+\.[a-z]{2,}$/i.test(given)) throw new Error(`${given} is not a wallet address (0x and 40 hex characters) or a name such as vitalik.eth`);
+  let why = "";
+  for (const rpc of CHAINS[chain].rpc) {
+    try {
+      const at = await connect(chain, rpc), address = await resolveAddress(given), asset = await assetOf(chain, token, at), v = await withAlibi(balanceCheck(chain, asset, at), address);
+      if (v.status === "cannot_clear" && rpc !== CHAINS[chain].rpc.at(-1)) { why = v.why; continue; }
+      const bal = v.status === "found" ? v.hits[0].balance : v.status === "clear" ? 0 : null, exact = v.hits[0]?.balance_exact ?? (bal === 0 ? "0" : null);
+      const summary = v.status === "cannot_clear" ? v.why : `${address} holds ${exact} ${asset.symbol} on ${chain} at block ${at.block}${v.status === "clear" ? `. ${v.why.replace(/^Not found\. /, "")}` : "."}`;
+      return c.json({ address, chain, balance: bal, token_symbol: asset.symbol, as_of: at.time, balance_exact: exact, block_number: Number(at.block), token_contract: asset.kind === "token" ? asset.address : null,
+        input: given === address ? undefined : given, status: v.status, summary, alibi: v.alibi });
+    } catch (e) { why = (e as Error).message; if (/not a token|does not answer as a token|is not an address|does not point/.test(why)) break; }
+  }
+  return c.json({ ...base, status: "cannot_clear", summary: `The balance could not be read: ${why}.` });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {

@@ -1,0 +1,29 @@
+ok   ethereum  ETH   block 26739959 clear 3/3 dud_ignored=true
+ok   ethereum  USDC  block 26739959 clear 3/3 dud_ignored=true
+ok   ethereum  USDT  block 26739959 clear 3/3 dud_ignored=true
+ok   ethereum  DAI   block 26739959 clear 3/3 dud_ignored=true
+ok   ethereum  WETH  block 26739959 clear 3/3 dud_ignored=true
+ok   ethereum  WBTC  block 26739959 clear 3/3 dud_ignored=true
+ok   base      ETH   block 77026005 clear 3/3 dud_ignored=true
+ok   base      USDC  block 77026005 clear 3/3 dud_ignored=true
+ok   base      WETH  block 77026005 clear 3/3 dud_ignored=true
+ok   arbitrum  ETH   block 537913201 clear 3/3 dud_ignored=true
+ok   arbitrum  USDC  block 537913201 clear 3/3 dud_ignored=true
+ok   arbitrum  USDT  block 537913201 clear 3/3 dud_ignored=true
+ok   arbitrum  WETH  block 537913201 clear 3/3 dud_ignored=true
+ok   arbitrum  WBTC  block 537913201 clear 3/3 dud_ignored=true
+ok   optimism  ETH   block 161498397 clear 3/3 dud_ignored=true
+ok   optimism  USDC  block 161498397 clear 3/3 dud_ignored=true
+ok   optimism  USDT  block 161498397 clear 3/3 dud_ignored=true
+ok   optimism  WETH  block 161498397 clear 3/3 dud_ignored=true
+ok   polygon   POL   block 99926693 clear 3/3 dud_ignored=true
+ok   polygon   USDC  block 99926693 clear 3/3 dud_ignored=true
+ok   polygon   USDT  block 99926693 clear 3/3 dud_ignored=true
+ok   polygon   WETH  block 99926693 clear 3/3 dud_ignored=true
+ok   polygon   DAI   block 99926693 clear 3/3 dud_ignored=true
+ok   bnb       BNB   block 142283071 clear 3/3 dud_ignored=true
+ok   bnb       USDT  block 142283071 clear 3/3 dud_ignored=true
+ok   bnb       USDC  block 142283071 clear 3/3 dud_ignored=true
+ok   bnb       ETH   block 142283071 clear 3/3 dud_ignored=true
+wrong-chain node: the node at https://eth.drpc.org serves chain 1, not base
+all 27 chain and asset pairs: fresh address clear, 3 of 3 controls caught, harmless control ignored; 27 broken lookups refused; wrong-chain node refused

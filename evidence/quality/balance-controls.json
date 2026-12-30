@@ -1,0 +1,12 @@
+{
+  "id": "quality/balance-controls",
+  "claim": "On every chain and asset, a fresh address is clear only with 3 of 3 controls caught, and a lookup that always reads 0 is refused",
+  "command": "npx tsx test/run-balance.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:52:55.388Z",
+  "ms": 7225,
+  "commit": "cd617a22b07f3f001a0f1bdf6efcc2eca966c207",
+  "dirty": true,
+  "raw": "evidence/raw/quality/balance-controls.txt",
+  "sha256": "ce9b3aef3b740b65f7f8eb66388603f7905a5fd2815c29baa2de04473c3dd292"
+}
