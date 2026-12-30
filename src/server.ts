@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -115,12 +115,20 @@ app.get("/url-scan", async c => {
     ? `No warning for ${u.href}: not on the phishing list, not blocked by Cloudflare's security resolver, and the page did not serve the test malware file. ${v.why}` : v.why;
   return c.json({ safe: v.status === "clear" ? true : v.status === "found" ? false : null, url: u.href, status: v.status, summary, findings: v.status === "cannot_clear" ? null : v.hits, alibi: v.alibi });
 });
-const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {
-  const tx = z.string().regex(/^0x[0-9a-fA-F]{64}$/).parse(c.req.query("tx_hash")), chain = c.req.query("chain") ?? "ethereum";
-  let v; if (!NODES[chain]) return c.json({ tx_hash: tx, chain, tx_status: null, status: "cannot_clear", summary: `${chain} is not covered yet.` });
-  for (const n of NODES[chain]) { v = await withAlibi(txCheck(n), tx); if (v.status !== "cannot_clear") break; } const h = v!.hits[0];
-  return c.json({ tx_hash: tx, chain, tx_status: v!.status === "cannot_clear" ? null : h?.status ?? "not_found", block_number: h?.block_number ?? null, from: h?.from ?? null, to: h?.to ?? null, value_eth: h?.value_eth ?? null, status: v!.status, summary: v!.why, alibi: v!.alibi });
+  const raw = z.string().trim().min(1, "tx_hash is missing").max(200).parse(c.req.query("tx_hash") ?? c.req.query("hash")), tx = raw.toLowerCase(), chainIn = (c.req.query("chain") ?? "ethereum").trim(), chain = chainOf(chainIn);
+  if (!isTxHash(tx)) throw new Error(`${raw} is not a transaction hash (0x and 64 hex characters)`);
+  const none = (why: string) => c.json({ tx_hash: tx, chain: chain ?? chainIn, tx_status: null, from: null, to: null, block_number: null, value_eth: null, status: "cannot_clear", summary: why });
+  if (!chain) return none(`${chainIn} is not covered. This miner reads ${Object.keys(CHAINS).join(", ")}.`);
+  let v: Verdict<TxHit> | null = null;
+  for (const n of CHAINS[chain].rpc) { v = await withAlibi(txCheck(chain, n), tx); if (v.status !== "cannot_clear") break; }
+  const h = v!.hits[0], st = v!.status === "found" ? (h.status === "unknown" ? null : h.status) : v!.status === "clear" ? "not_found" : null;
+  const summary = v!.status === "found" ? (h.status === "pending" ? `${tx} is waiting to be included on ${chain}; it is not in a block yet.`
+      : h.status === "unknown" ? `${tx} is in block ${h.block_number} on ${chain}: ${h.value_exact} ${CHAINS[chain].symbol} from ${h.from} to ${h.to ?? "a new contract"}. Whether it succeeded is not known: the node no longer keeps its receipt.`
+      : `${tx} is ${h.status === "confirmed" ? "confirmed" : "in a block but reverted, so it changed nothing"} on ${chain} in block ${h.block_number}: ${h.value_exact} ${CHAINS[chain].symbol} from ${h.from} to ${h.to ?? "a new contract"}.`)
+    : v!.status === "clear" ? `No transaction ${tx} exists on ${chain}. ${v!.why.replace(/^Not found\. /, "")}` : v!.why;
+  return c.json({ tx_hash: tx, chain, tx_status: st, from: h?.from ?? null, to: h?.to ?? null, block_number: h?.block_number ?? null, value_eth: h?.value_eth ?? null, value_exact: h?.value_exact ?? null,
+    status: v!.status, summary, alibi: v!.alibi });
 });
 app.onError((e, c) => c.json({ status: "bad_request", summary: e instanceof z.ZodError ? e.issues[0].message : e.message }, 400));
 serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 8787) });
