@@ -528,7 +528,7 @@
   "missions": [
    "business-commerce"
   ],
-  "does": "Checks an EU VAT number and whether it belongs to the vendor who gave it.",
+  "does": "Checks a Finnish or Norwegian VAT number in that country's VAT register and whether it belongs to the vendor who gave it. Numbers from other countries are answered cannot_clear, because the EU's VIES service forbids passing its answers on.",
   "params": [
    {
     "name": "vendor",
@@ -540,7 +540,7 @@
     "name": "vat_number",
     "type": "string",
     "required": true,
-    "description": "VAT number with its country prefix."
+    "description": "VAT number with its country prefix: FI followed by 8 digits, or NO followed by 9 digits and MVA. A Finnish business ID such as 0112038-9 also works."
    }
   ],
   "out": {
@@ -550,8 +550,8 @@
    "registered_name": "registered_name",
    "registered_address": "registered_address"
   },
-  "sources": "EU VIES REST API",
-  "plants": "3 known valid numbers from the same member state",
+  "sources": "Finnish Patent and Registration Office open data (VAT register entries); Norway's Brreg (VAT register)",
+  "plants": "3 VAT-registered, active entities picked live from the same register, written in the same shape as the question",
   "dud": "A number with a broken check digit",
   "trap": "A national register that is down can look like invalid. Read VIES check-status first. Put a name mismatch in the summary."
  },

@@ -1,0 +1,12 @@
+{
+  "id": "quality/vat-controls",
+  "claim": "4 of 4 unheld Finnish and Norwegian numbers clear with 3 of 3 controls caught; 6 of 6 broken lookups refused",
+  "command": "npx tsx test/run-vat.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:55:41.814Z",
+  "ms": 5583,
+  "commit": "a15c50574a77e8f0af990b5448055364b3036e45",
+  "dirty": true,
+  "raw": "evidence/raw/quality/vat-controls.txt",
+  "sha256": "89ddb711e04c4fa5233c9e835f1719945e0ac096198e13a3e96fccac6845a349"
+}

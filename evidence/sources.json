@@ -366,7 +366,8 @@
     "source": "Brønnøysund Register Centre, Enhetsregisteret open data API",
     "url": "https://data.brreg.no/enhetsregisteret/api/enheter",
     "used_by": [
-      "alibi-registry"
+      "alibi-registry",
+      "alibi-vat"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html",
@@ -502,5 +503,18 @@
     "limits": "concurrent requests are capped per member state; heavy users can have their IP address blocked (FAQ Q15)",
     "credit": "European Commission, VIES",
     "note": "Not used. The service's specific disclaimer says: 'Any retransmission of the contents of this site, whether for a commercial purpose or otherwise, as well as any more general use other than as far as is necessary to support the activity of a legitimate user (for example: to draw up their own invoices) is expressly forbidden.' A public miner that passes VIES answers to other people's agents is retransmission, so alibi-vat may not read VIES. Read in a browser on 2026-12-30 from the VIES disclaimer page."
+  },
+  {
+    "source": "Finnish Patent and Registration Office (PRH) open data, Finnish Business Information System API v3",
+    "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies",
+    "used_by": [
+      "alibi-vat"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://avoindata.prh.fi/en",
+    "allows_paid_use": null,
+    "limits": "not stated",
+    "credit": "Finnish Patent and Registration Office (PRH), Finnish Business Information System",
+    "note": "The open data page says: 'Mention the original source when you use the data. Services based on the data are not allowed to use the PRH or Finnish Business Information System logos, or in some other manner mix up the services with the PRH's services by using a similar layout.' It describes services built on the data and sets those two conditions; it says nothing on paid use, so that is marked unknown and the human is told. The records include the Tax Administration's registers, among them the VAT register (register 6), with dates. Read in a browser on 2026-12-30."
   }
 ]
