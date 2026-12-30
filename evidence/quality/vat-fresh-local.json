@@ -1,0 +1,12 @@
+{
+  "id": "quality/vat-fresh-local",
+  "claim": "20 new inputs asked of the VAT route on a local server before deploying",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-vat.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:55:47.434Z",
+  "ms": 17410,
+  "commit": "a15c50574a77e8f0af990b5448055364b3036e45",
+  "dirty": true,
+  "raw": "evidence/raw/quality/vat-fresh-local.txt",
+  "sha256": "b99d50b4f7a25ba9acb56dbd76578f39464110c19a4b3a721566209a232210ad"
+}

@@ -1,0 +1,12 @@
+ok   FI39927559       clear 3/3 dud_ignored=true controls FI20231500 FI20416070 FI20231551 2275 ms | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   FI39930424       clear 3/3 dud_ignored=true controls FI20386721 FI20414809 FI20231551 194 ms | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   NO800290422MVA   clear 3/3 dud_ignored=true controls NO936460135MVA NO921898851MVA NO986299327MVA 2197 ms | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   NO800492920MVA   clear 3/3 dud_ignored=true controls NO993346268MVA NO988778508MVA NO932594900MVA 642 ms | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   broken (503) FI01120389: cannot_clear
+ok   broken (throw) FI01120389: cannot_clear
+ok   broken (empty) FI01120389: cannot_clear
+ok   broken (503) NO923609016MVA: cannot_clear
+ok   broken (throw) NO923609016MVA: cannot_clear
+ok   broken (empty) NO923609016MVA: cannot_clear
+
+4 of 4 unheld numbers clear with 3 of 3 controls caught and the harmless control ignored; 6 of 6 broken lookups refused
