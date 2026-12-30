@@ -1,0 +1,1 @@
+{"registration_id":7579,"slug":"alibi-sanctions","activation_status":"active","mode":"enforce","intents":[{"intent_id":"SANCTIONS_SCREENING_MATCH_GENERAL","state":"approved","basis":"graded","asked":5,"answered":5,"graded":5,"passed":4,"reason":"passed 4 of 5 graded questions; needed 3","decided_at":"2026-12-30T01:07:24Z","attempts":1,"routable":true}]}

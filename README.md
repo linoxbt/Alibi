@@ -1,12 +1,12 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 0 of 22 checks live on Telegraph. 2 of 9 targets met. Updated 27 December 2026.
+**Every "clear" needs an alibi.** 1 of 22 checks live on Telegraph. 2 of 9 targets met. Updated 30 December 2026.
 
 ## Score
 
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
-| Miners past the network's entry test | not measured | 18 or more | - | - |
+| Miners past the network's entry test | 1 of 22 | 18 or more | FAIL | [proof](evidence/registrations/alibi-sanctions-approved.json) |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
@@ -25,7 +25,7 @@
 | Alibi Live URL Check | `URL_SCAN_VERDICT` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Threat Indicator | `THREAT_INTELLIGENCE_INDICATOR` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi DNS Record | `DNS_RECORD_LOOKUP_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Sanctions Screen | `SANCTIONS_SCREENING_MATCH_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Sanctions Screen | `SANCTIONS_SCREENING_MATCH_GENERAL` | 7579 | approved | 0 of 40 new inputs | 0 of 7,940 ordinary companies | 153 | [proof](evidence/registrations/alibi-sanctions-approved.json) |
 | Alibi Paper Finder | `ACADEMIC_SEARCH_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Wallet Balance | `WALLET_BALANCE_CHECK_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
@@ -54,12 +54,13 @@
 - After the YAML fix the network tested miner 7579 and rejected it: 0 of 5 graded answers passed, 3 needed. Proof: evidence/registrations/alibi-sanctions-rejection-2.json.
 - A listed name of one word, or of fewer than 5 letters, is not found when other words are around it: 939 of 35,000 listed names, such as CUBAEXPORT in "CUBAEXPORT, Russia". The controls never test that shape. Proof: evidence/quality/sanctions.json.
 - 9 of 7,940 ordinary US-listed companies now count as a match because they contain a listed name of two words, such as "Japan Post Bank" containing "Post Bank". Before this change it was 2. Proof: evidence/quality/sanctions.json.
-- Only the sanctions miner is built. It is registered as miner 7579 and not approved; the fix for names with words around them is not yet sent to the network.
+- Miner 7579 passed the entry test on its third try, 4 of 5 graded answers on 30 December. The first try had a YAML without input_schema and output_schema; the second passed 0 of 5 because names with words around them came back clear. Proof: evidence/registrations/.
+- Only the sanctions miner is built. 21 more are planned.
 
 ## Check the score yourself
 
 ```bash
-git clone https://github.com/YOUR_GITHUB/alibi && cd alibi && npm ci
+git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci
 npm test
 npm run evidence
 ```

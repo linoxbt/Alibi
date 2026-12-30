@@ -1,12 +1,12 @@
 {
-  "updated": "27 December 2026",
+  "updated": "30 December 2026",
   "rows": [
     {
       "measure": "Miners past the network's entry test",
-      "result": null,
+      "result": "1 of 22",
       "target": "18 or more",
       "pass": false,
-      "proof": null
+      "proof": "evidence/registrations/alibi-sanctions-approved.json"
     },
     {
       "measure": "Listed entries cleared by mistake, all miners",
@@ -65,7 +65,16 @@
       "proof": null
     }
   ],
-  "miners": {},
+  "miners": {
+    "alibi-sanctions": {
+      "id": 7579,
+      "state": "approved",
+      "false_clears": "0 of 40 new inputs",
+      "refusals": "0 of 7,940 ordinary companies",
+      "p95_ms": 153,
+      "proof": "evidence/registrations/alibi-sanctions-approved.json"
+    }
+  },
   "misses": [
     "Before a fix on 27 December, 2 of 20 fresh inputs were cleared by mistake: a Cyrillic name and a wallet address on the US list. \"Ramzan Kadyrov\" was cleared too. All three are now found. Proof: evidence/quality/sanctions-fresh-before-fix.json.",
     "Misses 23 of 35,000 listed names when the word order is fully reversed, mostly Latin American company names such as \"S.A.DE C.V.\".",
@@ -77,10 +86,11 @@
     "After the YAML fix the network tested miner 7579 and rejected it: 0 of 5 graded answers passed, 3 needed. Proof: evidence/registrations/alibi-sanctions-rejection-2.json.",
     "A listed name of one word, or of fewer than 5 letters, is not found when other words are around it: 939 of 35,000 listed names, such as CUBAEXPORT in \"CUBAEXPORT, Russia\". The controls never test that shape. Proof: evidence/quality/sanctions.json.",
     "9 of 7,940 ordinary US-listed companies now count as a match because they contain a listed name of two words, such as \"Japan Post Bank\" containing \"Post Bank\". Before this change it was 2. Proof: evidence/quality/sanctions.json.",
-    "Only the sanctions miner is built. It is registered as miner 7579 and not approved; the fix for names with words around them is not yet sent to the network."
+    "Miner 7579 passed the entry test on its third try, 4 of 5 graded answers on 30 December. The first try had a YAML without input_schema and output_schema; the second passed 0 of 5 because names with words around them came back clear. Proof: evidence/registrations/.",
+    "Only the sanctions miner is built. 21 more are planned."
   ],
   "reproduce": [
-    "git clone https://github.com/YOUR_GITHUB/alibi && cd alibi && npm ci",
+    "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",
     "npm test",
     "npm run evidence"
   ]
