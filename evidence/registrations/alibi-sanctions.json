@@ -2,12 +2,12 @@
   "slug": "alibi-sanctions",
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
   "registration_id": "7579",
-  "tx": "0x4fa877ec2b8a0c85eebf75e0de586baa68d8459fcda24f790883c01c2382f113",
-  "block": 12432351,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/4063bebbf8994b0fd3a719ab15d4adc01ddca2ec/yaml/alibi-sanctions.yaml",
-  "yaml_sha256": "0x610dde1a5a4a1c2648f84a1096b7f50c58ee58d1335138fd3818a6bec0c2b223",
+  "tx": "0x61e719eb4ccb380895ed1f995f85d4956c55e0cdd1820d630301256ca266101a",
+  "block": 12439899,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/4e240cd6f354960041e3d82063cf060e7ef74992/yaml/alibi-sanctions.yaml",
+  "yaml_sha256": "0x9ca1d7fa1e0fcbe5ac2511e40b9c106205b1679cfa14e035642ce9af63e4c138",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-28T21:15:25.036Z"
+  "sent_at": "2026-12-30T00:55:41.169Z"
 }

@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-update-2",
+  "claim": "Miner 7579 updated to the YAML for the matcher that finds names with words around them",
+  "command": "node scripts/broadcast-signed.mjs alibi-sanctions evidence/registrations/alibi-sanctions-signed-update-2.json https://raw.githubusercontent.com/linoxbt/Alibi/4e240cd6f354960041e3d82063cf060e7ef74992/yaml/alibi-sanctions.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T00:55:23.343Z",
+  "ms": 21724,
+  "commit": "45c7d1f9cd759e27f176108c11f2c1a05829b0a3",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-sanctions-update-2.txt",
+  "sha256": "522972f5d46ae59f9b42957e554f771d116281626b7ac81b7b5b326ed32c9ca3"
+}
