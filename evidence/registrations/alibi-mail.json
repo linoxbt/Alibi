@@ -2,12 +2,12 @@
   "slug": "alibi-mail",
   "intent": "EMAIL_SECURITY_GENERAL",
   "registration_id": "7850",
-  "tx": "0xb7be819f1d2532b1ab6ca5e67f2208657afdf017cc2fb6753a798bda0d5dfb60",
-  "block": 12442958,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-mail.yaml",
-  "yaml_sha256": "0x8025dbcf1efb7a8db4f0aa549640c86e4301b7094e9f932e221e99605214bbf4",
+  "tx": "0xfcb6a2fef2ee814ba0ae427f08e7ebc54a2c612554fb73962b6ebef77b45fb9e",
+  "block": 12444065,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/4f28cb530780413bca78eae72063400fd2433382/yaml/alibi-mail.yaml",
+  "yaml_sha256": "0x38925314373105a23855fa2dc208f32c1da2d6a1bbc0be2f317bd1d58853574a",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-30T12:42:27.924Z"
+  "sent_at": "2026-12-30T17:07:03.986Z"
 }

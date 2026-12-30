@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-hash-update",
+  "claim": "Miner 7845 updated on chain to the YAML at commit 4f28cb5",
+  "command": "node scripts/broadcast-signed.mjs alibi-hash evidence/registrations/alibi-hash-signed-2.json https://raw.githubusercontent.com/linoxbt/Alibi/4f28cb530780413bca78eae72063400fd2433382/yaml/alibi-hash.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:06:25.179Z",
+  "ms": 17290,
+  "commit": "d6a781d13e15f6b93c1cc4bc551cf014eacd67f6",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-hash-update.txt",
+  "sha256": "081c18cff452fe36ac8e1a10043fcd60eec1755bcd35ca7b615185deb71b82d8"
+}
