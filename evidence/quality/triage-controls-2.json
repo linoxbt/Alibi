@@ -1,0 +1,12 @@
+{
+  "id": "quality/triage-controls-2",
+  "claim": "Second run: for 3 years a never-assigned CVE is clear only after 3 of 3 exploited-list controls were scored; broken lookups refused",
+  "command": "npx tsx test/run-triage.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:21:42.564Z",
+  "ms": 62225,
+  "commit": "359c144c7588ae06e4a041c24237e71527cadc6b",
+  "dirty": true,
+  "raw": "evidence/raw/quality/triage-controls-2.txt",
+  "sha256": "5e1ecb2bbc758d98d33deda6350da0ce67c9d54087c59ddf4006cc5b0ede91e3"
+}
