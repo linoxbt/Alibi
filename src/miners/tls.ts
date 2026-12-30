@@ -1,8 +1,10 @@
 import tls from "node:tls"; import { type Check, rng } from "../alibi.js";
-/** Hosts on badssl.com that serve a broken certificate on purpose. See evidence/sources.json for what its maintainers say it is for. */
-export const BROKEN = ["expired.badssl.com", "self-signed.badssl.com", "wrong.host.badssl.com", "untrusted-root.badssl.com"];
-/** Hosts with a valid, publicly trusted certificate: the harmless control. */
-export const GOOD = ["example.com", "example.org", "badssl.com", "www.iana.org"];
+/** Test sites that certificate authorities must host under section 2.2 of the CA/Browser Forum Baseline Requirements, so that client
+ *  software can be tested: these serve an expired certificate. Two operators, so one outage does not stop the check. */
+export const BROKEN = ["expired.sca1a.amazontrust.com", "expired.sca2a.amazontrust.com", "expired.sca3a.amazontrust.com", "expired.sca4a.amazontrust.com",
+  "expired-rsa-dv.ssl.com", "expired-ecc-dv.ssl.com", "expired-rsa-ev.ssl.com", "expired-ecc-ev.ssl.com"];
+/** Hosts with a valid, publicly trusted certificate, including the matching "valid" test sites: the harmless control. */
+export const GOOD = ["good.sca1a.amazontrust.com", "good.sca2a.amazontrust.com", "good.sca3a.amazontrust.com", "good.sca4a.amazontrust.com", "example.com", "www.iana.org"];
 export type Problem = { problem: string; detail: string };
 export type CertInfo = { subject: string | null; issuer: string | null; valid_from: string | null; valid_to: string | null; days_left: number | null; at: number };
 

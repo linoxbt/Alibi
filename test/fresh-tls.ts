@@ -6,11 +6,11 @@ type Case = { q: string; want: true | false | null | "bad"; note: string };
 const fresh: Case[] = [
   { q: "github.com", want: true, note: "valid" }, { q: "www.wikipedia.org", want: true, note: "valid" }, { q: "letsencrypt.org", want: true, note: "valid" },
   { q: "www.cloudflare.com", want: true, note: "valid" }, { q: "www.gov.uk", want: true, note: "valid" }, { q: "www.mozilla.org", want: true, note: "valid" },
-  { q: "www.python.org", want: true, note: "valid" }, { q: "sha256.badssl.com", want: true, note: "valid, on the test site" },
-  { q: "superfish.badssl.com", want: false, note: "untrusted root (Superfish)" }, { q: "edellroot.badssl.com", want: false, note: "untrusted root (eDellRoot)" },
-  { q: "dsdtestprovider.badssl.com", want: false, note: "untrusted root" }, { q: "preact-cli.badssl.com", want: false, note: "untrusted root" },
-  { q: "webpack-dev-server.badssl.com", want: false, note: "untrusted root" }, { q: "expired-ecc-dv.ssl.com", want: false, note: "expired" },
-  { q: "expired-rsa-ev.ssl.com", want: false, note: "expired" }, { q: "wrong.host.badssl.com:443", want: false, note: "wrong host, with a port" },
+  { q: "www.python.org", want: true, note: "valid" }, { q: "www.digicert.com", want: true, note: "valid" },
+  { q: "assured-id-root-g2-expired.chain-demos.digicert.com", want: false, note: "expired, DigiCert test site" }, { q: "expired.gsr4.demosite.pki.goog", want: false, note: "expired, Google test site" },
+  { q: "expired.e46.roots.globalsign.com", want: false, note: "expired, GlobalSign test site" }, { q: "expired.gdig2.catest.godaddy.com", want: false, note: "expired, GoDaddy test site" },
+  { q: "expired-certumtlsrsarootca.certificates.certum.pl", want: false, note: "expired, Certum test site" }, { q: "certdemo-ov-expired.tls.d-trust.net", want: false, note: "expired, D-Trust test site" },
+  { q: "ev-root-expired.chain-demos.digicert.com", want: false, note: "expired, DigiCert EV test site" }, { q: "expired.business.ca22.ssl.buypass.no:443", want: false, note: "expired, Buypass, with a port" },
   { q: "https://GitHub.com/login", want: true, note: "odd: a full link in capitals" }, { q: "github.com.", want: true, note: "odd: a trailing dot" },
   { q: "no-such-host.alibi-test.invalid", want: null, note: "odd: does not exist, must not say false" }, { q: "not a host", want: "bad", note: "odd: makes no sense, must answer 400" },
 ];

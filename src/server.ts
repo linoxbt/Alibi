@@ -85,7 +85,7 @@ app.get("/tls", async c => {
   const key = t.port === 443 ? t.host : `${t.host}:${t.port}`, v = await withAlibi(tlsc, key), i = tlsc.info.get(key);
   const valid = v.status === "clear" ? true : v.status === "found" ? false : null;
   const summary = v.status === "found" ? `The certificate of ${key} is not valid: ${v.hits.map(p => p.problem).join(", ")}. Browsers will warn or refuse.`
-    : v.status === "clear" ? `The certificate of ${key} is valid and trusted${i?.days_left != null ? ` for ${i.days_left} more days` : ""}, issued by ${i?.issuer ?? "an unnamed issuer"}. The same check caught ${v.alibi.caught} of ${v.alibi.planted} known-bad certificates.`
+    : v.status === "clear" ? `The certificate of ${key} is valid and trusted${i?.days_left != null ? ` for ${i.days_left} more days` : ""}, issued by ${i?.issuer ?? "an unnamed issuer"}. The same check caught ${v.alibi.caught} of ${v.alibi.planted} known-bad certificates. Revocation was not checked.`
     : v.why;
   return c.json({ certificate_valid: valid, host: key, status: v.status, summary, problems: v.status === "cannot_clear" ? null : v.hits,
     issuer: i?.issuer ?? null, subject: i?.subject ?? null, valid_from: i?.valid_from ?? null, valid_to: i?.valid_to ?? null, days_left: i?.days_left ?? null, alibi: v.alibi });
