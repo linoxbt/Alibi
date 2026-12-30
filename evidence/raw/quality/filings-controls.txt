@@ -1,0 +1,6 @@
+ok   last 12 months  clear 3/3 dud_ignored=true 563 ms controls: Reef Fish Fishery of the Gulf of America; Removing | Northern States Power Company; Prairie Island Nucl | United States-Mexico-Canada Agreement (USMCA), Art
+ok   2026-Q2         clear 3/3 dud_ignored=true 325 ms controls: Fluoxapiprolin; Pesticide Tolerances | Funding Opportunities: Small Dollar Loan Program:  | Agency Information Collection Activities; Submissi
+ok   2025            clear 3/3 dud_ignored=true 235 ms controls: Self-Regulatory Organizations; The Depository Trus | Gulf Fishery Management Council; Public Meetings | Agency Information Collection Activities: Requests
+ok   2026-03         clear 3/3 dud_ignored=true 456 ms controls: Reducing Bureaucracy and Burden for Refugee Resett | Notice of Request To Renew an Approved Information | National Agriculture Day, 2026
+ok   last 30 days    clear 3/3 dud_ignored=true 439 ms controls: Numbering Policies for Modern Communications | Agency Information Collection Activities; Submissi | Formations of, Acquisitions by, and Mergers of Ban
+5 of 5 periods: made-up company has 0 documents with 3 of 3 controls caught and the harmless control ignored; 5 broken lookups refused
