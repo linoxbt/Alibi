@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-dns-broadcast",
+  "claim": "alibi-dns registered on Sepolia from the signed transactions",
+  "command": "node scripts/broadcast-signed.mjs alibi-dns evidence/registrations/alibi-dns-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-dns.yaml",
+  "exit_code": 1,
+  "ran_at": "2026-12-30T07:44:22.179Z",
+  "ms": 17255,
+  "commit": "f03f3fb26d5e69012aff55064a17fea6474ff431",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-dns-broadcast.txt",
+  "sha256": "e7af747af0f28787493408832d32daa24a3bf04c3c082cd5a564ebfd9a1a7c1b"
+}
