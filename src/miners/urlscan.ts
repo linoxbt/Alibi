@@ -2,8 +2,9 @@ import http from "node:http"; import https from "node:https"; import dns from "n
 import { type Check, rng } from "../alibi.js"; import { cloudflareBlocks, lists } from "./threat.js";
 /** The standard antivirus test string (EICAR). It is harmless; every scanner is built to flag it. */
 export const EICAR = "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
+// RFC 6890 special-purpose ranges, with the three documentation-only ranges (RFC 5737).
 const PRIVATE = new BlockList();
-for (const [a, n] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15], ["224.0.0.0", 3]] as const) PRIVATE.addSubnet(a, n, "ipv4");
+for (const [a, n] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.0.2.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15], ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 3]] as const) PRIVATE.addSubnet(a, n, "ipv4");
 for (const [a, n] of [["::", 127], ["fc00::", 7], ["fe80::", 10]] as const) PRIVATE.addSubnet(a, n, "ipv6");
 // IPv4 addresses written in IPv6 form (::ffff:...) are refused outright, so 127.0.0.1 cannot be reached that way.
 export const isPrivate = (ip: string) => isIP(ip) === 6 ? /^::ffff:/i.test(ip) || PRIVATE.check(ip, "ipv6") : PRIVATE.check(ip, "ipv4");

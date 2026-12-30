@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-controls-3",
+  "claim": "Clean domains are Safe only after 3 of 3 controls from different sources (now including Quad9) were caught; unlisted IP hosts clear the same way against IPsum; broken lookups refused",
+  "command": "npx tsx test/run-blocklists.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:29:45.022Z",
+  "ms": 2993,
+  "commit": "1b2aba542f5e271c995d4fe140ff3e7c8b619074",
+  "dirty": true,
+  "raw": "evidence/raw/quality/blocklists-controls-3.txt",
+  "sha256": "e56b1b75bc063ca890754c109ab25a85677499700ba52f8caa8abf286edcc749"
+}
