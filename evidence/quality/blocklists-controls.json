@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-controls",
+  "claim": "5 clean domains are Safe only after one control from each of the 3 lists was flagged; broken lookups refused",
+  "command": "npx tsx test/run-blocklists.ts",
+  "exit_code": 1,
+  "ran_at": "2026-12-30T10:27:09.186Z",
+  "ms": 3390,
+  "commit": "14e5bc58d3bb400f9a22e68b691ec779439f19e0",
+  "dirty": true,
+  "raw": "evidence/raw/quality/blocklists-controls.txt",
+  "sha256": "8ac6b66aa41197c940a2db2cdf2e597c7f33220c9c49f1e69e2147217761f519"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-controls-2",
+  "claim": "Second run without bbc.co.uk, which this build container's network refuses: 5 clean domains Safe only after one control from each list; broken lookups refused",
+  "command": "npx tsx test/run-blocklists.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:27:17.108Z",
+  "ms": 2483,
+  "commit": "14e5bc58d3bb400f9a22e68b691ec779439f19e0",
+  "dirty": true,
+  "raw": "evidence/raw/quality/blocklists-controls-2.txt",
+  "sha256": "3a98a96497a63fcb7342f70147c75ab29d4a0802e3b2aaf6829efc1531b7c18b"
+}

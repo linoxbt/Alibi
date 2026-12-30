@@ -1,0 +1,7 @@
+Phishing.Database: 393374 domains, read 2026-12-30T10:27:18.872Z. Block List Project: 198720 domains, last changed 2026-07-06T00:40:29Z (stale: its no is not counted).
+ok   alibi-check-one.example    clear 3/3 dud_ignored=true controls 29rvewkn7n.projects.webpages.one appleconta.com malware.testcategory.com 164 ms
+ok   github.com                 clear 3/3 dud_ignored=true controls 107.173.84.139 bestinjurylawyer.co malware.testcategory.com 71 ms
+ok   nasa.gov                   clear 3/3 dud_ignored=true controls 165.22.125.138 alescoficina.com malware.testcategory.com 90 ms
+ok   mozilla.org                clear 3/3 dud_ignored=true controls 21921222192122.epicurecigars.com balajigroupsecurity.com malware.testcategory.com 26 ms
+ok   python.org                 clear 3/3 dud_ignored=true controls 24paid.org.ru appletreebsd.com malware.testcategory.com 79 ms
+5 of 5 clean domains Safe with 3 of 3 controls caught (one per list) and the harmless control ignored; 5 broken lookups refused

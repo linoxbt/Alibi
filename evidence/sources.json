@@ -268,7 +268,8 @@
     "url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
     "used_by": [
       "alibi-indicator",
-      "alibi-url-live"
+      "alibi-url-live",
+      "alibi-blocklists"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/LICENSE",
@@ -282,7 +283,8 @@
     "url": "https://security.cloudflare-dns.com/dns-query",
     "used_by": [
       "alibi-indicator",
-      "alibi-url-live"
+      "alibi-url-live",
+      "alibi-blocklists"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://developers.cloudflare.com/1.1.1.1/terms-of-use/",
@@ -329,5 +331,18 @@
     "limits": "not stated; one DNS question per hash",
     "credit": "Team Cymru Malware Hash Registry",
     "note": "Free for non-commercial use only. Fine on a testnet with test money; ask Team Cymru before charging real money. Control hashes: EICAR test file and its zip from secure.eicar.org, and two WannaCry samples from the 2017 public reports."
+  },
+  {
+    "source": "The Block List Project, phishing and scam lists",
+    "url": "https://blocklistproject.github.io/Lists/phishing.txt and scam.txt",
+    "used_by": [
+      "alibi-blocklists"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://github.com/blocklistproject/Lists (each file's header states: License: MIT)",
+    "allows_paid_use": true,
+    "limits": "static files served by GitHub Pages",
+    "credit": "The Block List Project (MIT)",
+    "note": "Each file states its last change; on 30 December 2026 that was 6 July 2026. A list older than 30 days still counts when it flags a domain, but its not-listed is not counted towards Safe, and every answer prints the date."
   }
 ]
