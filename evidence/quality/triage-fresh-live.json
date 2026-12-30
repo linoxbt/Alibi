@@ -1,0 +1,12 @@
+{
+  "id": "quality/triage-fresh-live",
+  "claim": "20 new inputs asked of the hosted triage route",
+  "command": "npx tsx test/fresh-triage.ts",
+  "exit_code": 1,
+  "ran_at": "2026-12-30T10:40:50.194Z",
+  "ms": 151737,
+  "commit": "3c359ba596c92026dd7b3437ef7790377632b0c5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/triage-fresh-live.txt",
+  "sha256": "8079b62d45f994a155a16a570021faef4794b8e64f3d7ad42a930f3b021b9752"
+}

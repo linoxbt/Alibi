@@ -1,0 +1,22 @@
+ok   HTTP 200 found        active=true  Telenor ASA                Norway         Norwegian telecom, Brreg | TELENOR ASA (982463718) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being 
+ok   HTTP 200 found        active=true  DNB Bank ASA               Norway         Norwegian bank, Brreg | DNB BANK ASA (984851006) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being
+ok   HTTP 200 found        active=true  Bayer AG                   Germany        short legal form, GLEIF has the long one | Bayer Aktiengesellschaft (549300J4U55H3WP1XT59) is active in GLEIF (Global Legal Entity Identifier Foundation)
+ok   HTTP 200 found        active=true  BP p.l.c.                  United Kingdom dots in the legal form | BP P.L.C. (213800LH1BZH3DI6G760) is active in GLEIF (Global Legal Entity Identifier Foundation): entity active
+ok   HTTP 200 found        active=true  Unilever PLC               UK             UK as a short name | UNILEVER PLC (549300MKFYEKVRWML317) is active in GLEIF (Global Legal Entity Identifier Foundation): entity act
+ok   HTTP 200 found        active=true  Microsoft Corporation      Washington     a US state | MICROSOFT CORPORATION (INR2EJN1ERAN0W5ZP974) is active in GLEIF (Global Legal Entity Identifier Foundation): e
+ok   HTTP 200 found        active=true  Nestlé S.A.                Switzerland    an accent | NESTLÉ S.A. (KY37LUS27QQX7BB93L28) is active in GLEIF (Global Legal Entity Identifier Foundation): entity acti
+ok   HTTP 200 found        active=true  Sony Group Corporation     Japan          English name of a company registered in Japanese | ソニーグループ株式会社 (529900R5WX9N2OI2N910) is active in GLEIF (Global Legal Entity Identifier Foundation): entity acti
+ok   HTTP 200 clear        active=false Pellmoor Freight AS 2210   Norway         a made-up name | No entity named "Pellmoor Freight AS 2210" is in Norway's register of all entities, so it is not registered in
+ok   HTTP 200 clear        active=null  Varnholt Optics AG 310     Germany        a made-up name | No company named "Varnholt Optics AG 310" in Germany holds an LEI. GLEIF lists only companies with an LEI, so 
+ok   HTTP 200 clear        active=null  Ostrevane Audio Ltd 77     United Kingdom a made-up name | No company named "Ostrevane Audio Ltd 77" in United Kingdom holds an LEI. GLEIF lists only companies with an L
+ok   HTTP 200 clear        active=null  Tessaline Ceramics SAS 9   France         a made-up name | No company named "Tessaline Ceramics SAS 9" in France holds an LEI. GLEIF lists only companies with an LEI, so
+ok   HTTP 200 clear        active=null  Brackenwyn Textiles Inc 64 Delaware       a made-up name | No company named "Brackenwyn Textiles Inc 64" in Delaware, United States holds an LEI. GLEIF lists only compan
+ok   HTTP 200 clear        active=null  Quillfern Lumber BV 15     Netherlands    a made-up name | No company named "Quillfern Lumber BV 15" in Netherlands holds an LEI. GLEIF lists only companies with an LEI,
+ok   HTTP 200 clear        active=null  Varnholt Ceramics AB 8     Sweden         a made-up name | No company named "Varnholt Ceramics AB 8" in Sweden holds an LEI. GLEIF lists only companies with an LEI, so i
+ok   HTTP 200 clear        active=null  Pellmoor Optics SpA 4      Italy          a made-up name | No company named "Pellmoor Optics SpA 4" in Italy holds an LEI. GLEIF lists only companies with an LEI, so it 
+ok   HTTP 200 found        active=true  923 609 016                NO             odd: a Norwegian org number with spaces | EQUINOR ASA (923609016) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being 
+ok   HTTP 200 found        active=true  HWUPKR0MPOU8FGXBT394       US             odd: an LEI instead of a name | Apple Inc. (HWUPKR0MPOU8FGXBT394) is active in GLEIF (Global Legal Entity Identifier Foundation): entity activ
+ok   HTTP 200 found        active=true  telenor asa                norway         odd: lower case with spaces | TELENOR ASA (982463718) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being 
+ok   HTTP 400 bad_request  active=undefined Apple Inc.                 Atlantis       odd: a place that does not exist, must answer 400 | Atlantis is not a country or US state this miner knows, such as Norway, Germany or Delaware
+
+20 of 20 right. Active companies called not active: 0. Slowest reply 2857 ms, 95th percentile 2637 ms.

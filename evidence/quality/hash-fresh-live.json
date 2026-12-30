@@ -1,0 +1,12 @@
+{
+  "id": "quality/hash-fresh-live",
+  "claim": "20 new inputs asked of the hosted hash route",
+  "command": "npx tsx test/fresh-hash.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:39:39.237Z",
+  "ms": 3830,
+  "commit": "3c359ba596c92026dd7b3437ef7790377632b0c5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/hash-fresh-live.txt",
+  "sha256": "47bdd3f8716f61901804607a3ee61ace6f2c73e389a047c80e802090ecb9d21d"
+}
