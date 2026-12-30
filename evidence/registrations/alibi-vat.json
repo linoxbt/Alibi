@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-vat",
+  "claim": "alibi-vat registered on the Telegraph diamond",
+  "command": "node scripts/broadcast-signed.mjs alibi-vat evidence/registrations/alibi-vat-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/e76b18c4b84c1083847e5be7ee866a724b270346/yaml/alibi-vat.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:03:37.755Z",
+  "ms": 17843,
+  "commit": "169581cd1122127d641f89800007b082f4b1a244",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-vat.txt",
+  "sha256": "dfb9c42adde5a3774fe76cd26b53c9b4ce0c436badd7536d25ff23fcf2f38bb8"
+}
