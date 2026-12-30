@@ -1,0 +1,12 @@
+{
+  "id": "quality/vat-fresh-live-2",
+  "claim": "20 new inputs asked of the hosted VAT route after Finnish records were cached and paced",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-vat.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T18:03:27.004Z",
+  "ms": 22206,
+  "commit": "2c3be9e4d5783a54c38e0387f707b66a551d692c",
+  "dirty": false,
+  "raw": "evidence/raw/quality/vat-fresh-live-2.txt",
+  "sha256": "07598e9c680e1453e8a7e0e3bc2f6b36d345c7e2ce3cb25acd2eb6ca5952d151"
+}
