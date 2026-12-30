@@ -1,0 +1,12 @@
+{
+  "id": "quality/hash-controls",
+  "claim": "All 12 control hashes are listed; a random hash of each form is clear only after 3 of 3 controls, through both resolvers; broken lookups refused",
+  "command": "npx tsx test/run-hash.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:24:46.826Z",
+  "ms": 1053,
+  "commit": "c6e85b43413b02c81463cd5bf724a00278eb3099",
+  "dirty": true,
+  "raw": "evidence/raw/quality/hash-controls.txt",
+  "sha256": "9f34b77c81003c37dffd56b906aa230f83fe40c42b8fbdbae2b2e13d5457bfb7"
+}

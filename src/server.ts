@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -124,6 +124,26 @@ app.get("/indicator", async c => {
     : v.status === "clear" ? `${k.value} is on none of the lists checked${tor ? " for abuse, though it is a Tor exit node" : ""}. ${v.why}` : v.why;
   return c.json({ malicious: v.status === "found" ? true : v.status === "clear" ? false : null, indicator: raw, kind: k.kind, status: v.status, summary,
     listings: v.status === "cannot_clear" ? null : v.hits, tor_exit: k.kind === "ip" ? tor : undefined, alibi: v.alibi });
+});
+// File hashes go to Team Cymru's registry. The intent also allows a domain or an IP address; those get the same check as /indicator.
+app.get("/hash", async c => {
+  const raw = z.string().trim().min(1, "indicator is missing").max(300).parse(c.req.query("indicator") ?? c.req.query("hash") ?? c.req.query("sha256")), k = kindOf(raw);
+  if (!k || k.kind === "cve" || k.kind === "actor") throw new Error(`${raw} is not a file hash (MD5, SHA-1 or SHA-256), a domain or an IP address`);
+  if (k.kind !== "hash") {
+    if (k.kind === "ip" && k.value.includes(":")) return c.json({ malicious: null, indicator: raw, kind: k.kind, status: "cannot_clear", summary: `The lists this miner reads hold IPv4 addresses only, so ${raw} is neither cleared nor flagged.` });
+    const v = await withAlibi(ind[k.kind as "ip" | "domain"], k.value);
+    return c.json({ malicious: v.status === "found" ? true : v.status === "clear" ? false : null, indicator: raw, kind: k.kind, status: v.status,
+      summary: v.status === "found" ? `${k.value} is flagged: ${v.hits.map(h => `${h.source}, ${h.detail}`).join("; ")}.` : v.status === "clear" ? `${k.value} is on none of the lists checked. ${v.why}` : v.why, alibi: v.alibi });
+  }
+  const h = k.value; let v = await withAlibi(hashCheck(), h); if (v.status === "cannot_clear") v = await withAlibi(hashCheck("https://dns.google/resolve"), h);
+  const harmless = KNOWN_HARMLESS[h], hit = v.hits[0], form = hashForm(h)!.toUpperCase().replace("SHA", "SHA-");
+  // A known-harmless file (the empty file) is never called malware, even if some engines list it. It is still cleared only when the controls were caught.
+  const status = harmless && v.status === "found" ? (v.alibi.caught === v.alibi.planted && v.alibi.dud_ignored ? "clear" : "cannot_clear") : v.status, malicious = status === "found" ? true : status === "clear" ? false : null;
+  const summary = harmless && status === "clear" ? `${h} is the ${form} of ${harmless.split(":")[0].replace(/^(MD5|SHA-1|SHA-256) of /, "")}, which is harmless${hit ? `, although ${hit.detection_pct}% of engines in the registry flag it` : ""}. The same check caught ${v.alibi.caught} of ${v.alibi.planted} known malware hashes.`
+    : status === "found" ? `${h} is listed as malware: ${hit.detection_pct}% of the antivirus engines Team Cymru runs flag it, last seen ${hit.last_seen.slice(0, 10)}.`
+    : status === "clear" ? `${h} is not in Team Cymru's malware hash registry. ${v.why.replace(/^Not found\. /, "")} Not listed is not proof the file is safe.` : v.why;
+  return c.json({ malicious, indicator: raw, kind: "hash", hash_type: form, detection_pct: hit?.detection_pct ?? (status === "clear" ? 0 : null), last_seen: hit?.last_seen ?? null,
+    known_harmless: harmless ? harmless : undefined, status, summary, alibi: v.alibi });
 });
 const urls = urlCheck();
 app.get("/url-scan", async c => {
