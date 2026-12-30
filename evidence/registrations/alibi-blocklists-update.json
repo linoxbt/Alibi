@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-blocklists-update",
+  "claim": "Pointed alibi-blocklists at its fixed YAML with the owner's signed updateMiner transaction",
+  "command": "node scripts/broadcast-signed.mjs alibi-blocklists evidence/registrations/alibi-blocklists-signed-3.json https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-blocklists.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T12:41:44.431Z",
+  "ms": 8843,
+  "commit": "bd58c8a3d0dec68e1e24b9628d8148fd4276fe31",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-blocklists-update.txt",
+  "sha256": "2b7625579b03886fb4fb7d76f026b0ca5ee6a136101d4ab30b891ff1005604db"
+}

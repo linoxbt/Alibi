@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-packages",
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "registration_id": "7851",
+  "tx": "0xe1dc51aff2f052a9390414ef4e862cd021d9331c845d674c1f98a6e97e24328b",
+  "block": 12442959,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-packages.yaml",
+  "yaml_sha256": "0x39b23dc9aae316fa14e445fa07aacb2b150d79791d0362a949c776b1a9e3606a",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T12:42:40.972Z"
+}

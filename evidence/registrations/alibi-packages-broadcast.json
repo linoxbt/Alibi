@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-packages-broadcast",
+  "claim": "Registered alibi-packages with the owner's signed transaction",
+  "command": "node scripts/broadcast-signed.mjs alibi-packages evidence/registrations/alibi-packages-signed-3.json https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-packages.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T12:42:31.866Z",
+  "ms": 13004,
+  "commit": "bd58c8a3d0dec68e1e24b9628d8148fd4276fe31",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-packages-broadcast.txt",
+  "sha256": "0ffb07ff225e9b197e208292c5100bc517110b89d9ebe07de639d28731613f9f"
+}
