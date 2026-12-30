@@ -1,0 +1,54 @@
+ok   1960s A Revised Medium for Rapid Growth and Bio Assays with Tobacco Tissue C -> found (1 matching of 20)
+FAIL 1960s Self-Consistent Equations Including Exchange and Correlation Effects -> error: The operation was aborted due to timeout; OpenAlex answered HTTP 429
+ok   1960s A New Approach to Linear Filtering and Prediction Problems -> found (16 matching of 20)
+ok   1960s An Algorithm for Least-Squares Estimation of Nonlinear Parameters -> found (16 matching of 20)
+ok   1960s An Analysis of Variance Test for Normality (Complete Samples) -> found (2 matching of 20)
+FAIL 1960s Investigating Causal Relations by Econometric Models and Cross-spectra -> NOT FOUND
+FAIL 1970s A rapid and sensitive method for the quantitation of microgram quantit -> NOT FOUND
+ok   1970s Cleavage of Structural Proteins during the Assembly of the Head of Bac -> found (11 matching of 20)
+ok   1970s Theory of the firm: Managerial behavior, agency costs and ownership st -> found (11 matching of 20)
+ok   1970s The Measurement of Observer Agreement for Categorical Data -> found (12 matching of 20)
+FAIL 1970s “Mini-mental state”. A practical method for grading the cognitive stat -> NOT FOUND
+ok   1970s Self-efficacy: Toward a unifying theory of behavioral change. -> found (8 matching of 20)
+ok   1980s Evaluating Structural Equation Models with Unobservable Variables and  -> found (7 matching of 20)
+ok   1980s The moderator–mediator variable distinction in social psychological re -> found (11 matching of 20)
+ok   1980s Perceived Usefulness, Perceived Ease of Use, and User Acceptance of In -> found (12 matching of 20)
+ok   1980s Development of the Colle-Salvetti correlation-energy formula into a fu -> found (1 matching of 17)
+ok   1980s Single-Step Method of RNA Isolation by Acid Guanidinium Thiocyanate–Ph -> found (11 matching of 20)
+ok   1980s The neighbor-joining method: a new method for reconstructing phylogene -> found (2 matching of 20)
+ok   1990s Generalized Gradient Approximation Made Simple -> found (8 matching of 20)
+FAIL 1990s Cutoff criteria for fit indexes in covariance structure analysis: Conv -> NOT FOUND
+FAIL 1990s Efficient iterative schemes for ab initio total-energy calculations us -> NOT FOUND
+ok   1990s Controlling the False Discovery Rate: A Practical and Powerful Approac -> found (1 matching of 20)
+ok   1990s Density-functional thermochemistry. III. The role of exact exchange -> found (5 matching of 20)
+ok   1990s Basic local alignment search tool -> found (18 matching of 20)
+ok   2000s Analysis of Relative Gene Expression Data Using Real-Time Quantitative -> found (17 matching of 20)
+ok   2000s Common method biases in behavioral research: A critical review of the  -> found (1 matching of 20)
+FAIL 2000s G*Power 3: A flexible statistical power analysis program for the socia -> NOT FOUND
+ok   2000s Self-determination theory and the facilitation of intrinsic motivation -> found (10 matching of 20)
+ok   2000s Electric Field Effect in Atomically Thin Carbon Films -> found (1 matching of 20)
+ok   2000s Image quality assessment: from error visibility to structural similari -> found (13 matching of 20)
+FAIL 2010s Fitting Linear Mixed-Effects Models Using lme4 -> NOT FOUND
+ok   2010s Moderated estimation of fold change and dispersion for RNA-seq data wi -> found (2 matching of 20)
+ok   2010s ImageNet classification with deep convolutional neural networks -> found (20 matching of 20)
+ok   2010s Global cancer statistics 2018: GLOBOCAN estimates of incidence and mor -> found (11 matching of 20)
+ok   2010s Faster R-CNN: Towards Real-Time Object Detection with Region Proposal  -> found (4 matching of 20)
+ok   2010s Fiji: an open-source platform for biological-image analysis -> found (10 matching of 20)
+ok   2020s Global Cancer Statistics 2020: GLOBOCAN Estimates of Incidence and Mor -> found (8 matching of 19)
+ok   2020s Clinical features of patients infected with 2019 novel coronavirus in  -> found (6 matching of 19)
+ok   2020s Highly accurate protein structure prediction with AlphaFold -> found (19 matching of 20)
+FAIL 2020s Global cancer statistics 2022: GLOBOCAN estimates of incidence and mor -> NOT FOUND
+ok   2020s Planck 2018 results: VI. Cosmological parameters -> found (18 matching of 20)
+ok   2020s Clinical Characteristics of Coronavirus Disease 2019 in China -> found (20 matching of 20)
+ok   made-up: Lantern basalt tariffs in pumice violin and turbine -> clear
+ok   made-up: Pumice lantern tariffs in mango orchid and quarry -> clear
+ok   made-up: Basalt violin tariffs in lantern trombone and walrus -> clear
+FAIL made-up: Walrus saffron tariffs in violin igloo and harpsichord -> error: The operation was aborted due to timeout; OpenAlex answered HTTP 429
+ok   made-up: Walrus lantern tariffs in glacier igloo and sonnet -> clear
+ok   made-up: Sonnet harpsichord tariffs in tariff trombone and mango -> clear
+ok   made-up: Saffron sonnet tariffs in basalt quarry and glacier -> clear
+ok   made-up: Quarry tariff tariffs in sonnet basalt and trombone -> clear
+ok   made-up: Basalt violin tariffs in mango trombone and igloo -> clear
+ok   made-up: Orchid pumice tariffs in saffron lantern and violin -> clear
+broken lookup that finds nothing: cannot_clear
+10 FAILED

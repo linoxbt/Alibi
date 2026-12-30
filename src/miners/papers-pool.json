@@ -1,0 +1,226 @@
+{
+ "1960": [
+  {
+   "title": "A Revised Medium for Rapid Growth and Bio Assays with Tobacco Tissue Cultures",
+   "doi": "10.1111/j.1399-3054.1962.tb08052.x",
+   "year": 1962
+  },
+  {
+   "title": "Self-Consistent Equations Including Exchange and Correlation Effects",
+   "doi": "10.1103/physrev.140.a1133",
+   "year": 1965
+  },
+  {
+   "title": "A New Approach to Linear Filtering and Prediction Problems",
+   "doi": "10.1115/1.3662552",
+   "year": 1960
+  },
+  {
+   "title": "An Algorithm for Least-Squares Estimation of Nonlinear Parameters",
+   "doi": "10.1137/0111030",
+   "year": 1963
+  },
+  {
+   "title": "An Analysis of Variance Test for Normality (Complete Samples)",
+   "doi": "10.1093/biomet/52.3-4.591",
+   "year": 1965
+  },
+  {
+   "title": "Investigating Causal Relations by Econometric Models and Cross-spectral Methods",
+   "doi": "10.2307/1912791",
+   "year": 1969
+  }
+ ],
+ "1970": [
+  {
+   "title": "A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding",
+   "doi": "10.1016/0003-2697(76)90527-3",
+   "year": 1976
+  },
+  {
+   "title": "Cleavage of Structural Proteins during the Assembly of the Head of Bacteriophage T4",
+   "doi": "10.1038/227680a0",
+   "year": 1970
+  },
+  {
+   "title": "Theory of the firm: Managerial behavior, agency costs and ownership structure",
+   "doi": "10.1016/0304-405x(76)90026-x",
+   "year": 1976
+  },
+  {
+   "title": "The Measurement of Observer Agreement for Categorical Data",
+   "doi": "10.2307/2529310",
+   "year": 1977
+  },
+  {
+   "title": "\u201cMini-mental state\u201d. A practical method for grading the cognitive state of patients for the clinician",
+   "doi": "10.1016/0022-3956(75)90026-6",
+   "year": 1975
+  },
+  {
+   "title": "Self-efficacy: Toward a unifying theory of behavioral change.",
+   "doi": "10.1037/0033-295x.84.2.191",
+   "year": 1977
+  }
+ ],
+ "1980": [
+  {
+   "title": "Evaluating Structural Equation Models with Unobservable Variables and Measurement Error",
+   "doi": "10.1177/002224378101800104",
+   "year": 1981
+  },
+  {
+   "title": "The moderator\u2013mediator variable distinction in social psychological research: Conceptual, strategic, and statistical considerations.",
+   "doi": "10.1037/0022-3514.51.6.1173",
+   "year": 1986
+  },
+  {
+   "title": "Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology",
+   "doi": "10.2307/249008",
+   "year": 1989
+  },
+  {
+   "title": "Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density",
+   "doi": "10.1103/physrevb.37.785",
+   "year": 1988
+  },
+  {
+   "title": "Single-Step Method of RNA Isolation by Acid Guanidinium Thiocyanate\u2013Phenol\u2013Chloroform Extraction",
+   "doi": "10.1016/0003-2697(87)90021-2",
+   "year": 1987
+  },
+  {
+   "title": "The neighbor-joining method: a new method for reconstructing phylogenetic trees.",
+   "doi": "10.1093/oxfordjournals.molbev.a040454",
+   "year": 1987
+  }
+ ],
+ "1990": [
+  {
+   "title": "Generalized Gradient Approximation Made Simple",
+   "doi": "10.1103/physrevlett.77.3865",
+   "year": 1996
+  },
+  {
+   "title": "Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives",
+   "doi": "10.1080/10705519909540118",
+   "year": 1999
+  },
+  {
+   "title": "Efficient iterative schemes for ab initio total-energy calculations using a plane-wave basis set",
+   "doi": "10.1103/physrevb.54.11169",
+   "year": 1996
+  },
+  {
+   "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "year": 1995
+  },
+  {
+   "title": "Density-functional thermochemistry. III. The role of exact exchange",
+   "doi": "10.1063/1.464913",
+   "year": 1993
+  },
+  {
+   "title": "Basic local alignment search tool",
+   "doi": "10.1016/s0022-2836(05)80360-2",
+   "year": 1990
+  }
+ ],
+ "2000": [
+  {
+   "title": "Analysis of Relative Gene Expression Data Using Real-Time Quantitative PCR and the 2\u2212\u0394\u0394CT Method",
+   "doi": "10.1006/meth.2001.1262",
+   "year": 2001
+  },
+  {
+   "title": "Common method biases in behavioral research: A critical review of the literature and recommended remedies.",
+   "doi": "10.1037/0021-9010.88.5.879",
+   "year": 2003
+  },
+  {
+   "title": "G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences",
+   "doi": "10.3758/bf03193146",
+   "year": 2007
+  },
+  {
+   "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+   "doi": "10.1037/0003-066x.55.1.68",
+   "year": 2000
+  },
+  {
+   "title": "Electric Field Effect in Atomically Thin Carbon Films",
+   "doi": "10.1126/science.1102896",
+   "year": 2004
+  },
+  {
+   "title": "Image quality assessment: from error visibility to structural similarity",
+   "doi": "10.1109/tip.2003.819861",
+   "year": 2004
+  }
+ ],
+ "2010": [
+  {
+   "title": "Fitting Linear Mixed-Effects Models Using lme4",
+   "doi": "10.18637/jss.v067.i01",
+   "year": 2015
+  },
+  {
+   "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+   "doi": "10.1186/s13059-014-0550-8",
+   "year": 2014
+  },
+  {
+   "title": "ImageNet classification with deep convolutional neural networks",
+   "doi": "10.1145/3065386",
+   "year": 2017
+  },
+  {
+   "title": "Global cancer statistics 2018: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+   "doi": "10.3322/caac.21492",
+   "year": 2018
+  },
+  {
+   "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+   "doi": "10.1109/tpami.2016.2577031",
+   "year": 2016
+  },
+  {
+   "title": "Fiji: an open-source platform for biological-image analysis",
+   "doi": "10.1038/nmeth.2019",
+   "year": 2012
+  }
+ ],
+ "2020": [
+  {
+   "title": "Global Cancer Statistics 2020: GLOBOCAN Estimates of Incidence and Mortality Worldwide for 36 Cancers in 185 Countries",
+   "doi": "10.3322/caac.70090",
+   "year": 2021
+  },
+  {
+   "title": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+   "doi": "10.1016/s0140-6736(20)30183-5",
+   "year": 2020
+  },
+  {
+   "title": "Highly accurate protein structure prediction with AlphaFold",
+   "doi": "10.1038/s41586-021-03819-2",
+   "year": 2021
+  },
+  {
+   "title": "Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+   "doi": "10.3322/caac.21834",
+   "year": 2024
+  },
+  {
+   "title": "Planck 2018 results: VI. Cosmological parameters",
+   "doi": "10.1051/0004-6361/201833910",
+   "year": 2020
+  },
+  {
+   "title": "Clinical Characteristics of Coronavirus Disease 2019 in China",
+   "doi": "10.1056/nejmoa2002032",
+   "year": 2020
+  }
+ ]
+}

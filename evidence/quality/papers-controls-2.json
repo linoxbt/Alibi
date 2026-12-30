@@ -1,0 +1,12 @@
+{
+  "id": "quality/papers-controls-2",
+  "claim": "After sending unstemmed words: every paper control title is found on Crossref, 10 made-up titles match nothing, a lookup that finds nothing is refused",
+  "command": "npx tsx test/run-papers.ts",
+  "exit_code": 1,
+  "ran_at": "2026-12-30T02:01:07.518Z",
+  "ms": 117027,
+  "commit": "92b4e8c9474a91d48388ba83c01f5f25f9cdef3d",
+  "dirty": true,
+  "raw": "evidence/raw/quality/papers-controls-2.txt",
+  "sha256": "9b6849e80b44293c23a74c78f71b8c84871e3665d4ff033ab783c8728e67bb9a"
+}

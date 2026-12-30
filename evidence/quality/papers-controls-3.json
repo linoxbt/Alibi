@@ -1,0 +1,12 @@
+{
+  "id": "quality/papers-controls-3",
+  "claim": "With a 20-second timeout: every paper control title is found on Crossref, 10 made-up titles match nothing, a lookup that finds nothing is refused",
+  "command": "npx tsx test/run-papers.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:03:19.304Z",
+  "ms": 188923,
+  "commit": "92b4e8c9474a91d48388ba83c01f5f25f9cdef3d",
+  "dirty": true,
+  "raw": "evidence/raw/quality/papers-controls-3.txt",
+  "sha256": "982ed6695e40998ef41adfafd0b9d0e873142f144ca07cc5644f6609ecd8b45f"
+}
