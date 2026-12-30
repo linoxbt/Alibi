@@ -346,19 +346,19 @@
    "web3-defi",
    "exchange"
   ],
-  "does": "Looks up a transaction by hash and proves that not_found is real, at every age.",
+  "does": "Looks up a transaction by hash on 33 EVM chains and test networks or on Bitcoin, gives its block, and proves that not_found is real, at every age.",
   "params": [
    {
     "name": "tx_hash",
     "type": "string",
     "required": true,
-    "description": "Transaction hash."
+    "description": "Transaction hash: 64 hex characters, with or without 0x."
    },
    {
     "name": "chain",
     "type": "string",
     "required": true,
-    "description": "Chain name such as ethereum or base."
+    "description": "Chain name, alias or chain id, such as ethereum, base, sepolia, avalanche, 8453 or bitcoin."
    }
   ],
   "out": {
@@ -369,7 +369,7 @@
    "block_number": "block_number",
    "value_eth": "value_eth"
   },
-  "sources": "The RPC nodes in section 6 of the spec",
+  "sources": "The RPC nodes in section 6 of the spec, PublicNode for the other EVM chains, and PublicNode's Bitcoin node",
   "plants": "3 real transactions: new, 5% back and 40% back in the chain",
   "dud": "A random hash",
   "trap": "Pruned nodes forget old receipts. Two live miners call a year-old transaction pending because of this."
@@ -413,7 +413,7 @@
    "consumer-platform",
    "consumer-automation"
   ],
-  "does": "Counts how many independent blocklists flag a URL's domain, or for an IP host how many lists in IPsum hold it, and names each list with its date.",
+  "does": "Counts how many of 6 independent blocklists and filtering resolvers flag a URL's domain, or for an IP host how many lists in IPsum hold it, and names each one with its date.",
   "params": [
    {
     "name": "url",
@@ -428,7 +428,7 @@
    "detections": "detections",
    "summary": "summary"
   },
-  "sources": "Phishing.Database; Block List Project; Cloudflare security DNS; Quad9; IPsum and the Tor exit list for IP hosts",
+  "sources": "Phishing.Database; Block List Project; CERT Polska warning list; Cloudflare security DNS; Quad9; DNS4EU; IPsum and the Tor exit list for IP hosts",
   "plants": "One domain taken from each list",
   "dud": "example.com",
   "trap": "Block List Project's phishing list was last changed in July 2026. Print each list's date, and never count a stale list as clean."

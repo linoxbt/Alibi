@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-controls-4",
+  "claim": "With CERT Polska and DNS4EU added: 5 clean domains Safe with 3 of 3 controls caught, 2 IP hosts clear, 7 broken lookups refused",
+  "command": "npx tsx test/run-blocklists.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:17:15.542Z",
+  "ms": 5244,
+  "commit": "cc922e4efe0419540327a56f16477670078ff6b5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/blocklists-controls-4.txt",
+  "sha256": "dbc8a13738288ab2f0193fb1d0feddcaa3395bdc4a639312946e2c5dedd7d612"
+}

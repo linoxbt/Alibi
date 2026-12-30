@@ -2,8 +2,8 @@
 // (Phishing.Database, Block List Project, Cloudflare's test name, Quad9's test name), were flagged and the harmless control was not.
 // Then the same for addresses with an IP host (IPsum, Tor exit list). Then breaks the lookup.
 //   npx tsx test/run-blocklists.ts
-import { withAlibi } from "../src/alibi.js"; import { blocklistCheck, ipUrlCheck, blp, isStale, refreshBlp } from "../src/miners/blocklists.js"; import { lists, refresh } from "../src/miners/threat.js";
-const kept = [...await refresh(), ...await refreshBlp()]; if (kept.length) console.log("kept:", kept.join("; "));
+import { withAlibi } from "../src/alibi.js"; import { blocklistCheck, ipUrlCheck, blp, isStale, refreshBlp, refreshCert, cert } from "../src/miners/blocklists.js"; import { lists, refresh } from "../src/miners/threat.js";
+const kept = [...await refresh(), ...await refreshBlp(), ...await refreshCert()]; if (kept.length) console.log("kept:", kept.join("; "));
 console.log(`Phishing.Database: ${lists.phish.size} domains, read ${lists.fetched.phish}. Block List Project: ${blp.domains.size} domains, last changed ${blp.modified}${isStale(blp.modified) ? " (stale: its no is not counted)" : ""}.`);
 let bad = 0; const check = blocklistCheck();
 for (const d of ["alibi-check-one.example", "github.com", "nasa.gov", "mozilla.org", "python.org"]) {

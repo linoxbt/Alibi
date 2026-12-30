@@ -1,0 +1,36 @@
+ok   ethereum          clear        3 of 3 caught  real tx: block 26741798   
+ok   base              clear        3 of 3 caught  real tx: block 77294066   
+ok   arbitrum          clear        3 of 3 caught  real tx: block 538056852  
+ok   optimism          clear        3 of 3 caught  real tx: block 161509776  
+ok   polygon           clear        3 of 3 caught  real tx: block 99953423   
+ok   bnb               clear        3 of 3 caught  real tx: block 142391318  
+ok   sepolia           clear        3 of 3 caught  real tx: block 12442790   
+ok   hoodi             clear        3 of 3 caught  real tx: block 4318826    
+MISS base sepolia      cannot_clear 2 of 3 caught  real tx: block 78636520   The check missed 1 of 3 entries that are known to exist, so its no means nothing right now
+MISS arbitrum sepolia  cannot_clear 2 of 3 caught  real tx: block 342513883  The check missed 1 of 3 entries that are known to exist, so its no means nothing right now
+ok   optimism sepolia  clear        3 of 3 caught  real tx: block 53418710   
+MISS polygon amoy      cannot_clear 1 of 3 caught  real tx: block 56822136   The check missed 2 of 3 entries that are known to exist, so its no means nothing right now
+ok   bnb testnet       clear        3 of 3 caught  real tx: block 151515890  
+ok   linea sepolia     clear        3 of 3 caught  real tx: block 34585509   
+MISS avalanche fuji    cannot_clear 2 of 3 caught  real tx: block 63577949   The check missed 1 of 3 entries that are known to exist, so its no means nothing right now
+MISS gnosis chiado     cannot_clear 0 of 3 caught  real tx: block 24715254   The check missed 3 of 3 entries that are known to exist, so its no means nothing right now
+MISS avalanche         cannot_clear 2 of 3 caught  real tx: block 104457945  The check missed 1 of 3 entries that are known to exist, so its no means nothing right now
+MISS gnosis            cannot_clear 1 of 3 caught  real tx: block 50053045   The check missed 2 of 3 entries that are known to exist, so its no means nothing right now
+ok   linea             clear        3 of 3 caught  real tx: block 33036401   
+ok   scroll            clear        3 of 3 caught  real tx: block 37408373   
+ok   celo              clear        3 of 3 caught  real tx: block 86741280   
+MISS mantle            cannot_clear 1 of 3 caught  real tx: block 105249647  The check missed 2 of 3 entries that are known to exist, so its no means nothing right now
+ok   sonic             clear        3 of 3 caught  real tx: block 84830233   
+ok   unichain          clear        3 of 3 caught  real tx: block 67895566   
+MISS opbnb             cannot_clear 1 of 3 caught  real tx: block 222113098  The check missed 2 of 3 entries that are known to exist, so its no means nothing right now
+ok   taiko             clear        3 of 3 caught  real tx: block 16001229   
+ok   arbitrum nova     clear        3 of 3 caught  real tx: block 85291561   
+MISS kava              cannot_clear 1 of 3 caught  real tx: block 24184586   The check missed 2 of 3 entries that are known to exist, so its no means nothing right now
+MISS pulsechain        cannot_clear 2 of 3 caught  real tx: block 28437688   The check missed 1 of 3 entries that are known to exist, so its no means nothing right now
+ok   berachain         clear        3 of 3 caught  real tx: block 30814892   
+ok   soneium           clear        3 of 3 caught  real tx: block 32754682   
+ok   fraxtal           clear        3 of 3 caught  real tx: block 45915386   
+ok   metis             clear        3 of 3 caught  real tx: block 23708878   
+ok   bitcoin           clear        3 of 3 caught  real tx: block 981834     
+
+34 of 34 chains read a real transaction's block. 23 of 34 also cleared a random hash with 3 of 3 controls caught; the others answer cannot_clear for a hash they do not find.

@@ -160,7 +160,7 @@
   },
   {
     "source": "PublicNode RPC endpoints (Allnodes)",
-    "url": "https://ethereum-rpc.publicnode.com and the base, arbitrum-one, optimism, polygon-bor and bsc endpoints",
+    "url": "https://ethereum-rpc.publicnode.com and the base, arbitrum-one, optimism, polygon-bor and bsc endpoints; for alibi-tx also the sepolia, hoodi, base-sepolia, arbitrum-sepolia, optimism-sepolia, polygon-amoy, bsc-testnet, linea-sepolia, avalanche-fuji, gnosis-chiado, avalanche, gnosis, linea, scroll, celo, mantle, sonic, unichain, opbnb, taiko, arbitrum-nova, kava, pulsechain, berachain, soneium, fraxtal, metis and bitcoin endpoints",
     "used_by": [
       "alibi-balance",
       "alibi-tx"
@@ -174,7 +174,7 @@
   },
   {
     "source": "Base, Arbitrum, Optimism and BNB Chain public RPC endpoints",
-    "url": "https://mainnet.base.org, https://arb1.arbitrum.io/rpc, https://mainnet.optimism.io, https://bsc-dataseed.bnbchain.org",
+    "url": "https://mainnet.base.org, https://arb1.arbitrum.io/rpc, https://mainnet.optimism.io, https://bsc-dataseed.bnbchain.org, https://sepolia.base.org (alibi-tx)",
     "used_by": [
       "alibi-balance",
       "alibi-tx"
@@ -465,5 +465,31 @@
     "limits": "not stated",
     "credit": "Quad9",
     "note": "A free public resolver that answers names it blocks as malicious with NXDOMAIN; its FAQ says misspelled names get standard NXDOMAIN replies. The terms-of-service address tried (quad9.net/service/terms-of-service/) returned 404, so no clause on reuse was read. To check before any paid use; the human is told."
+  },
+  {
+    "source": "CERT Polska warning list (Lista ostrzezen)",
+    "url": "https://hole.cert.pl/domains/v2/domains.txt",
+    "used_by": [
+      "alibi-blocklists"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://cert.pl/en/warning-list/",
+    "allows_paid_use": true,
+    "limits": "not stated; CERT Polska suggests administrators refresh it every 5 minutes, Alibi reads it every 6 hours",
+    "credit": "not required; the data policy says attribution is not required, and a credit must not suggest a partnership",
+    "note": "The data usage policy says the list may be used by any user for any purpose, including commercial purposes, with no warranty. It lists sites that trick people in Poland into giving up data, credentials or money; entries stay for 6 months. The NASK-PIB and CERT Polska names and logos may not be used in a way that suggests cooperation."
+  },
+  {
+    "source": "DNS4EU protective resolver over HTTPS",
+    "url": "https://protective.joindns4.eu/dns-query",
+    "used_by": [
+      "alibi-blocklists"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.joindns4.eu/legal-information-and-compliance",
+    "allows_paid_use": null,
+    "limits": "not stated",
+    "credit": "DNS4EU",
+    "note": "An EU-backed public resolver that answers names it blocks as malware or phishing with its block page address, 51.15.69.11. No terms of use were found: the site's legal page is a list of court-ordered blocks and a transparency report. To check before any paid use; the human is told. CleanBrowsing, OpenDNS and Control D were tried and left out because their terms limit the free service to personal use or forbid using it for others."
   }
 ]
