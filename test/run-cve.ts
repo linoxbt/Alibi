@@ -3,7 +3,7 @@
 import { cveCheck, POOL } from "../src/miners/cve.js";
 const c = cveCheck(fetch, { wait: 120_000, fresh: 0 }); let bad = 0;
 for (const [y, ids] of Object.entries(POOL)) {
-  const got = []; for (const id of ids) got.push(await c.lookup(id).then(h => h[0]?.score ?? "none", e => `error: ${e.message}`));
+  const got: (number | string)[] = []; for (const id of ids) got.push(await c.lookup(id).then(h => h[0]?.score ?? "none", e => `error: ${e.message}`));
   const dud = await c.lookup(`CVE-${y}-9999991`).then(h => h.length ? "SCORED" : c.info.get(`CVE-${y}-9999991`)?.exists ? "EXISTS" : "absent", e => `error: ${e.message}`);
   const ok = got.every(g => typeof g === "number") && dud === "absent"; if (!ok) bad++;
   console.log(`${ok ? "ok  " : "FAIL"} ${y} ${ids.map((id, i) => `${id}=${got[i]}`).join(" ")} dud=${dud}`); }
