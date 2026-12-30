@@ -1,0 +1,12 @@
+{
+  "id": "quality/tls-resigned",
+  "claim": "In this container, which re-signs all TLS traffic, every TLS answer is cannot_clear because the known-bad certificates look good",
+  "command": "npx tsx test/run-tls.ts expect-resigned",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:16:21.002Z",
+  "ms": 627,
+  "commit": "80e4ee6b1bb409120da85e31951813df5503fc11",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tls-resigned.txt",
+  "sha256": "c0f316b3690e42d724458641b348894da08f4e99e3afc4f8ba1ad471c1be6037"
+}

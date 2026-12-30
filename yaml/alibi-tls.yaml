@@ -1,0 +1,80 @@
+version: "1"
+kind: miner
+slug: alibi-tls
+protocol: generic
+name: Alibi TLS Certificate
+description: 'Opens a TLS connection to a host and says whether its certificate is valid and trusted now. Every "not found" is tested against known entries at the same moment. Sources: Direct TLS handshake from Node.'
+base_url: https://alibi-sanctions-production.up.railway.app
+docs:
+  repository: https://github.com/linoxbt/Alibi
+auth:
+  type: none
+input_schema:
+  type: object
+  required:
+    - host
+  properties:
+    host:
+      type: string
+      description: Host name without scheme or path, such as github.com.
+output_schema:
+  type: object
+  required:
+    - status
+    - summary
+    - alibi
+  properties:
+    certificate_valid:
+      type:
+        - boolean
+        - "null"
+      description: Whether the TLS certificate of {key} is currently valid and trusted
+    status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+    summary:
+      type: string
+      description: One plain sentence a person can act on
+    alibi:
+      type: object
+      description: Source, source date, controls planted and caught, harmless control ignored, seed and time taken
+rate_limit_per_sec: 5
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: summary
+endpoints:
+  - path: /tls
+    external_path: /tls
+    method: GET
+    description: Opens a TLS connection to a host and says whether its certificate is valid and trusted now.
+    intents:
+      - SSL_VERIFICATION_CERT
+    params:
+      query:
+        required:
+          - name: host
+            type: string
+            intents:
+              - "*"
+            description: Host name without scheme or path, such as github.com.
+semantics:
+  signal_mapping:
+    label_field: certificate_valid
+    reason_field: summary
+  supported_intents:
+    - SSL_VERIFICATION_CERT
+intent_mapping:
+  SSL_VERIFICATION_CERT:
+    endpoint: /tls
+    input:
+      host:
+        from: host
+        how: Host name without scheme or path, such as github.com.
+    output:
+      certificate_valid:
+        path: certificate_valid
