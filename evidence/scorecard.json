@@ -195,8 +195,8 @@
       "note": "Finland and Norway only; other countries answer cannot_clear because VIES forbids passing its answers on"
     },
     "alibi-txrisk": {
-      "id": null,
-      "state": "built, not registered",
+      "id": 7873,
+      "state": "registered, not tested yet",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 395,
       "proof": "evidence/quality/txrisk-fresh-live.json",
