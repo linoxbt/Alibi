@@ -1,0 +1,12 @@
+{
+  "id": "quality/papers-fresh",
+  "claim": "20 new paper searches: 8 real, 8 made up, 4 odd, asked through the route",
+  "command": "env BASE=http://localhost:8787 npx tsx test/fresh-papers.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:07:16.776Z",
+  "ms": 105020,
+  "commit": "92b4e8c9474a91d48388ba83c01f5f25f9cdef3d",
+  "dirty": true,
+  "raw": "evidence/raw/quality/papers-fresh.txt",
+  "sha256": "7c76f6abc04ead018cbf8214f76004ce050cfd47955214cb84c9816368bb05ac"
+}

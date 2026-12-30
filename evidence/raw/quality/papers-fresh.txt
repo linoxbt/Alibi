@@ -1,0 +1,22 @@
+ok   HTTP 200 found        n=5    topic                      CRISPR gene editing in rice                        | Gene Editing With TALEN and CRISPR/Cas in Rice
+ok   HTTP 200 found        n=20   topic                      microplastics in drinking water                    | Occurrence of microplastics in raw and treated drinking water
+ok   HTTP 200 found        n=20   a real title               Attention Is All You Need                          | Getting the attention you need.
+ok   HTTP 200 found        n=11   a real title               Deep Residual Learning for Image Recognition       | Multiple butterflies recognition based on deep residual learning and image analyze
+ok   HTTP 200 found        n=20   topic                      transformer models for protein structure predictio | Single-sequence protein structure prediction using supervised transformer protein language
+ok   HTTP 200 found        n=20   topic                      malaria vaccine efficacy in children               | Randomised trial of efficacy of SPf66 vaccine against Plasmodium falciparum malaria in chi
+MISS HTTP 200 cannot_clear n=null a real title from 1953     Molecular structure of nucleic acids: a structure  | The source could not answer: The operation was aborted due to timeout; OpenAlex answered H
+ok   HTTP 200 found        n=16   topic                      urban heat islands and tree canopy cover           | Heat-Related Mortality among Older Adults: Spatial Patterns and Relationships between Urba
+ok   HTTP 200 clear        n=0    a made-up title            Ultrasonic resonance of migrating penguin colonies | No paper matches "Ultrasonic resonance of migrating penguin colonies in Saharan salt lakes
+MISS HTTP 200 cannot_clear n=null a made-up title            Graphene-reinforced violin bows improve sonata tem | The source could not answer: The operation was aborted due to timeout; OpenAlex answered H
+ok   HTTP 200 clear        n=0    a made-up title            Lunar tidal forcing of espresso crema thickness in | No paper matches "Lunar tidal forcing of espresso crema thickness in Milan cafes". Not fou
+ok   HTTP 200 clear        n=0    a made-up title            Quantum annealing of sourdough starter fermentatio | No paper matches "Quantum annealing of sourdough starter fermentation kinetics". Not found
+ok   HTTP 200 clear        n=0    a made-up citation         Smith J. (2021) "Bioluminescent ferns as streetlig | No paper matches "Bioluminescent ferns as streetlight replacements in Oslo suburbs". Not f
+ok   HTTP 200 clear        n=0    a made-up title            Blockchain ledgers for tracking hedgehog hibernati | No paper matches "Blockchain ledgers for tracking hedgehog hibernation in Danish gardens".
+ok   HTTP 200 clear        n=0    a made-up title            Magnetic levitation of tortoise shells during equa | No paper matches "Magnetic levitation of tortoise shells during equatorial monsoons". Not 
+ok   HTTP 200 clear        n=0    a made-up title            Origami folding patterns predict glacier calving i | No paper matches "Origami folding patterns predict glacier calving in Patagonian fjords". 
+ok   HTTP 200 found        n=16   odd: a question, not a title what papers exist on long covid fatigue?           | Neurological manifestations of long-COVID syndrome: a narrative review
+ok   HTTP 200 found        n=20   odd: hyphens and digits    SARS-CoV-2 spike protein                           | Spike of SARS-CoV-2 spike protein(1 up)
+ok   HTTP 200 found        n=1    odd: an accent             Lévy flights in animal foraging                    | Levy flights are not evolved behavior
+ok   HTTP 400 bad_request  n=undefined odd: no words, must answer 400 ?? !!                                              | ?? !! has no words to search for
+
+18 of 20 right. Real topics answered as having no papers: 0. Slowest reply 6201 ms, 95th percentile 5730 ms.

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -34,10 +34,10 @@ if (process.env.NODE_ENV !== "test") { setTimeout(warm, 5000); setInterval(warm,
 app.get("/cve", async c => {
   const raw = z.string().trim().min(1, "cve_id is missing").max(100).parse(c.req.query("cve_id") ?? c.req.query("cve") ?? c.req.query("id")), id = cveId(raw);
   if (!id) throw new Error(`${raw} is not a CVE identifier such as CVE-2021-44228`);
-  const v = await withAlibi(cve, id), h = v.hits[0], i = cve.info.get(id), who = h?.scored_by === "nvd@nist.gov" ? "NVD" : "the CVE's publisher, as listed by NVD";
+  const v = await withAlibi(cve, id), h = v.hits[0], i = cve.info.get(id), who = h?.scored_by === "nvd@nist.gov" ? "NVD" : h?.scored_by.endsWith("via CVE.org") ? h.scored_by.replace(" via CVE.org", ", read from CVE.org because NVD could not answer") : "the CVE's publisher, as listed by NVD";
   const summary = v.status === "found" ? `${id} has a CVSS ${h.version} base score of ${h.score.toFixed(1)} out of 10, scored by ${who}.`
-    : v.status === "cannot_clear" ? v.why : !i?.exists ? `NVD has no ${id}. It may not be published yet, or the number may be wrong.`
-    : i.nvd_status === "Rejected" ? `${id} was rejected and has no score.` : `NVD has ${id} but publishes no CVSS v3 score for it yet (NVD status: ${i.nvd_status}).`;
+    : v.status === "cannot_clear" ? v.why : !i?.exists ? `No published record of ${id} was found. It may not be published yet, or the number may be wrong.`
+    : i.nvd_status === "Rejected" ? `${id} was rejected and has no score.` : `${id} exists but has no CVSS v3 score yet (status: ${i.nvd_status}).`;
   return c.json({ cve_id: id, cvss_score: v.status === "found" ? h.score : null, cvss_version: h?.version ?? null, scored_by: h?.scored_by ?? null, nvd_status: i?.nvd_status ?? null,
     status: v.status, summary, alibi: v.alibi });
 });
@@ -59,6 +59,24 @@ app.get("/balance", async c => {
     } catch (e) { why = (e as Error).message; if (/not a token|does not answer as a token|is not an address|does not point/.test(why)) break; }
   }
   return c.json({ ...base, status: "cannot_clear", summary: `The balance could not be read: ${why}.` });
+});
+const papers = papersCheck();
+// Fill the cache with the control papers after boot, one Crossref call every 5 seconds, through the same lookup as every question. Again every 5 hours.
+const warmPapers = async () => { for (const p of Object.values(PAPER_POOL).flat()) { for (let i = 0; i < 3 && !(await papers.lookup(p.title).then(() => true, () => false)); i++) await new Promise(r => setTimeout(r, 5000)); await new Promise(r => setTimeout(r, 5000)); } };
+if (process.env.NODE_ENV !== "test") { setTimeout(warmPapers, 20000); setInterval(warmPapers, 5 * 3600_000); }
+app.get("/papers", async c => {
+  const raw = z.string().trim().min(1, "query is missing").max(500).parse(c.req.query("query") ?? c.req.query("q")), q = searchText(raw);
+  if (!keyWords(q).length) throw new Error(`${raw} has no words to search for`);
+  const v = await withAlibi(papers, q), f = v.hits[0], top = f?.papers.slice(0, 5) ?? [];
+  const cite = (p: { title: string; doi: string | null; year: number | null; venue: string | null; authors: string[] }, i: number) =>
+    `${i + 1}. "${p.title}"${p.authors.length ? `, ${p.authors.join(", ")}${p.authors.length >= 3 ? " and others" : ""}` : ""}${p.year ? ` (${p.year})` : ""}${p.venue ? `, ${p.venue}` : ""}${p.doi ? `, doi ${p.doi}` : ""}.`;
+  const short = (s: string) => s.length <= 80 ? s : s.slice(0, 77).replace(/\s+\S*$/, "") + "...";
+  const answer = v.status === "found" ? `Found ${f.papers.length} paper${f.papers.length === 1 ? "" : "s"} matching "${q}" among the top ${f.checked} results. ${top.map(cite).join(" ")}`
+    : v.status === "clear" ? `No paper matches "${q}". ${v.why}` : `The search could not be checked: ${v.why}`;
+  const brief = short(v.status === "found" ? `${f.papers.length} paper${f.papers.length === 1 ? "" : "s"} found; top: ${top[0].title}` : v.status === "clear" ? `No paper matches this search; known papers were found.` : `Could not search papers right now.`);
+  return c.json({ answer, paper_titles: v.status === "cannot_clear" ? null : top.map(p => p.title), dois: v.status === "cannot_clear" ? null : top.map(p => p.doi),
+    total_matches: v.status === "found" ? f.papers.length : v.status === "clear" ? 0 : null, brief, query: raw,
+    status: v.status, summary: v.status === "found" ? `${f.papers.length} matching paper${f.papers.length === 1 ? "" : "s"}, first: "${top[0].title}"${top[0].year ? ` (${top[0].year})` : ""}.` : v.status === "clear" ? `No paper matches "${q}". ${v.why}` : v.why, alibi: v.alibi });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {
