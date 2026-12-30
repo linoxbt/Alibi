@@ -203,8 +203,8 @@
       "note": "checks every party against OFAC's 521 crypto addresses; sanctions only, not stolen funds or scams"
     },
     "alibi-storm": {
-      "id": null,
-      "state": "built, not registered",
+      "id": 7874,
+      "state": "registered, not tested yet",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2266,
       "proof": "evidence/quality/storm-fresh-live.json",
