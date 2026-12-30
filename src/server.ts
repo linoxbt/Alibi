@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -62,7 +62,7 @@ app.get("/balance", async c => {
 });
 const papers = papersCheck();
 // Fill the cache with the control papers after boot, one Crossref call every 5 seconds, through the same lookup as every question. Again every 5 hours.
-const warmPapers = async () => { for (const p of Object.values(PAPER_POOL).flat()) { for (let i = 0; i < 3 && !(await papers.lookup(p.title).then(() => true, () => false)); i++) await new Promise(r => setTimeout(r, 5000)); await new Promise(r => setTimeout(r, 5000)); } };
+const warmPapers = async () => { for (const p of [...Object.values(PAPER_POOL).flat(), ...PAPER_MADE_UP.map(title => ({ title }))]) { for (let i = 0; i < 3 && !(await papers.lookup(p.title).then(() => true, () => false)); i++) await new Promise(r => setTimeout(r, 5000)); await new Promise(r => setTimeout(r, 5000)); } };
 if (process.env.NODE_ENV !== "test") { setTimeout(warmPapers, 20000); setInterval(warmPapers, 5 * 3600_000); }
 app.get("/papers", async c => {
   const raw = z.string().trim().min(1, "query is missing").max(500).parse(c.req.query("query") ?? c.req.query("q")), q = searchText(raw);

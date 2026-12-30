@@ -1,0 +1,12 @@
+{
+  "id": "quality/papers-fresh-live",
+  "claim": "The same 20 paper searches asked of the hosted miner, after ordering by closeness and spacing Crossref calls",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-papers.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:26:33.488Z",
+  "ms": 123178,
+  "commit": "07f222b66e6ee086119357255a9ff7a975641dbd",
+  "dirty": false,
+  "raw": "evidence/raw/quality/papers-fresh-live.txt",
+  "sha256": "6b8f086d6e876065c473cd89f42abb28e6fc238a993415cf0d86c4ca6ddb986b"
+}
