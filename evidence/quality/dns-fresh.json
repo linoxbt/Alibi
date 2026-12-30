@@ -1,0 +1,12 @@
+{
+  "id": "quality/dns-fresh",
+  "claim": "20 new DNS inputs against the local route",
+  "command": "npx tsx test/fresh-dns.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:30:11.435Z",
+  "ms": 2721,
+  "commit": "ef0ae6e4603bfd4254e0cae735219b007c17144c",
+  "dirty": true,
+  "raw": "evidence/raw/quality/dns-fresh.txt",
+  "sha256": "4f6cda361b92ead5ed5df140245680c984bee69cbf9f1ccae757a59da3ecdc7d"
+}

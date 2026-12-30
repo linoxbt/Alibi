@@ -1,0 +1,26 @@
+resolver https://cloudflare-dns.com/dns-query
+  ok   A     controls example.com=2 iana.org=1 wikipedia.org=1  dud=0
+  ok   AAAA  controls example.com=2 google.com=1 wikipedia.org=1  dud=0
+  ok   CNAME controls www.github.com=1 www.microsoft.com=1 www.apple.com=1  dud=0
+  ok   MX    controls gmail.com=5 iana.org=4 microsoft.com=1  dud=0
+  ok   NS    controls iana.org=4 example.com=2 wikipedia.org=3  dud=0
+  ok   TXT   controls google.com=14 microsoft.com=64 github.com=24  dud=0
+  ok   SOA   controls iana.org=1 example.com=1 wikipedia.org=1  dud=0
+  ok   CAA   controls google.com=1 wikipedia.org=4 letsencrypt.org=12  dud=0
+  ok   SRV   controls _xmpp-server._tcp.jabber.org=1 _sip._tls.microsoft.com=1 _imaps._tcp.gmail.com=1  dud=0
+  ok   PTR   controls 8.8.8.8.in-addr.arpa=1 1.1.1.1.in-addr.arpa=1 9.9.9.9.in-addr.arpa=1  dud=0
+resolver https://dns.google/resolve
+  ok   A     controls example.com=2 iana.org=1 wikipedia.org=1  dud=0
+  ok   AAAA  controls example.com=2 google.com=4 wikipedia.org=1  dud=0
+  ok   CNAME controls www.github.com=1 www.microsoft.com=1 www.apple.com=1  dud=0
+  ok   MX    controls gmail.com=5 iana.org=4 microsoft.com=1  dud=0
+  ok   NS    controls iana.org=4 example.com=2 wikipedia.org=3  dud=0
+  ok   TXT   controls google.com=14 microsoft.com=64 github.com=24  dud=0
+  ok   SOA   controls iana.org=1 example.com=1 wikipedia.org=1  dud=0
+  ok   CAA   controls google.com=1 wikipedia.org=4 letsencrypt.org=12  dud=0
+  ok   SRV   controls _xmpp-server._tcp.jabber.org=1 _sip._tls.microsoft.com=1 _imaps._tcp.gmail.com=1  dud=0
+  ok   PTR   controls 8.8.8.8.in-addr.arpa=1 1.1.1.1.in-addr.arpa=1 9.9.9.9.in-addr.arpa=1  dud=0
+broken lookup: example.com A -> cannot_clear, caught 0 of 3
+broken lookup: gmail.com MX -> cannot_clear, caught 0 of 3
+broken lookup: nothing-here-alibi.invalid A -> cannot_clear, caught 0 of 3
+10 record types, all controls caught, dud ignored, broken lookup refused

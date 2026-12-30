@@ -6,10 +6,10 @@ if (!/^https:\/\//.test(BASE_URL ?? "") || !/^https:\/\//.test(REPO_URL ?? "")) 
 mkdirSync("yaml", { recursive: true });
 // Each answer field's type comes from the intent's live contract. A field the miner may leave unset when it cannot check is nullable.
 const TYPE = { string: "string", bool: "boolean", list: "array", number: "number", integer: "integer", object: "object" };
-const live = async i => { const r = await fetch(`https://devnode.telegraphprotocol.com/engine/v1/intents/${i}`); if (!r.ok) throw new Error(`intent ${i} answered ${r.status}`); return (await r.json()).response?.fields ?? []; };
+const live = async i => { const r = await fetch(`https://devnode.telegraphprotocol.com/engine/v1/intents/${i}`); if (!r.ok) throw new Error(`intent ${i} answered ${r.status}`); return await r.json(); };
 const only = process.argv.slice(2); // slugs to build; none means every miner
 for (const m of JSON.parse(readFileSync("miners.json", "utf8")).filter(x => !only.length || only.includes(x.slug))) {
-  const fields = Object.fromEntries((await live(m.intent)).map(f => [f.name, f]));
+  const spec = await live(m.intent), fields = Object.fromEntries((spec.response?.fields ?? []).map(f => [f.name, f])), allowed = Object.fromEntries((spec.request?.params ?? []).filter(p => p.allowed).map(p => [p.name, p.allowed]));
   const outType = f => { const t = TYPE[fields[f]?.type]; if (!t) throw new Error(`${m.slug}: ${f} has no type in the live ${m.intent} contract`); return t === "string" || t === "array" ? t : [t, "null"]; };
   const p = x => ({ name: x.name, type: x.type, intents: ["*"], description: x.description });
   const req = m.params.filter(x => x.required).map(p), opt = m.params.filter(x => !x.required).map(p);
@@ -19,7 +19,7 @@ for (const m of JSON.parse(readFileSync("miners.json", "utf8")).filter(x => !onl
     base_url: BASE_URL, docs: { repository: REPO_URL }, auth: { type: "none" },
     // The node's schema requires both blocks, top level only. Its docs list them as optional; the node refused a YAML without them on 28 December.
     input_schema: { type: "object", ...(req.length && { required: req.map(x => x.name) }),
-      properties: Object.fromEntries(m.params.map(x => [x.name, { type: x.type, description: x.description }])) },
+      properties: Object.fromEntries(m.params.map(x => [x.name, { type: x.type, ...(allowed[x.name] && { enum: allowed[x.name] }), description: x.description }])) },
     output_schema: { type: "object", required: ["status", "summary", "alibi"], properties: {
       ...Object.fromEntries(Object.keys(m.out ?? {}).map(f => [f, { type: outType(f), description: fields[f].description }])),
       status: { type: "string", enum: ["found", "clear", "cannot_clear"], description: "found, clear, or cannot_clear when the check could not prove it would have found a known entry" },
