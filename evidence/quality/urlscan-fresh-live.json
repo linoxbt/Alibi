@@ -1,0 +1,12 @@
+{
+  "id": "quality/urlscan-fresh-live",
+  "claim": "20 new addresses on the hosted miner: 8 safe pages, 8 unsafe, 4 odd",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-urlscan.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:39:46.845Z",
+  "ms": 12195,
+  "commit": "5be4d96e3f995c657e5b0960c2041ce6f5493626",
+  "dirty": true,
+  "raw": "evidence/raw/quality/urlscan-fresh-live.txt",
+  "sha256": "6367cf83347a1cbe7e8fb3b07ec2a92f2001da3a3bccc2a1842c492d8f338db2"
+}

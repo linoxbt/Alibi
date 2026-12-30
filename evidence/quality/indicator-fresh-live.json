@@ -1,0 +1,12 @@
+{
+  "id": "quality/indicator-fresh-live",
+  "claim": "20 new indicators on the hosted miner: 8 listed, drawn from the lists now, 8 not listed, 4 odd",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-indicator.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:39:40.697Z",
+  "ms": 6095,
+  "commit": "5be4d96e3f995c657e5b0960c2041ce6f5493626",
+  "dirty": false,
+  "raw": "evidence/raw/quality/indicator-fresh-live.txt",
+  "sha256": "abc4e18dfd625e0bbc65e54d57b74d3d30063a49e961e4cbe0e4fff9a4132adf"
+}
