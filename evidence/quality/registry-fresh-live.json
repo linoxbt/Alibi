@@ -1,0 +1,12 @@
+{
+  "id": "quality/registry-fresh-live",
+  "claim": "20 new inputs asked of the hosted registry route",
+  "command": "npx tsx test/fresh-registry.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:39:49.465Z",
+  "ms": 39674,
+  "commit": "3c359ba596c92026dd7b3437ef7790377632b0c5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/registry-fresh-live.txt",
+  "sha256": "4f83c56eebad6cd6be5a8d444109d9dce26533f57901e25b69daad2833d3ab0b"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "quality/uptime-fresh-live",
+  "claim": "20 new inputs asked of the hosted uptime route",
+  "command": "npx tsx test/fresh-uptime.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:40:29.177Z",
+  "ms": 10693,
+  "commit": "3c359ba596c92026dd7b3437ef7790377632b0c5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/uptime-fresh-live.txt",
+  "sha256": "3c2477f8653a1534d55c9207515e4d44549cae3c8e86ec8cc63567bf8e484f71"
+}

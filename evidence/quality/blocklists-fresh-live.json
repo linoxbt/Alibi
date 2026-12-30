@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-fresh-live",
+  "claim": "20 new inputs asked of the hosted blocklists route",
+  "command": "npx tsx test/fresh-blocklists.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:39:43.118Z",
+  "ms": 6302,
+  "commit": "3c359ba596c92026dd7b3437ef7790377632b0c5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/blocklists-fresh-live.txt",
+  "sha256": "4d63c6664d6703bfdc03bebdea8e0deb3ec24d3ad7e4c4d78b6cba6a003be293"
+}

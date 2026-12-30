@@ -1,0 +1,22 @@
+ok   HTTP 200 found        up=true  200  https://www.nasa.gov/                      a site that is up | www.nasa.gov is up: it answered HTTP 200 in 27 ms.
+ok   HTTP 200 found        up=true  200  https://www.bbc.com/                       a site that is up | www.bbc.com is up: it answered HTTP 200 in 72 ms.
+ok   HTTP 200 found        up=true  301  https://www.rust-lang.org/                 a site that is up | www.rust-lang.org is up: it answered HTTP 301 in 23 ms.
+ok   HTTP 200 found        up=true  200  https://nodejs.org/en                      a site that is up | nodejs.org is up: it answered HTTP 200 in 71 ms.
+ok   HTTP 200 found        up=true  200  https://www.openstreetmap.org/             a site that is up | www.openstreetmap.org is up: it answered HTTP 200 in 508 ms.
+ok   HTTP 200 found        up=true  200  https://www.who.int/                       a site that is up | www.who.int is up: it answered HTTP 200 in 62 ms.
+ok   HTTP 200 found        up=true  200  https://archive.org/                       a site that is up | archive.org is up: it answered HTTP 200 in 89 ms.
+ok   HTTP 200 found        up=true  200  https://www.gnu.org/                       a site that is up | www.gnu.org is up: it answered HTTP 200 in 263 ms.
+ok   HTTP 200 clear        up=false null https://alibi-fresh-1.invalid/             a name that does not exist | alibi-fresh-1.invalid is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at the same mom
+ok   HTTP 200 clear        up=false null https://no-site-here.example/              a name that does not exist | no-site-here.example is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at the same mome
+ok   HTTP 200 clear        up=false null http://does-not-exist.alibi-fresh.test/    a name that does not exist | does-not-exist.alibi-fresh.test is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at th
+ok   HTTP 200 clear        up=false null https://qqq-gone.invalid/status            a name that does not exist | qqq-gone.invalid is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at the same moment, 
+ok   HTTP 200 clear        up=false null https://alibi-z.invalid/                   a name that does not exist | alibi-z.invalid is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at the same moment, s
+ok   HTTP 200 clear        up=false null https://nothing.alibi-fresh.invalid/       a name that does not exist | nothing.alibi-fresh.invalid is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at the sa
+MISS HTTP 200 cannot_clear up=null  null https://github.com:81/                     a port nothing listens on | The source could not answer: no answer within 4 seconds.
+ok   HTTP 200 clear        up=false null http://example.com:9/                      the discard port, closed | example.com:9 is down: it gave no HTTP answer, while 3 of 3 sites that are up answered at the same moment, so 
+ok   HTTP 200 found        up=true  200  www.iana.org                               odd: no scheme | www.iana.org is up: it answered HTTP 200 in 52 ms.
+ok   HTTP 200 found        up=true  300  HTTPS://WWW.W3.ORG/STATUS                  odd: upper case, a page that may not exist (any HTTP answer is up) | www.w3.org is up: it answered HTTP 300 in 141 ms.
+ok   HTTP 200 cannot_clear up=null  null http://192.168.1.1/                        odd: a private address, not checked | 192.168.1.1 is a private or reserved address, which this miner does not check from the public internet.
+ok   HTTP 400 bad_request  up=undefined undefined not a host at all                          odd: makes no sense, must answer 400 | not a host at all is not a public host or web address such as example.com or https://example.com/health
+
+19 of 20 right. Up sites called down: 0. Slowest reply 4083 ms, 95th percentile 679 ms.
