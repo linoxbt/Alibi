@@ -14,6 +14,6 @@ test("a SERVFAIL on the asked name is a failed lookup, kept as an answer when th
   try {
     const c = mailCheck("https://r.test/q"), v = await withAlibi(c, { domain: "broken.test", type: "MX" });
     expect(v.status).toBe("clear"); expect(c.last.get("MX broken.test")?.status).toBe(2);
-    const c2 = mailCheck("https://r.test/q"), v2 = await withAlibi({ ...c2, lookup: async q => q.domain === "gmail.com" ? [] : c2.lookup(q) }, { domain: "broken.test", type: "MX" }, 4);
+    const c2 = mailCheck("https://r.test/q"), v2 = await withAlibi({ ...c2, lookup: async q => q.domain === "gmail.com" ? [] : c2.lookup(q) }, { domain: "broken.test", type: "MX" as const }, 4);
     expect(v2.status).toBe("cannot_clear");
   } finally { vi.unstubAllGlobals(); } });
