@@ -9,7 +9,7 @@
     "dev": "tsx src/server.ts",
     "types": "tsc --noEmit",
     "test": "vitest run",
-    "yaml": "node scripts/make-yaml.mjs alibi-sanctions && node scripts/check-yaml.mjs yaml/*.yaml",
+    "yaml": "node scripts/make-yaml.mjs alibi-sanctions alibi-dns && node scripts/check-yaml.mjs yaml/*.yaml",
     "words": "node scripts/check-words.mjs README.md docs miners.json yaml",
     "evidence": "node scripts/evidence.mjs verify",
     "readme": "node scripts/evidence.mjs readme",

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -19,9 +19,13 @@ app.get("/sanctions", async c => {
     status: v.status, summary: v.status === "found" ? (exact ? `${name} ${top.how === "within" ? "contains" : "matches"} ${top.listed_name} on ${top.list}${top.how === "one_word_more" ? ", which has one more middle name" : ""}. A name match is not proof it is the same person or company.` : `No exact match. ${v.hits.length} similar name(s) need a person to look.`) : v.why, alibi: v.alibi });
 });
 app.get("/dns", async c => {
-  const q = z.object({ name: z.string().trim().max(253), record_type: z.string().toUpperCase().refine(t => t in KNOWN) }).parse({ name: c.req.query("name"), record_type: c.req.query("record_type") ?? "A" }), dq = { name: q.name, type: q.record_type };
-  let v = await withAlibi(dnsCheck(), dq); if (v.status === "cannot_clear") v = await withAlibi(dnsCheck("https://dns.google/resolve"), dq);
-  return c.json({ name: q.name, record_type: q.record_type, has_record: v.status === "cannot_clear" ? null : v.status === "found", records: v.hits, status: v.status, summary: v.why, alibi: v.alibi });
+  const type = z.string().trim().toUpperCase().refine(t => t in KNOWN, { message: `record_type must be one of ${Object.keys(KNOWN).join(", ")}` }).parse(c.req.query("record_type") ?? c.req.query("type") ?? "A");
+  const raw = z.string().trim().min(1, "name is missing").max(300).parse(c.req.query("name")), name = hostOf(raw, type);
+  if (!/^[a-z0-9_]([a-z0-9_-]{0,62})(\.[a-z0-9_]([a-z0-9_-]{0,62}))*$/.test(name) || name.length > 253) throw new Error(`${raw} is not a domain name`);
+  const dq = { name, type }; let v = await withAlibi(dnsCheck(), dq); if (v.status === "cannot_clear") v = await withAlibi(dnsCheck("https://dns.google/resolve"), dq);
+  const n = v.hits.length, summary = v.status === "found" ? `${name} has ${n} ${type} record${n === 1 ? "" : "s"}: ${v.hits.slice(0, 3).join(", ")}${n > 3 ? ", ..." : ""}.`
+    : v.status === "clear" ? `${name} has no ${type} record. ${v.why.replace(/^Not found\. /, "")}` : v.why;
+  return c.json({ name, record_type: type, has_record: v.status === "cannot_clear" ? null : v.status === "found", records: v.hits, status: v.status, summary, alibi: v.alibi });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {

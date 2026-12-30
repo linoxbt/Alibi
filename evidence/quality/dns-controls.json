@@ -1,0 +1,12 @@
+{
+  "id": "quality/dns-controls",
+  "claim": "Every DNS control has its record on both resolvers, the dud has none, and a broken lookup is refused",
+  "command": "npx tsx test/run-dns.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:30:09.042Z",
+  "ms": 2347,
+  "commit": "ef0ae6e4603bfd4254e0cae735219b007c17144c",
+  "dirty": true,
+  "raw": "evidence/raw/quality/dns-controls.txt",
+  "sha256": "3ca0c04f5d96bbe356429088d1a9085c8b660b3ef7723e9d4a47c2bd2f36e5ef"
+}
