@@ -32,12 +32,12 @@
 | Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 7847 | approved | 0 of 20 new inputs | not measured | 2637 | [proof](evidence/registrations/alibi-registry-approved.json) |
 | Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | rejected | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-rejection-2.json) |
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-2.json) |
+| Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
 | Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | rejected | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-rejection.json) |
 | Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | not tested | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-not-queued.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection.json) |
+| Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | not measured | built, not registered | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
+| Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
@@ -74,6 +74,10 @@
 - 5 of the 22 planned miners are not built yet.
 - alibi-hash was rejected on 30 December: it answered HTTP 400 to both of the network's questions, which counts as no answer. It turned down a hash written with a prefix such as sha256:, or with quotes or a file name. It now reads those, and a live run got 10 of 10 such inputs right. Proof: evidence/registrations/alibi-hash-rejection.json and evidence/quality/hash-fresh-live-2.json.
 - alibi-mail was rejected on 30 December: 1 of 4 graded answers. A lookup that failed with SERVFAIL or REFUSED came back cannot_clear with lookup_ok null, while the contract says it is false. It now answers false and names the status; a live run got 8 of 8 right. Proof: evidence/registrations/alibi-mail-rejection.json and evidence/quality/mail-fresh-live-2.json.
+- alibi-mail was rejected a second time on 30 December, on the YAML with the SERVFAIL fix: 1 of 4 graded answers again. The intent is graded by an evaluator model, not by a fixed answer, and the network does not say which answers failed. Proof: evidence/registrations/alibi-mail-rejection-2.json.
+- alibi-blocklists was rejected a third time on 30 December, after CERT Polska and DNS4EU were added: 1 of 5 graded answers again, although a live run of 20 new inputs got 20 of 20 right. Proof: evidence/registrations/alibi-blocklists-rejection-3.json and evidence/quality/blocklists-fresh-live-4.json.
+- alibi-vat covers Finland and Norway only. The EU's VIES service, which the spec planned to use, forbids retransmitting its answers, so VAT numbers from the other 25 EU countries are answered cannot_clear. Proof: evidence/sources.json and evidence/quality/vat-fresh-live-2.json.
+- alibi-vat's first hosted run failed 3 of 20: the Finnish register answered HTTP 429 to a burst of calls. Records are now kept as long as its cache header allows and calls are spaced out; the second run got 20 of 20. Proof: evidence/quality/vat-fresh-live.json and evidence/quality/vat-fresh-live-2.json.
 
 ## Check the score yourself
 
