@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-storm",
+  "claim": "alibi-storm registered on the Telegraph diamond",
+  "command": "node scripts/broadcast-signed.mjs alibi-storm evidence/registrations/alibi-storm-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/85a3acd33b7c3dcb2cb413f04bf3783ea98f9e20/yaml/alibi-storm.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:42:49.162Z",
+  "ms": 54533,
+  "commit": "85a3acd33b7c3dcb2cb413f04bf3783ea98f9e20",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-storm.txt",
+  "sha256": "1f7fb060c7916ee3c60077ed7c7e875c882f8bc583c2cec0fa24c7fe9c6b1be2"
+}
