@@ -1,0 +1,12 @@
+{
+  "id": "quality/vat-fresh-live",
+  "claim": "20 new inputs asked of the hosted VAT route",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-vat.ts",
+  "exit_code": 1,
+  "ran_at": "2026-12-30T17:58:20.370Z",
+  "ms": 16796,
+  "commit": "2fd6811c08f470cc3220f51fa8281e753b96104d",
+  "dirty": false,
+  "raw": "evidence/raw/quality/vat-fresh-live.txt",
+  "sha256": "947b05976cc6593a6a8baead0b3ac2926bb097b6f9d73b6b88b2a30c0f94504e"
+}
