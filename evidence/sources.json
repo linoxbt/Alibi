@@ -398,5 +398,44 @@
     "limits": "not stated; one search per question and per control, plus one listing for the controls",
     "credit": "Federal Register, via FederalRegister.gov",
     "note": "Works of the US government, not under copyright (17 U.S.C. 105). The API answered without a key from this container on 2026-12-30. The site's web pages ask browsers to pass a bot check, so the developer page's own wording was not read here; the no-key point rests on the live API and on third-party docs. FederalRegister.gov is not the official legal edition (that is the PDF on govinfo.gov). SEC EDGAR, the other planned source, needs a contact in the User-Agent and is not used yet."
+  },
+  {
+    "source": "OSV.dev vulnerability API",
+    "url": "https://api.osv.dev/v1/query",
+    "used_by": [
+      "alibi-packages"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://google.github.io/osv.dev/faq/",
+    "allows_paid_use": true,
+    "limits": "none: the OSV FAQ says 'Currently there is not a limit on the API' (read 2026-12-30)",
+    "credit": "OSV.dev; advisories from the GitHub Advisory Database and other OSV sources",
+    "note": "OSV gathers records from many databases, each under its own licence. The licence of each upstream database was not read here; the answer passes on advisory ids, not their text."
+  },
+  {
+    "source": "npm public registry",
+    "url": "https://registry.npmjs.org/",
+    "used_by": [
+      "alibi-packages"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://docs.npmjs.com/policies/open-source-terms",
+    "allows_paid_use": true,
+    "limits": "not stated as a number; the terms allow use of the Public APIs and replication of registry data through them",
+    "credit": "npm registry",
+    "note": "Read only to confirm a package and version exist before OSV is asked."
+  },
+  {
+    "source": "PyPI JSON API",
+    "url": "https://pypi.org/pypi/<name>/json",
+    "used_by": [
+      "alibi-packages"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://policies.python.org/pypi.org/Terms-of-Use/",
+    "allows_paid_use": true,
+    "limits": "not stated as a number",
+    "credit": "PyPI, the Python Package Index",
+    "note": "Read only to confirm a package and version exist before OSV is asked. The terms page was read for licence wording; no clause against reading public metadata was found."
   }
 ]
