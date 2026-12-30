@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-mail-rejection",
+  "claim": "The network rejected miner 7850: 1 of 4 graded answers scored at least halfway, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7850/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T16:21:31.632Z",
+  "ms": 644,
+  "commit": "cdc2523090c64c6ad9e8242f72d4b584a4d017f1",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-mail-rejection.txt",
+  "sha256": "add8a7f144dd6f6527dc05d21889ac5df6d0faa680bfda711e619e7f1aba0e4c"
+}

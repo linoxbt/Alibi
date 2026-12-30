@@ -1,0 +1,12 @@
+ok   HTTP 200 found        malicious=true  NotPetya with a sha256: prefix | 027cc450ef5f8c5f653329641ec1fed91f694e0d229928963b30f6b0d7d3a745 is listed as malware: 93% of the antivirus engines Team Cymru runs flag it,
+ok   HTTP 200 found        malicious=true  Bad Rabbit dropper with an MD5: prefix | fbbdc39af1139aebba4da004475e8839 is listed as malware: 58% of the antivirus engines Team Cymru runs flag it, last seen 2024-10-13.
+ok   HTTP 200 found        malicious=true  WannaCry in quotes | 09a46b3e1be080745a6d8d88d6b5bd351b1c7586ae0dc94d0c238ee36421cafa is listed as malware: 47% of the antivirus engines Team Cymru runs flag it,
+ok   HTTP 200 found        malicious=true  a hash and a file name, as sha256sum prints it | edb1ff2521fb4bf748111f92786d260d40407a2e8463dcd24bb09f908ee13eb9 is listed as malware: 93% of the antivirus engines Team Cymru runs flag it,
+ok   HTTP 200 found        malicious=true  NotPetya SHA-1 with 0x | 34f917aaba5684fbe56d3c57d48ef2a1aa7cf06d is listed as malware: 93% of the antivirus engines Team Cymru runs flag it, last seen 2026-11-22.
+ok   HTTP 200 clear        malicious=false random, with SHA-256= | 5eb1c45a53dc2f6c7d799735134311784e41b5e697089c19908974f82d48bd8d is not in Team Cymru's malware hash registry. The same check caught 3 of 3 
+ok   HTTP 200 clear        malicious=false random SHA-1 in single quotes | 55f17e5ee3227a9723800bc4d7503faf0cd2b0bf is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entries tested the
+ok   HTTP 200 clear        malicious=false the empty file with a prefix | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 is the SHA-256 of an empty file, which is harmless, although 37% of engines
+ok   HTTP 400 bad_request  malicious=undefined two different hashes, must answer 400 | 50622c50b884cb2bbf9866d9791f9e87bca99fa65d138561085a85c306ef58ad e60c9389f13494e818e4d8a0f9006f1151151fe007f818ada6f9c1302b10c50a is not a f
+ok   HTTP 400 bad_request  malicious=undefined a prefix and no hash, must answer 400 | sha256: is not a file hash (MD5, SHA-1 or SHA-256), a domain or an IP address
+
+10 of 10 right. Listed malware called clean: 0. Slowest reply 552 ms.

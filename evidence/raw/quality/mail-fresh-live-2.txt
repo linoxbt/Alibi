@@ -1,0 +1,10 @@
+ok   HTTP 200 clear        lookup_ok=false SERVFAIL  dnssec-failed.org                A     broken DNSSEC | The A lookup for dnssec-failed.org failed with SERVFAIL (DNS status 2). The same resolver answered 3
+ok   HTTP 200 clear        lookup_ok=false SERVFAIL  dnssec-failed.org                MX    broken DNSSEC | The MX lookup for dnssec-failed.org failed with SERVFAIL (DNS status 2). The same resolver answered 
+ok   HTTP 200 clear        lookup_ok=false SERVFAIL  dnssec-failed.org                TXT   broken DNSSEC | The TXT lookup for dnssec-failed.org failed with SERVFAIL (DNS status 2). The same resolver answered
+ok   HTTP 200 clear        lookup_ok=false SERVFAIL  www.dnssec-failed.org            A     broken DNSSEC, www dropped for mail | The A lookup for dnssec-failed.org failed with SERVFAIL (DNS status 2). The same resolver answered 3
+ok   HTTP 200 found        lookup_ok=true  NOERROR   debian.org                       MX    publishes it | The MX lookup for debian.org answered NOERROR with 3 record(s): 0 mailly.debian.org. | 0 muffat.debi
+ok   HTTP 200 found        lookup_ok=true  NOERROR   kernel.org                       SPF   publishes it | The SPF lookup for kernel.org answered NOERROR with 1 record(s): "v=spf1 include:_spf.kernel.org ~al
+ok   HTTP 200 clear        lookup_ok=false NXDOMAIN  alibi-fresh-five.invalid         A     does not exist | alibi-fresh-five.invalid does not exist (NXDOMAIN), so it has no A record. The same check caught 3 o
+ok   HTTP 200 clear        lookup_ok=false NXDOMAIN  never-registered-alibi-5520.net  TXT   does not exist | never-registered-alibi-5520.net does not exist (NXDOMAIN), so it has no TXT record. The same check c
+
+8 of 8 right. Records that exist answered as missing: 0. Slowest reply 376 ms.

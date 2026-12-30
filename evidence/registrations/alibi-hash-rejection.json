@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-hash-rejection",
+  "claim": "The network rejected miner 7845: no answer to 2 of 2 questions",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7845/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T16:21:30.709Z",
+  "ms": 888,
+  "commit": "cdc2523090c64c6ad9e8242f72d4b584a4d017f1",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-hash-rejection.txt",
+  "sha256": "36e22dbc4b8c4c55291f49f4f10be65e2dabe80f7fb95e4d02b6b0b7dbc79ce7"
+}

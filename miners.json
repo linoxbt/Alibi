@@ -450,7 +450,7 @@
     "name": "indicator",
     "type": "string",
     "required": true,
-    "description": "MD5, SHA-1 or SHA-256 of the file."
+    "description": "MD5, SHA-1 or SHA-256 of the file, bare or with a prefix such as sha256:."
    }
   ],
   "out": {
@@ -566,7 +566,7 @@
    "business-commerce",
    "consumer-platform"
   ],
-  "does": "Reads a domain's mail records (MX, SPF, DMARC) and says what is missing.",
+  "does": "Reads a domain's mail records (MX, SPF, DMARC) and says what is missing. A lookup that fails with SERVFAIL or REFUSED is answered as failed, with the status named.",
   "params": [
    {
     "name": "domain",
@@ -578,7 +578,7 @@
     "name": "record_type",
     "type": "string",
     "required": true,
-    "description": "MX or TXT."
+    "description": "MX, TXT, SPF, DMARC, MTA-STS, A, AAAA, NS or CAA."
    }
   ],
   "out": {

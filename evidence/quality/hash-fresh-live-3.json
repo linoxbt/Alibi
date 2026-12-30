@@ -1,0 +1,12 @@
+{
+  "id": "quality/hash-fresh-live-3",
+  "claim": "The 20 inputs of the first live run, asked again after the change",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-hash.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T16:28:18.425Z",
+  "ms": 5032,
+  "commit": "0efb16539a3ec5084f829218c951c64ad6a874c1",
+  "dirty": true,
+  "raw": "evidence/raw/quality/hash-fresh-live-3.txt",
+  "sha256": "75d53869a82482742fcc5685c5fae50dd1e0c113c68891886e7763ea6d4c1927"
+}

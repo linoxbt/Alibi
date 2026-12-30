@@ -1,0 +1,22 @@
+ok   HTTP 200 found        lookup_ok=true  mozilla.org                        MX       publishes it | The MX lookup for mozilla.org answered NOERROR with 4 record(s): 5 alt2.aspmx.l.google.com. | 1 aspmx.l.google
+ok   HTTP 200 found        lookup_ok=true  cloudflare.com                     DMARC    publishes it | The DMARC lookup for _dmarc.cloudflare.com answered NOERROR with 1 record(s): "v=DMARC1; p=reject; sp=reject; 
+ok   HTTP 200 found        lookup_ok=true  dropbox.com                        SPF      publishes it | The SPF lookup for dropbox.com answered NOERROR with 1 record(s): "v=spf1 ip4:45.58.64.0/20 ip4:185.45.8.0/22 
+ok   HTTP 200 found        lookup_ok=true  salesforce.com                     TXT      publishes it | The TXT lookup for salesforce.com answered NOERROR with 44 record(s): "00DF0000000gZsuMAE" | "00DF0000000gZsum
+ok   HTTP 200 found        lookup_ok=true  fastmail.com                       MX       publishes it | The MX lookup for fastmail.com answered NOERROR with 2 record(s): 10 in1-smtp.messagingengine.com. | 20 in2-sm
+ok   HTTP 200 found        lookup_ok=true  linkedin.com                       DMARC    publishes it | The DMARC lookup for _dmarc.linkedin.com answered NOERROR with 1 record(s): "v=DMARC1; p=reject; rua=mailto:d@
+ok   HTTP 200 found        lookup_ok=true  mailchimp.com                      SPF      publishes it | The SPF lookup for mailchimp.com answered NOERROR with 1 record(s): "v=spf1 ip4:205.201.128.0/20 ip4:198.2.128
+ok   HTTP 200 found        lookup_ok=true  zoho.com                           MX       publishes it | The MX lookup for zoho.com answered NOERROR with 3 record(s): 10 smtpin.zoho.com. | 20 smtpin2.zoho.com.. Mail
+ok   HTTP 200 clear        lookup_ok=false alibi-fresh-one.invalid            MX       does not exist | alibi-fresh-one.invalid does not exist (NXDOMAIN), so it has no MX record. The same check caught 3 of 3 known 
+ok   HTTP 200 clear        lookup_ok=false no-such-mail-domain-4471.com       DMARC    does not exist | _dmarc.no-such-mail-domain-4471.com does not exist (NXDOMAIN), so it has no DMARC record. The same check caugh
+ok   HTTP 200 clear        lookup_ok=false qqq-alibi-zz.net                   SPF      does not exist | qqq-alibi-zz.net does not exist (NXDOMAIN), so it has no SPF record. The same check caught 3 of 3 known entrie
+ok   HTTP 200 clear        lookup_ok=false alibi-fresh-two.test               TXT      does not exist | alibi-fresh-two.test does not exist (NXDOMAIN), so it has no TXT record. The same check caught 3 of 3 known en
+ok   HTTP 200 clear        lookup_ok=false unregistered-alibi-9981.org        MX       does not exist | unregistered-alibi-9981.org does not exist (NXDOMAIN), so it has no MX record. The same check caught 3 of 3 kn
+ok   HTTP 200 clear        lookup_ok=false alibi-fresh-three.invalid          MTA-STS  does not exist | _mta-sts.alibi-fresh-three.invalid does not exist (NXDOMAIN), so it has no MTA-STS record. The same check caug
+ok   HTTP 200 clear        lookup_ok=false nothing-here-alibi-3310.io         DMARC    does not exist | _dmarc.nothing-here-alibi-3310.io does not exist (NXDOMAIN), so it has no DMARC record. The same check caught 
+ok   HTTP 200 clear        lookup_ok=false alibi-fresh-four.example           SPF      does not exist | alibi-fresh-four.example does not exist (NXDOMAIN), so it has no SPF record. The same check caught 3 of 3 know
+ok   HTTP 200 found        lookup_ok=true  Mailto:Someone@ProtonMail.com      mx       odd: an address with a scheme, mixed case, lower-case type | The MX lookup for protonmail.com answered NOERROR with 2 record(s): 5 mail.protonmail.ch. | 10 mailsec.protonm
+ok   HTTP 200 found        lookup_ok=true  https://www.paypal.com/signin      DMARC    odd: a full web address with www. | The DMARC lookup for _dmarc.paypal.com answered NOERROR with 1 record(s): "v=DMARC1; p=reject; rua=mailto:d@ru
+ok   HTTP 200 found        lookup_ok=true  gmail.com.                         MTA-STS  odd: a trailing dot | The MTA-STS lookup for _mta-sts.gmail.com answered NOERROR with 1 record(s): "v=STSv1; id=20190429T010101;". M
+ok   HTTP 400 bad_request  lookup_ok=undefined not a domain                       MX       odd: makes no sense, must answer 400 | not a domain is not a domain name
+
+20 of 20 right. Records that exist answered as missing: 0. Slowest reply 611 ms, 95th percentile 226 ms.

@@ -16,7 +16,7 @@ input_schema:
   properties:
     indicator:
       type: string
-      description: MD5, SHA-1 or SHA-256 of the file.
+      description: MD5, SHA-1 or SHA-256 of the file, bare or with a prefix such as sha256:.
 output_schema:
   type: object
   required:
@@ -61,7 +61,7 @@ endpoints:
             type: string
             intents:
               - "*"
-            description: MD5, SHA-1 or SHA-256 of the file.
+            description: MD5, SHA-1 or SHA-256 of the file, bare or with a prefix such as sha256:.
 semantics:
   signal_mapping:
     label_field: malicious
@@ -74,7 +74,7 @@ intent_mapping:
     input:
       indicator:
         from: indicator
-        how: MD5, SHA-1 or SHA-256 of the file.
+        how: MD5, SHA-1 or SHA-256 of the file, bare or with a prefix such as sha256:.
     output:
       malicious:
         path: malicious

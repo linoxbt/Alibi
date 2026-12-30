@@ -1,0 +1,12 @@
+{
+  "id": "quality/mail-fresh-live-3",
+  "claim": "The 20 inputs of the first live run, asked again after the change",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-mail.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T16:28:25.275Z",
+  "ms": 3211,
+  "commit": "0efb16539a3ec5084f829218c951c64ad6a874c1",
+  "dirty": true,
+  "raw": "evidence/raw/quality/mail-fresh-live-3.txt",
+  "sha256": "54b71d92d3dddb07b82b4fdc9f9f3520ac00bd8bc954f256d99dce7ae6952937"
+}
