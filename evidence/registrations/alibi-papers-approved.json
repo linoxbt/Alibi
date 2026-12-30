@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-papers-approved",
+  "claim": "The network approved miner 7805: passed 5 of 5 graded questions, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7805/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T09:05:44.103Z",
+  "ms": 626,
+  "commit": "46f17d8547678ea4f4351c643fd105191b0217c8",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-papers-approved.txt",
+  "sha256": "194c2b618ef4c07feefb8656105e414c193a4d5aac99e90daf03fd5738bc423f"
+}

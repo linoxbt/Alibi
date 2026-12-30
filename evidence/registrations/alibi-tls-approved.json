@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-tls-approved",
+  "claim": "The network approved miner 7802: passed 1 of 1 graded question, 1 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7802/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T09:05:43.428Z",
+  "ms": 634,
+  "commit": "46f17d8547678ea4f4351c643fd105191b0217c8",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-tls-approved.txt",
+  "sha256": "c73eabc038a43dd1f3e9dbf7e3a341e0db95e0507c20a612a9f027fc746c0d75"
+}

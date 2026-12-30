@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-dns-approved",
+  "claim": "The network approved miner 7807: passed 3 of 4 graded questions, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7807/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T09:05:45.417Z",
+  "ms": 607,
+  "commit": "46f17d8547678ea4f4351c643fd105191b0217c8",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-dns-approved.txt",
+  "sha256": "1b8360971b308971b1ff7f7f4db5bfd95ae0acb30e2169dc446e7433c627c6d5"
+}
