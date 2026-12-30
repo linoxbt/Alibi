@@ -243,7 +243,8 @@
     "source": "IPsum",
     "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
     "used_by": [
-      "alibi-indicator"
+      "alibi-indicator",
+      "alibi-blocklists"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://raw.githubusercontent.com/stamparm/ipsum/master/LICENSE",
@@ -256,7 +257,8 @@
     "source": "Tor Project exit list",
     "url": "https://check.torproject.org/torbulkexitlist",
     "used_by": [
-      "alibi-indicator"
+      "alibi-indicator",
+      "alibi-blocklists"
     ],
     "terms_checked": null,
     "terms_url": "https://check.torproject.org/torbulkexitlist",
@@ -450,5 +452,18 @@
     "limits": "free public nodes are rate limited; the rate-limiting page lists paid-plan limits and says free nodes have their own rules (https://drpc.org/docs/howitworks/ratelimiting)",
     "credit": "dRPC",
     "note": "Named first for Ethereum and Polygon in the spec's node table. Kept receipts back to 2016 when tested on 2026-12-30, where PublicNode had lost them. The terms of use were found but no clause on reselling answers was read; to check again before paid use."
+  },
+  {
+    "source": "Quad9 public DNS (9.9.9.9) over HTTPS",
+    "url": "https://dns.quad9.net/dns-query",
+    "used_by": [
+      "alibi-blocklists"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.quad9.net/support/faq/",
+    "allows_paid_use": null,
+    "limits": "not stated",
+    "credit": "Quad9",
+    "note": "A free public resolver that answers names it blocks as malicious with NXDOMAIN; its FAQ says misspelled names get standard NXDOMAIN replies. The terms-of-service address tried (quad9.net/service/terms-of-service/) returned 404, so no clause on reuse was read. To check before any paid use; the human is told."
   }
 ]

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailQ } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailQ } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -158,18 +158,26 @@ app.get("/hash", async c => {
     known_harmless: harmless ? harmless : undefined, status, summary, alibi: v.alibi });
 });
 if (process.env.NODE_ENV !== "test") { const go = () => refreshBlp().then(bad => bad.length && console.log("block lists kept:", bad.join("; "))); go(); setInterval(go, 6 * 3600_000); }
-const blocks = blocklistCheck();
 app.get("/blocklists", async c => {
   const raw = z.string().trim().min(1, "url is missing").max(2000).parse(c.req.query("url")), host = (() => { try { return new URL(raw.includes("://") ? raw : `https://${raw}`).hostname.replace(/^\[|\]$/g, ""); } catch { return ""; } })();
   const k = isIP(host) ? { kind: "ip" as const, value: host } : kindOf(raw.includes("://") ? raw : `https://${raw}`);
   if (!k || (k.kind !== "domain" && k.kind !== "ip")) throw new Error(`${raw} is not a web address such as https://example.com/page`);
-  if (k.kind === "ip") return c.json({ url: raw, verdict: "Unknown", detections: null, status: "cannot_clear", summary: `${k.value} is an IP address; the lists this miner reads hold domain names only.` });
-  const v = await withAlibi(blocks, k.value), n = v.hits.length;
-  const verdict = v.status === "cannot_clear" ? "Unknown" : n >= 2 ? "Malicious" : n === 1 ? "Suspicious" : "Safe";
-  const day = (iso: string | null) => iso ? iso.slice(0, 10) : "unknown date", stale = isStale(blp.modified);
-  const listed = [`Phishing.Database (${day(THREAT.fetched.phish ?? null)})`, `Block List Project (last changed ${day(blp.modified)}${stale ? `, more than ${FRESH_DAYS} days old, so its "not listed" is not counted` : ""})`, "Cloudflare security DNS (asked now)"];
-  const summary = v.status === "found" ? `${n} of 3 lists flag ${k.value}: ${v.hits.map(h => `${h.list} ${h.detail} (${day(h.date)})`).join("; ")}.`
-    : v.status === "clear" ? `No list flags ${k.value}. Checked: ${listed.join(", ")}. ${v.why.replace(/^Not found\. /, "")}` : v.why;
+  const day = (iso: string | null) => iso ? iso.slice(0, 10) : "unknown date";
+  if (k.kind === "ip") {
+    if (isPrivate(k.value)) return c.json({ url: raw, verdict: "Unknown", detections: null, status: "cannot_clear", summary: `${k.value} is a private or reserved address, which public blocklists do not cover.` });
+    const v = await withAlibi(ipUrlCheck(), k.value), ip = v.hits.find(h => h.list === "IPsum")?.count ?? 0, tor = v.hits.some(h => h.list === "Tor exit list");
+    // detections: how many blocklists hold the address (IPsum's count), plus one for the Tor exit list.
+    const det = v.status === "cannot_clear" ? null : ip + (tor ? 1 : 0), verdict = det === null ? "Unknown" : ip >= 3 ? "Malicious" : det > 0 ? "Suspicious" : "Safe";
+    const summary = v.status === "found" ? `${v.hits.map(h => h.detail).join("; ")} (IPsum ${day(THREAT.fetched.ipsum ?? null)}).${ip >= 3 ? "" : " Few lists hold it, so treat it with care rather than as known bad."}`
+      : v.status === "clear" ? `No blocklist in IPsum holds ${k.value} and it is not a Tor exit. ${v.why.replace(/^Not found\. /, "")} This covers the address, not the page at it.` : v.why;
+    return c.json({ url: raw, verdict, detections: det, domain: null, ip: k.value, lists: [`IPsum (${day(THREAT.fetched.ipsum ?? null)})`, `Tor exit list (${day(THREAT.fetched.tor ?? null)})`], flagged_by: v.status === "cannot_clear" ? null : v.hits,
+      status: v.status, summary, alibi: v.alibi }); }
+  const check = blocklistCheck(), v = await withAlibi(check, k.value), n = v.hits.length;
+  const verdict = v.status === "cannot_clear" ? "Unknown" : n >= 2 ? "Malicious" : n === 1 ? "Suspicious" : "Safe", stale = isStale(blp.modified);
+  const listed = [`Phishing.Database (${day(THREAT.fetched.phish ?? null)})`, `Block List Project (last changed ${day(blp.modified)}${stale ? `, more than ${FRESH_DAYS} days old, so its "not listed" is not counted` : ""})`, "Cloudflare security DNS (asked now)",
+    check.asked.quad9 ? `Quad9 (could not be read: ${check.asked.quad9})` : "Quad9 (asked now)"];
+  const summary = v.status === "found" ? `${n} of 4 sources flag ${k.value}: ${v.hits.map(h => `${h.list} ${h.detail} (${day(h.date)})`).join("; ")}.`
+    : v.status === "clear" ? `No source flags ${k.value}. Checked: ${listed.join(", ")}. ${v.why.replace(/^Not found\. /, "")}` : v.why;
   return c.json({ url: raw, verdict, detections: v.status === "cannot_clear" ? null : n, domain: k.value, lists: listed, flagged_by: v.status === "cannot_clear" ? null : v.hits,
     status: v.status, summary, alibi: v.alibi });
 });
