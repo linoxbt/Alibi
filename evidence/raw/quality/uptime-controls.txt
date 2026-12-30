@@ -1,0 +1,6 @@
+ok   https://alibi-gone-1.example.invalid/      clear 3/3 dud_ignored=true 146 ms controls https://www.cloudflare.com/ https://github.com/ https://www.kernel.org/
+ok   https://nothing-here.test/                 clear 3/3 dud_ignored=true 126 ms controls https://www.python.org/ https://www.wikipedia.org/ https://github.com/
+ok   http://closed.alibi-test.invalid:8080/     clear 3/3 dud_ignored=true 217 ms controls https://www.debian.org/ https://github.com/ https://www.w3.org/
+ok   https://zzq-not-a-site.invalid/health      clear 3/3 dud_ignored=true 103 ms controls https://www.kernel.org/ https://www.python.org/ https://www.wikipedia.org/
+ok   https://alibi-none.invalid/                clear 3/3 dud_ignored=true 220 ms controls https://www.debian.org/ https://www.python.org/ https://www.w3.org/
+5 of 5 missing names down with 3 of 3 up sites reached and the made-up name ignored; 5 broken lookups refused

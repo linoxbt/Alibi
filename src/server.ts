@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -172,6 +172,18 @@ app.get("/blocklists", async c => {
     : v.status === "clear" ? `No list flags ${k.value}. Checked: ${listed.join(", ")}. ${v.why.replace(/^Not found\. /, "")}` : v.why;
   return c.json({ url: raw, verdict, detections: v.status === "cannot_clear" ? null : n, domain: k.value, lists: listed, flagged_by: v.status === "cannot_clear" ? null : v.hits,
     status: v.status, summary, alibi: v.alibi });
+});
+const up = uptimeCheck();
+app.get("/uptime", async c => {
+  const raw = z.string().trim().min(1, "target is missing").max(2000).parse(c.req.query("target") ?? c.req.query("url") ?? c.req.query("host")), u = urlOf(raw);
+  if (!u) { const host = (() => { try { return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : `https://${raw}`).hostname.replace(/^\[|\]$/g, ""); } catch { return ""; } })();
+    if (isIP(host)) return c.json({ target: raw, up: null, reachable: null, http_status: null, status: "cannot_clear", summary: `${host} is a private or reserved address, which this miner does not check from the public internet.` });
+    throw new Error(`${raw} is not a public host or web address such as example.com or https://example.com/health`); }
+  const v = await withAlibi(up, u.href), h = v.hits[0], isUp = v.status === "found" ? h.http_status < 500 : v.status === "clear" ? false : null;
+  const summary = v.status === "found" ? (isUp ? `${u.host} is up: it answered HTTP ${h.http_status} in ${h.response_ms} ms.` : `${u.host} is reachable but failing: it answered HTTP ${h.http_status} in ${h.response_ms} ms.`)
+    : v.status === "clear" ? `${u.host} is down: it gave no HTTP answer, while ${v.alibi.caught} of ${v.alibi.planted} sites that are up answered at the same moment, so the problem is not this checker's network.` : v.why;
+  return c.json({ target: raw, url: u.href, up: isUp, reachable: v.status === "found" ? true : v.status === "clear" ? false : null, http_status: h?.http_status ?? null, response_ms: h?.response_ms ?? null,
+    checked_at: v.alibi.as_of, answer: summary, status: v.status, summary, alibi: v.alibi });
 });
 const urls = urlCheck();
 app.get("/url-scan", async c => {
