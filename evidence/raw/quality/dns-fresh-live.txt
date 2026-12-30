@@ -1,0 +1,22 @@
+ok   HTTP 200 found        has_record=true  MX    yahoo.com                                      mail provider | yahoo.com has 3 MX records: 1 mta7.am0.yahoodns.net., 1 mta6.am0.yahoodns.net., 1 mta5.am0.yahoodns.net..
+ok   HTTP 200 found        has_record=true  TXT   apple.com                                      large company, SPF and verification records | apple.com has 23 TXT records: "_eht2v8yfz1agpq7o4zdkkz3k0k86fyr", "_khcec23xgc5b2lb981hup1csjb4cdnz", "77a4a6de-da14-449c-83c4-85366e0f55f9", ....
+ok   HTTP 200 found        has_record=true  AAAA  facebook.com                                   serves IPv6 | facebook.com has 1 AAAA record: 2a03:2880:f36e:1:face:b00c:0:25de.
+ok   HTTP 200 found        has_record=true  NS    bbc.co.uk                                      second-level country domain | bbc.co.uk has 8 NS records: dns0.bbc.co.uk., dns0.bbc.com., dns1.bbc.co.uk., ....
+ok   HTTP 200 found        has_record=true  A     cloudflare.com                                 plain A record | cloudflare.com has 2 A records: 104.16.132.229, 104.16.133.229.
+ok   HTTP 200 found        has_record=true  SOA   mozilla.org                                    zone apex | mozilla.org has 1 SOA record: ns5-65.akam.net. hostmaster.mozilla.com. 2024020884 180 180 1209600 60.
+ok   HTTP 200 found        has_record=true  SRV   _xmpp-client._tcp.jabber.org                   client SRV record, not the server one used as a control | _xmpp-client._tcp.jabber.org has 1 SRV record: 30 30 5222 scarlet.jabber.org.
+ok   HTTP 200 found        has_record=true  PTR   208.67.222.222                                 an IP address given for PTR | 222.222.67.208.in-addr.arpa has 4 PTR records: resolver1.opendns.com., dns.umbrella.com., dns.opendns.com., ....
+ok   HTTP 200 clear        has_record=false A     quillfern-bakery-alibi-test.com                made-up domain | quillfern-bakery-alibi-test.com has no A record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false MX    nosuchplace-alibi.org                          made-up domain | nosuchplace-alibi.org has no MX record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false CNAME example.com                                    a zone apex cannot carry a CNAME | example.com has no CNAME record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false SRV   _nothing._tcp.example.com                      SRV name that does not exist | _nothing._tcp.example.com has no SRV record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false PTR   192.0.2.1                                      documentation address with no reverse name | 1.2.0.192.in-addr.arpa has no PTR record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false TXT   kestrel-valley-alibi.net                       made-up domain | kestrel-valley-alibi.net has no TXT record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false AAAA  unused-label.iana.org                          a name under a real domain that does not exist | unused-label.iana.org has no AAAA record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false NS    harbourline-freight-alibi.co.uk                made-up domain under a country domain | harbourline-freight-alibi.co.uk has no NS record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 found        has_record=true  A     https://www.wikipedia.org/wiki/Domain_Name_System odd: a full URL | www.wikipedia.org has 1 A record: 198.35.26.224.
+ok   HTTP 200 found        has_record=true  mx    someone@gmail.com                              odd: an email address and a lower-case type | gmail.com has 5 MX records: 30 alt3.gmail-smtp-in.l.google.com., 20 alt2.gmail-smtp-in.l.google.com., 40 alt4.gmail-smtp-in.l.google.com., ....
+ok   HTTP 200 found        has_record=true  A     GITHUB.COM.                                    odd: upper case with a trailing dot | github.com has 1 A record: 20.169.109.160.
+ok   HTTP 400 bad_request  has_record=undefined A     not a domain                                   odd: makes no sense, must answer 400 | not a domain is not a domain name
+
+20 of 20 right. Records missed: 0. Slowest reply 789 ms, 95th percentile 750 ms.

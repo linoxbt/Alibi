@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -26,6 +26,20 @@ app.get("/dns", async c => {
   const n = v.hits.length, summary = v.status === "found" ? `${name} has ${n} ${type} record${n === 1 ? "" : "s"}: ${v.hits.slice(0, 3).join(", ")}${n > 3 ? ", ..." : ""}.`
     : v.status === "clear" ? `${name} has no ${type} record. ${v.why.replace(/^Not found\. /, "")}` : v.why;
   return c.json({ name, record_type: type, has_record: v.status === "cannot_clear" ? null : v.status === "found", records: v.hits, status: v.status, summary, alibi: v.alibi });
+});
+const cve = cveCheck();
+// Fill the cache with the controls slowly after boot, one NVD call every 7 seconds, through the same lookup as every question. Again every 5 hours.
+const warm = async () => { for (const id of Object.entries(POOL).flatMap(([y, ids]) => [...ids, `CVE-${y}-9999991`])) { await cve.lookup(id).catch(() => {}); await new Promise(r => setTimeout(r, 7000)); } };
+if (process.env.NODE_ENV !== "test") { setTimeout(warm, 5000); setInterval(warm, 5 * 3600_000); }
+app.get("/cve", async c => {
+  const raw = z.string().trim().min(1, "cve_id is missing").max(100).parse(c.req.query("cve_id") ?? c.req.query("cve") ?? c.req.query("id")), id = cveId(raw);
+  if (!id) throw new Error(`${raw} is not a CVE identifier such as CVE-2021-44228`);
+  const v = await withAlibi(cve, id), h = v.hits[0], i = cve.info.get(id), who = h?.scored_by === "nvd@nist.gov" ? "NVD" : "the CVE's publisher, as listed by NVD";
+  const summary = v.status === "found" ? `${id} has a CVSS ${h.version} base score of ${h.score.toFixed(1)} out of 10, scored by ${who}.`
+    : v.status === "cannot_clear" ? v.why : !i?.exists ? `NVD has no ${id}. It may not be published yet, or the number may be wrong.`
+    : i.nvd_status === "Rejected" ? `${id} was rejected and has no score.` : `NVD has ${id} but publishes no CVSS v3 score for it yet (NVD status: ${i.nvd_status}).`;
+  return c.json({ cve_id: id, cvss_score: v.status === "found" ? h.score : null, cvss_version: h?.version ?? null, scored_by: h?.scored_by ?? null, nvd_status: i?.nvd_status ?? null,
+    status: v.status, summary, alibi: v.alibi });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {

@@ -1,0 +1,81 @@
+version: "1"
+kind: miner
+slug: alibi-cve
+protocol: generic
+name: Alibi CVE Score
+description: 'Returns the CVSS v3 base score of a CVE, or says plainly that none has been published. Every "not found" is tested against known entries at the same moment. Sources: NVD API 2.0; CVE.org as fallback.'
+base_url: https://alibi-sanctions-production.up.railway.app
+docs:
+  repository: https://github.com/linoxbt/Alibi
+auth:
+  type: none
+input_schema:
+  type: object
+  required:
+    - cve_id
+  properties:
+    cve_id:
+      type: string
+      description: CVE identifier such as CVE-2021-44228.
+output_schema:
+  type: object
+  required:
+    - status
+    - summary
+    - alibi
+  properties:
+    cvss_score:
+      type:
+        - number
+        - "null"
+      description: CVSS v3 base score of {key}
+    status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+    summary:
+      type: string
+      description: One plain sentence a person can act on
+    alibi:
+      type: object
+      description: Source, source date, controls planted and caught, harmless control ignored, seed and time taken
+rate_limit_per_sec: 5
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: summary
+endpoints:
+  - path: /cve
+    external_path: /cve
+    method: GET
+    description: Returns the CVSS v3 base score of a CVE, or says plainly that none has been published.
+    intents:
+      - CVE_LOOKUP_CVSS
+    params:
+      query:
+        required:
+          - name: cve_id
+            type: string
+            intents:
+              - "*"
+            description: CVE identifier such as CVE-2021-44228.
+semantics:
+  signal_mapping:
+    label_field: cvss_score
+    reason_field: summary
+  supported_intents:
+    - CVE_LOOKUP_CVSS
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /cve
+    input:
+      cve_id:
+        from: cve_id
+        how: CVE identifier such as CVE-2021-44228.
+    output:
+      cvss_score:
+        path: cvss_score
+        unit: points out of 10
