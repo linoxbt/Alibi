@@ -1,0 +1,12 @@
+{
+  "id": "quality/tx-chains",
+  "claim": "Each chain the tx miner reads finds a real transaction's block; the chains that miss a control refuse to clear",
+  "command": "npx tsx test/run-tx-chains.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:12:24.469Z",
+  "ms": 38701,
+  "commit": "cc922e4efe0419540327a56f16477670078ff6b5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tx-chains.txt",
+  "sha256": "e71ec4b77a7d3036461b57874cc8cc9ce5193b0407b0f6e9548ff6f7b8fc0812"
+}

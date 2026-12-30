@@ -16,3 +16,11 @@ test("an empty list or a broken lookup cannot clear", async () => {
   const keep = blp.domains; blp.domains = new Map(); expect((await withAlibi(blocklistCheck(cf, undefined, q9), "good.example.com")).status).toBe("cannot_clear"); blp.domains = keep;
   expect((await withAlibi({ ...blocklistCheck(cf, undefined, q9), lookup: async () => [] }, "good.example.com")).status).toBe("cannot_clear"); });
 test("a list older than 30 days is stale", () => { expect(isStale("2026-07-06T00:40:29Z")).toBe(true); expect(isStale(new Date().toISOString())).toBe(false); expect(isStale(null)).toBe(true); });
+test("DNS4EU's block page address counts as a block, and an ordinary address does not", async () => {
+  const { dns4euBlocks } = await import("../src/miners/blocklists.js");
+  const answer = (ip: number[]) => { const q = [7, ...Buffer.from("example"), 3, ...Buffer.from("com"), 0, 0, 1, 0, 1];
+    return new Uint8Array([0, 0, 0x81, 0x80, 0, 1, 0, 1, 0, 0, 0, 0, ...q, 0xc0, 12, 0, 1, 0, 1, 0, 0, 0, 60, 0, 4, ...ip]); };
+  const fake = (ip: number[]) => (async () => new Response(answer(ip), { status: 200 })) as unknown as typeof fetch;
+  expect(await dns4euBlocks("example.com", fake([51, 15, 69, 11]))).toBe(true);
+  expect(await dns4euBlocks("example.com", fake([93, 184, 216, 34]))).toBe(false);
+  await expect(dns4euBlocks("example.com", (async () => new Response("no", { status: 503 })) as unknown as typeof fetch)).rejects.toThrow("HTTP 503"); });

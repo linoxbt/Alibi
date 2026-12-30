@@ -21,3 +21,9 @@ test("a node that serves another chain is refused", async () => {
 test("without a receipt the block is given and success is unknown", async () => {
   vi.stubGlobal("fetch", node({ noReceipt: true })); const f = await withAlibi(txCheck("base", "x"), h(12));
   expect(f.hits[0]).toMatchObject({ block_number: 12, status: "unknown" }); });
+test("chains are found by name, alias, number or eip155 id, and hashes are written the way each chain writes them", async () => {
+  const { txChainOf, txHashFor } = await import("../src/miners/tx.js");
+  expect(txChainOf("Ethereum-Sepolia")).toBe("sepolia"); expect(txChainOf("eip155:11155111")).toBe("sepolia"); expect(txChainOf("8453")).toBe("base");
+  expect(txChainOf("AVAX")).toBe("avalanche"); expect(txChainOf("BTC")).toBe("bitcoin"); expect(txChainOf("solana")).toBeNull();
+  const h = "ab".repeat(32);
+  expect(txHashFor("ethereum", h)).toBe(`0x${h}`); expect(txHashFor("ethereum", `0X${h.toUpperCase()}`)).toBe(`0x${h}`); expect(txHashFor("bitcoin", `0x${h}`)).toBe(h); expect(txHashFor("ethereum", "0x1234")).toBeNull(); });

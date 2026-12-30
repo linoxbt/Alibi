@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -157,7 +157,7 @@ app.get("/hash", async c => {
   return c.json({ malicious, indicator: raw, kind: "hash", hash_type: form, detection_pct: hit?.detection_pct ?? (status === "clear" ? 0 : null), last_seen: hit?.last_seen ?? null,
     known_harmless: harmless ? harmless : undefined, status, summary, alibi: v.alibi });
 });
-if (process.env.NODE_ENV !== "test") { const go = () => refreshBlp().then(bad => bad.length && console.log("block lists kept:", bad.join("; "))); go(); setInterval(go, 6 * 3600_000); }
+if (process.env.NODE_ENV !== "test") { const go = () => Promise.all([refreshBlp(), refreshCert()]).then(r => { const bad = r.flat(); if (bad.length) console.log("block lists kept:", bad.join("; ")); }); go(); setInterval(go, 6 * 3600_000); }
 app.get("/blocklists", async c => {
   const raw = z.string().trim().min(1, "url is missing").max(2000).parse(c.req.query("url")), host = (() => { try { return new URL(raw.includes("://") ? raw : `https://${raw}`).hostname.replace(/^\[|\]$/g, ""); } catch { return ""; } })();
   const k = isIP(host) ? { kind: "ip" as const, value: host } : kindOf(raw.includes("://") ? raw : `https://${raw}`);
@@ -174,9 +174,9 @@ app.get("/blocklists", async c => {
       status: v.status, summary, alibi: v.alibi }); }
   const check = blocklistCheck(), v = await withAlibi(check, k.value), n = v.hits.length;
   const verdict = v.status === "cannot_clear" ? "Unknown" : n >= 2 ? "Malicious" : n === 1 ? "Suspicious" : "Safe", stale = isStale(blp.modified);
-  const listed = [`Phishing.Database (${day(THREAT.fetched.phish ?? null)})`, `Block List Project (last changed ${day(blp.modified)}${stale ? `, more than ${FRESH_DAYS} days old, so its "not listed" is not counted` : ""})`, "Cloudflare security DNS (asked now)",
-    check.asked.quad9 ? `Quad9 (could not be read: ${check.asked.quad9})` : "Quad9 (asked now)"];
-  const summary = v.status === "found" ? `${n} of 4 sources flag ${k.value}: ${v.hits.map(h => `${h.list} ${h.detail} (${day(h.date)})`).join("; ")}.`
+  const listed = [`Phishing.Database (${day(THREAT.fetched.phish ?? null)})`, `Block List Project (last changed ${day(blp.modified)}${stale ? `, more than ${FRESH_DAYS} days old, so its "not listed" is not counted` : ""})`, cert.fetched ? `CERT Polska warning list (${day(cert.fetched)})` : "CERT Polska warning list (not loaded)", "Cloudflare security DNS (asked now)",
+    check.asked.quad9 ? `Quad9 (could not be read: ${check.asked.quad9})` : "Quad9 (asked now)", check.asked.dns4eu ? `DNS4EU (could not be read: ${check.asked.dns4eu})` : "DNS4EU (asked now)"];
+  const summary = v.status === "found" ? `${n} of 6 sources flag ${k.value}: ${v.hits.map(h => `${h.list} ${h.detail} (${day(h.date)})`).join("; ")}.`
     : v.status === "clear" ? `No source flags ${k.value}. Checked: ${listed.join(", ")}. ${v.why.replace(/^Not found\. /, "")}` : v.why;
   return c.json({ url: raw, verdict, detections: v.status === "cannot_clear" ? null : n, domain: k.value, lists: listed, flagged_by: v.status === "cannot_clear" ? null : v.hits,
     status: v.status, summary, alibi: v.alibi });
@@ -259,21 +259,23 @@ app.get("/url-scan", async c => {
   return c.json({ safe: v.status === "clear" ? true : v.status === "found" ? false : null, url: u.href, status: v.status, summary, findings: v.status === "cannot_clear" ? null : v.hits, alibi: v.alibi });
 });
 app.get("/tx", async c => {
-  const raw = z.string().trim().min(1, "tx_hash is missing").max(200).parse(c.req.query("tx_hash") ?? c.req.query("hash")), tx = raw.toLowerCase(), chainIn = (c.req.query("chain") ?? "ethereum").trim(), chain = chainOf(chainIn);
-  if (!isTxHash(tx)) throw new Error(`${raw} is not a transaction hash (0x and 64 hex characters)`);
+  const raw = z.string().trim().min(1, "tx_hash is missing").max(200).parse(c.req.query("tx_hash") ?? c.req.query("hash")), chainIn = (c.req.query("chain") ?? "ethereum").trim(), chain = txChainOf(chainIn);
+  const tx = txHashFor(chain ?? "ethereum", raw) ?? txHashFor("bitcoin", raw);
+  if (!tx) throw new Error(`${raw} is not a transaction hash (64 hex characters, with 0x on EVM chains)`);
   const none = (why: string) => c.json({ tx_hash: tx, chain: chain ?? chainIn, status: null, tx_status: null, from: null, to: null, block_number: null, value_eth: null, alibi_status: "cannot_clear", summary: why });
-  if (!chain) return none(`${chainIn} is not covered. This miner reads ${Object.keys(CHAINS).join(", ")}.`);
-  let v: Verdict<TxHit> | null = null;
+  if (!chain) return none(`${chainIn} is not covered. This miner reads ${Object.keys(TX_CHAINS).join(", ")}.`);
+  const C = TX_CHAINS[chain]; let v: Verdict<TxHit> | null = null;
   // Nodes that keep old receipts first (see the spec's node table), then the others.
-  for (const n of CHAINS[chain].history ?? CHAINS[chain].rpc) { v = await withAlibi(txCheck(chain, n), tx); if (v.status !== "cannot_clear") break; }
+  for (const n of C.history ?? C.rpc) { v = await withAlibi(C.kind === "bitcoin" ? btcCheck(n) : txCheck(chain, n), tx); if (v.status !== "cannot_clear") break; }
   const h = v!.hits[0], st = v!.status === "found" ? (h.status === "unknown" ? null : h.status) : v!.status === "clear" ? "not_found" : null;
   const summary = v!.status === "found" ? (h.status === "pending" ? `${tx} is waiting to be included on ${chain}; it is not in a block yet.`
-      : h.status === "unknown" ? `${tx} is in block ${h.block_number} on ${chain}: ${h.value_exact} ${CHAINS[chain].symbol} from ${h.from} to ${h.to ?? "a new contract"}. Whether it succeeded is not known: the node no longer keeps its receipt.`
-      : `${tx} is ${h.status === "confirmed" ? "confirmed" : "in a block but reverted, so it changed nothing"} on ${chain} in block ${h.block_number}: ${h.value_exact} ${CHAINS[chain].symbol} from ${h.from} to ${h.to ?? "a new contract"}.`)
+      : h.status === "unknown" ? `${tx} is in block ${h.block_number} on ${chain}: ${h.value_exact} ${C.symbol} from ${h.from} to ${h.to ?? "a new contract"}. Whether it succeeded is not known: the node no longer keeps its receipt.`
+      : C.kind === "bitcoin" ? `${tx} is confirmed on bitcoin in block ${h.block_number}, with ${h.value_exact} BTC in its outputs.`
+      : `${tx} is ${h.status === "confirmed" ? "confirmed" : "in a block but reverted, so it changed nothing"} on ${chain} in block ${h.block_number}: ${h.value_exact} ${C.symbol} from ${h.from} to ${h.to ?? "a new contract"}.`)
     : v!.status === "clear" ? `No transaction ${tx} exists on ${chain}. ${v!.why.replace(/^Not found\. /, "")}` : v!.why;
   // The contract's own "status" is the transaction's status (confirmed, reverted, pending, not_found), so Alibi's found, clear or
   // cannot_clear goes in alibi_status for this miner. null means not known: the check could not run, or the node lost the receipt.
-  return c.json({ tx_hash: tx, chain, status: st, tx_status: st, from: h?.from ?? null, to: h?.to ?? null, block_number: h?.block_number ?? null, value_eth: h?.value_eth ?? null, value_exact: h?.value_exact ?? null,
+  return c.json({ tx_hash: tx, chain, status: st, tx_status: st, from: h?.from || null, to: h?.to ?? null, block_number: h?.block_number ?? null, value_eth: h?.value_eth ?? null, value_exact: h?.value_exact ?? null,
     alibi_status: v!.status, summary, alibi: v!.alibi });
 });
 app.onError((e, c) => c.json({ status: "bad_request", summary: e instanceof z.ZodError ? e.issues[0].message : e.message }, 400));

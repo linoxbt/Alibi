@@ -14,18 +14,40 @@ export async function refreshBlp(fetcher: typeof fetch = fetch): Promise<string[
     } catch (e) { bad.push(`Block List Project ${name}: ${(e as Error).message}`); return bad; } }
   blp.domains = next; blp.modified = modified; return bad;
 }
+/** CERT Polska's warning list: domains that trick people into giving up data, credentials or money. Its data policy allows any use,
+ *  commercial included. Read at boot and every 6 hours with the Block List Project; a failed download keeps the last good copy. */
+export const cert: { domains: Set<string>; fetched: string | null } = { domains: new Set(), fetched: null };
+export async function refreshCert(fetcher: typeof fetch = fetch): Promise<string[]> {
+  try { const r = await fetcher("https://hole.cert.pl/domains/v2/domains.txt", { signal: AbortSignal.timeout(120_000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } }); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const t = await r.text(), next = new Set(t.split("\n").map(l => l.trim().toLowerCase()).filter(l => l && !l.startsWith("#") && l.includes(".") && !/^\d+\.\d+\.\d+\.\d+$/.test(l)));
+    if (next.size < 1000) throw new Error(`only ${next.size} domains`); cert.domains = next; cert.fetched = new Date().toISOString(); return [];
+  } catch (e) { return [`CERT Polska warning list: ${(e as Error).message}`]; }
+}
+/** DNS4EU's protective resolver answers a name it blocks as malware or phishing with its block page, 51.15.69.11. Asked in DNS wire format (RFC 8484). */
+export const DNS4EU_BLOCK = "51.15.69.11";
+export async function dns4euBlocks(host: string, fetcher: typeof fetch = fetch): Promise<boolean> {
+  const q = Buffer.from(wire(host)).toString("base64url"), r = await fetcher(`https://protective.joindns4.eu/dns-query?dns=${q}`, { headers: { accept: "application/dns-message" }, signal: AbortSignal.timeout(3000) });
+  if (!r.ok) throw new Error(`DNS4EU answered HTTP ${r.status}`); const a = new Uint8Array(await r.arrayBuffer()); if (a.length < 12) throw new Error("DNS4EU sent a short answer");
+  return aRecords(a).includes(DNS4EU_BLOCK);
+}
+/** The IPv4 addresses in a DNS answer. */
+function aRecords(a: Uint8Array): string[] { const an = (a[6] << 8) | a[7], ips: string[] = []; let o = 12; while (o < a.length && a[o]) o += a[o] + 1; o += 5;
+  for (let i = 0; i < an && o + 10 <= a.length; i++) { if ((a[o] & 0xc0) === 0xc0) o += 2; else { while (o < a.length && a[o]) o += a[o] + 1; o++; }
+    const type = (a[o] << 8) | a[o + 1], len = (a[o + 8] << 8) | a[o + 9]; o += 10; if (type === 1 && len === 4) ips.push([...a.slice(o, o + 4)].join(".")); o += len; }
+  return ips; }
 /** A list counts as up to date if it changed in the last 30 days. Older lists still count when they flag a domain, but their "no" is not trusted. */
 export const FRESH_DAYS = 30;
 export const isStale = (iso: string | null) => !iso || Date.now() - Date.parse(iso) > FRESH_DAYS * 86400_000;
 export type Detection = { list: string; date: string; detail: string };
 // The control pools are rebuilt only when a list is reloaded, not on every question.
-let pool: { phishSet: Set<string> | null; blpMap: Map<string, string> | null; phish: string[]; fromBlp: string[] } = { phishSet: null, blpMap: null, phish: [], fromBlp: [] };
+let pool: { phishSet: Set<string> | null; blpMap: Map<string, string> | null; certSet: Set<string> | null; phish: string[]; fromBlp: string[]; fromCert: string[] } = { phishSet: null, blpMap: null, certSet: null, phish: [], fromBlp: [], fromCert: [] };
 function pools() {
-  if (pool.phishSet !== lists.phish || pool.blpMap !== blp.domains) {
-    const phish: string[] = [], fromBlp: string[] = [];
+  if (pool.phishSet !== lists.phish || pool.blpMap !== blp.domains || pool.certSet !== cert.domains) {
+    const phish: string[] = [], fromBlp: string[] = [], fromCert: string[] = [];
+    for (const x of cert.domains) { if (fromCert.length >= 20000) break; if (!lists.phish.has(x) && !blp.domains.has(x)) fromCert.push(x); }
     for (const x of lists.phish) { if (phish.length >= 20000) break; if (!x.startsWith("www.") && !blp.domains.has(x)) phish.push(x); }
     for (const x of blp.domains.keys()) { if (fromBlp.length >= 20000) break; if (!lists.phish.has(x)) fromBlp.push(x); }
-    pool = { phishSet: lists.phish, blpMap: blp.domains, phish, fromBlp }; }
+    pool = { phishSet: lists.phish, blpMap: blp.domains, certSet: cert.domains, phish, fromBlp, fromCert }; }
   return pool; }
 /** Quad9 (9.9.9.9) answers a name it blocks as malicious with NXDOMAIN and no authority record; a name that really does not exist
  *  comes back with its zone's SOA. A blocked name is counted only if an unfiltered resolver (Google) resolves it. Asked in DNS wire format (RFC 8484). */
@@ -52,22 +74,25 @@ export async function quad9Blocks(host: string, fetcher: typeof fetch = fetch, a
 /** The name and each parent name down to two labels: login.bad.example.com is also checked as bad.example.com and example.com. */
 const names = (d: string) => d.split(".").map((_, i, a) => a.slice(i).join(".")).filter(x => x.includes("."));
 export const QUAD9_TEST = ["isitblocked.org"];
-export function blocklistCheck(fetcher: typeof fetch = fetch, asked: { quad9: string | null } = { quad9: null }, ask: (h: string) => Promise<Uint8Array> = quad9Ask): Check<string, Detection> & { asked: { quad9: string | null } } {
-  return { asked, source: "Phishing.Database active domains, Block List Project phishing and scam lists, Cloudflare security DNS (1.1.1.2), Quad9 (9.9.9.9)",
+export type Asked = { quad9: string | null; dns4eu: string | null };
+export function blocklistCheck(fetcher: typeof fetch = fetch, asked: Asked = { quad9: null, dns4eu: null }, ask: (h: string) => Promise<Uint8Array> = quad9Ask): Check<string, Detection> & { asked: Asked } {
+  return { asked, source: "Phishing.Database active domains, Block List Project phishing and scam lists, CERT Polska warning list, Cloudflare security DNS (1.1.1.2), Quad9 (9.9.9.9), DNS4EU protective resolver",
     asOf: async () => [lists.fetched.phish ?? null, blp.modified].filter(Boolean).sort()[0] ?? null,
     async lookup(d) {
       if (!lists.phish.size) throw new Error("Phishing.Database is not loaded"); if (!blp.domains.size) throw new Error("Block List Project is not loaded");
       const out: Detection[] = [], ns = names(d);
       const p = ns.find(n => lists.phish.has(n) || lists.phish.has(`www.${n}`)); if (p) out.push({ list: "Phishing.Database", date: lists.fetched.phish!, detail: `lists ${p} as an active phishing domain` });
       const b = ns.find(n => blp.domains.has(n)); if (b) out.push({ list: "Block List Project", date: blp.modified ?? "unknown", detail: `lists ${b} on its ${blp.domains.get(b)} list` });
-      const [cf, q9] = await Promise.all([cloudflareBlocks(d, fetcher), quad9Blocks(d, fetcher, ask).then(x => x, (e: Error) => e)]);
+      const c = ns.find(n => cert.domains.has(n)); if (c) out.push({ list: "CERT Polska warning list", date: cert.fetched!, detail: `lists ${c} as a site that tricks people into giving up data or money` });
+      const [cf, q9, eu] = await Promise.all([cloudflareBlocks(d, fetcher), quad9Blocks(d, fetcher, ask).then(x => x, (e: Error) => e), dns4euBlocks(d, fetcher).then(x => x, (e: Error) => e)]);
       if (cf) out.push({ list: "Cloudflare security DNS", date: new Date().toISOString(), detail: "blocks the name as malware or phishing" });
-      // Quad9 is one of four sources; when it cannot answer, the others still count and the answer says Quad9 was not read.
+      // Quad9 and DNS4EU are two of six sources; when one cannot answer, the others still count and the answer says Quad9 was not read.
       if (q9 instanceof Error) asked.quad9 = q9.message; else if (q9) out.push({ list: "Quad9", date: new Date().toISOString(), detail: "blocks the name as malicious" });
+      if (eu instanceof Error) asked.dns4eu = eu.message; else if (eu) out.push({ list: "DNS4EU", date: new Date().toISOString(), detail: "blocks the name as malware or phishing" });
       return out; },
-    // Three of the four sources each get a control taken from that source only, so each source's lookup is tried on its own entry.
-    async plant(d, n, seed) { const r = rng(seed), one = (xs: string[]) => xs.filter(x => x !== d)[Math.floor(r() * Math.max(xs.length - 1, 1))], { phish, fromBlp } = pools();
-      const all = [one(phish), one(fromBlp), one(["malware.testcategory.com", "phishing.testcategory.com"]), one(QUAD9_TEST.concat(QUAD9_TEST))].filter(Boolean);
+    // Three of the sources each get a control taken from that source only, so each source's lookup is tried on its own entry.
+    async plant(d, n, seed) { const r = rng(seed), one = (xs: string[]) => xs.filter(x => x !== d)[Math.floor(r() * Math.max(xs.length - 1, 1))], { phish, fromBlp, fromCert } = pools();
+      const all = [one(phish), one(fromBlp), one(fromCert), one(["malware.testcategory.com", "phishing.testcategory.com"]), one(QUAD9_TEST.concat(QUAD9_TEST))].filter(Boolean);
       return all.sort(() => r() - 0.5).slice(0, n); },
     async dud(d, seed) { const r = rng(seed), xs = ["example.com", "wikipedia.org", "iana.org", "gov.uk"].filter(x => x !== d); return xs[Math.floor(r() * xs.length)]; } };
 }
