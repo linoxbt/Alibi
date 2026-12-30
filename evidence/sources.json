@@ -163,7 +163,8 @@
     "url": "https://ethereum-rpc.publicnode.com and the base, arbitrum-one, optimism, polygon-bor and bsc endpoints; for alibi-tx also the sepolia, hoodi, base-sepolia, arbitrum-sepolia, optimism-sepolia, polygon-amoy, bsc-testnet, linea-sepolia, avalanche-fuji, gnosis-chiado, avalanche, gnosis, linea, scroll, celo, mantle, sonic, unichain, opbnb, taiko, arbitrum-nova, kava, pulsechain, berachain, soneium, fraxtal, metis and bitcoin endpoints",
     "used_by": [
       "alibi-balance",
-      "alibi-tx"
+      "alibi-tx",
+      "alibi-txrisk"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://www.publicnode.com/terms",
@@ -177,7 +178,8 @@
     "url": "https://mainnet.base.org, https://arb1.arbitrum.io/rpc, https://mainnet.optimism.io, https://bsc-dataseed.bnbchain.org, https://sepolia.base.org (alibi-tx)",
     "used_by": [
       "alibi-balance",
-      "alibi-tx"
+      "alibi-tx",
+      "alibi-txrisk"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://docs.base.org/specifications/node-operators/run-a-node.md",
@@ -445,7 +447,8 @@
     "source": "dRPC free public nodes",
     "url": "https://eth.drpc.org, https://polygon.drpc.org, https://arbitrum.drpc.org, https://bsc.drpc.org",
     "used_by": [
-      "alibi-tx"
+      "alibi-tx",
+      "alibi-txrisk"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://drpc.org/terms-of-use",

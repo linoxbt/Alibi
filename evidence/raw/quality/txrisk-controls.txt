@@ -1,0 +1,12 @@
+521 listed addresses: 133 tron, 34 other, 254 btc, 100 evm
+521 of 521 listed addresses found; 100 of 100 EVM addresses found in upper case
+ok   0x51e13a5ef1d53161c74e00dfc2e5a3675b052b22                   clear 3/3 dud_ignored=true controls ["0xe3d35f68383732649669aa990832e017340dbca5"] | ["0x8d79c73daae8630c88de372ba8f57592fa987607"] | ["0x7ced75026204ac29c34bea98905d4c949f27361e"]
+ok   0x059df0de2b5f16e48b8914627ec2299af9b1170a,0xfa087625fada90a clear 3/3 dud_ignored=true controls ["0xd183644ede1a702bc23f6d0e615b6685bf33e9f2","0x1d19b52b54e | ["0x8f6cf2267af412e299263d04b3650b8e2771278f","0x5d5b5dafecb | ["0x65901a6b7642bc87a9ecb4933b4971f60ce17510","0x61e1f40a2c1
+ok   TVZcepnDfVqD2FW88K1p7UmcwRuRCTrMPt                           clear 3/3 dud_ignored=true controls ["TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81"] | ["TBtRqkiFzyuwe8nSAGQghxygAfwAF5eERq"] | ["TVacWx7F5wgMgn49L5frDf9KLgdYy8nPHL"]
+ok   bc1q42be0578d19775c90cd253aa48b76fd7d8e83e                   clear 3/3 dud_ignored=true controls ["1P3ZfGFLezzYGg9k5SVzQmnjyh7nrUmF2y"] | ["38TftW1heYPqvKbiAhT4ttNBqkUPpooXad"] | ["1Df883c96LVauVsx9FEgnsourD8DELwCUQ"]
+ok   1RohZDVYC5atpYvhnCNNR4FvTeS33UZFcT                           clear 3/3 dud_ignored=true controls ["3BsyZ7qRFSi3NsaoV1Ff724qAgrEpjVUHm"] | ["1MnbhWe5wr7Ut45ReyQsm96PwnM9jD7KaH"] | ["3E6rY4dSCDW6y2bzJNwrjvTtdmMQjB6yeh"]
+ok   broken list: cannot_clear
+ok   broken list: cannot_clear
+ok   ethereum 0xac221944c8bb058eb9bf1de311894c44f9608a1a992455ca5d7e1350084af8fd: 5 parties; bitcoin a891b3930440fa0ed7c176c5b512419f4bdb7c76ca39c618ffe5914ce3b154bb: 2 parties
+
+521 of 521 listed found; 5 of 5 unlisted sets clear with 3 of 3 controls caught; 2 of 2 broken lists refused; nodes gave parties
