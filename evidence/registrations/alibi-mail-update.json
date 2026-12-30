@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-mail-update",
+  "claim": "Miner 7850 updated on chain to the YAML at commit 4f28cb5",
+  "command": "node scripts/broadcast-signed.mjs alibi-mail evidence/registrations/alibi-mail-signed-2.json https://raw.githubusercontent.com/linoxbt/Alibi/4f28cb530780413bca78eae72063400fd2433382/yaml/alibi-mail.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:06:42.506Z",
+  "ms": 25347,
+  "commit": "d6a781d13e15f6b93c1cc4bc551cf014eacd67f6",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-mail-update.txt",
+  "sha256": "2056369799ac20fd9d40f0f1dcbefdda43f149ed9de07e86576eb5b360640bc3"
+}
