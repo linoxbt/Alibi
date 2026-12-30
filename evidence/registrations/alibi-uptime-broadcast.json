@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-uptime-broadcast",
+  "claim": "Sends the signed registration of alibi-uptime and reads the receipt",
+  "command": "node scripts/broadcast-signed.mjs alibi-uptime evidence/registrations/alibi-uptime-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-uptime.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:12:57.044Z",
+  "ms": 8832,
+  "commit": "3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-uptime-broadcast.txt",
+  "sha256": "77c0b80ce8954f137f7f6911da4d8dfe1e203a81252911c5ab93d4f8850fcb0b"
+}

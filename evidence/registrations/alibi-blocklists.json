@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-blocklists",
+  "intent": "URL_SAFE_GENERAL",
+  "registration_id": "7846",
+  "tx": "0x6b7059c471ae4d8544196c977c5c1a5f8182e8fb810b02b386650a4956dcec46",
+  "block": 12442574,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-blocklists.yaml",
+  "yaml_sha256": "0x9287547c837a493802a81eae3d07d8282f4c8f61a0dfb85ccbf020c275829d64",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T11:12:27.771Z"
+}

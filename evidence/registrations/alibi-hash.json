@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-hash",
+  "intent": "MALWARE_DETECTION_HASH",
+  "registration_id": "7845",
+  "tx": "0xfa9a0a4cda3d990bfe7ac888203f0c85d658c6bd624c8ef70180fe4604eb493c",
+  "block": 12442573,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-hash.yaml",
+  "yaml_sha256": "0x3641b15470573d0971fc0bc74e92f17f2fcbbaeea0a899dec7c9cf98178ed0b0",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T11:12:14.787Z"
+}
