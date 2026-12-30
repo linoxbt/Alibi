@@ -1,0 +1,12 @@
+{
+  "id": "quality/storm-fresh-live",
+  "claim": "Grades 20 new places on the hosted miner: counties under NWS storm alerts, quiet US cities, places outside the US, odd inputs",
+  "command": "npx tsx test/fresh-storm.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:32:19.142Z",
+  "ms": 30335,
+  "commit": "1a574238736795f8b61a11100df709de56f80096",
+  "dirty": true,
+  "raw": "evidence/raw/quality/storm-fresh-live.txt",
+  "sha256": "7dd4bf88deb723739d4e108e1582ce6840ba93cb9a302181d8e87abc4cc2a408"
+}
