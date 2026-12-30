@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-tx-update-2",
+  "claim": "Miner 7844 updated on chain to the YAML at commit 3b27a10",
+  "command": "node scripts/broadcast-signed.mjs alibi-tx evidence/registrations/alibi-tx-signed-4.json https://raw.githubusercontent.com/linoxbt/Alibi/3b27a107069d1345e48e0e000bd6bc89868c4073/yaml/alibi-tx.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T17:32:57.148Z",
+  "ms": 9123,
+  "commit": "3b27a107069d1345e48e0e000bd6bc89868c4073",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-tx-update-2.txt",
+  "sha256": "94483d62f73863e3e62d30073ee8e6ebb914a21a63a703386b99f3d383bd2390"
+}
