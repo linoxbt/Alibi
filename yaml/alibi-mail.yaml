@@ -1,0 +1,92 @@
+version: "1"
+kind: miner
+slug: alibi-mail
+protocol: generic
+name: Alibi Mail Security
+description: "Reads a domain's mail records (MX, SPF, DMARC) and says what is missing. Every \"not found\" is tested against known entries at the same moment. Sources: Cloudflare and Google DNS over HTTPS."
+base_url: https://alibi-sanctions-production.up.railway.app
+docs:
+  repository: https://github.com/linoxbt/Alibi
+auth:
+  type: none
+input_schema:
+  type: object
+  required:
+    - domain
+    - record_type
+  properties:
+    domain:
+      type: string
+      description: Mail domain.
+    record_type:
+      type: string
+      description: MX or TXT.
+output_schema:
+  type: object
+  required:
+    - status
+    - summary
+    - alibi
+  properties:
+    lookup_ok:
+      type:
+        - boolean
+        - "null"
+      description: "Whether the DNS {type} lookup for {name} succeeded: DNS Status 0 (NOERROR) means yes, any other status means no"
+    status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+    summary:
+      type: string
+      description: One plain sentence a person can act on
+    alibi:
+      type: object
+      description: Source, source date, controls planted and caught, harmless control ignored, seed and time taken
+rate_limit_per_sec: 5
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: summary
+endpoints:
+  - path: /mail
+    external_path: /mail
+    method: GET
+    description: Reads a domain's mail records (MX, SPF, DMARC) and says what is missing.
+    intents:
+      - EMAIL_SECURITY_GENERAL
+    params:
+      query:
+        required:
+          - name: domain
+            type: string
+            intents:
+              - "*"
+            description: Mail domain.
+          - name: record_type
+            type: string
+            intents:
+              - "*"
+            description: MX or TXT.
+semantics:
+  signal_mapping:
+    label_field: lookup_ok
+    reason_field: summary
+  supported_intents:
+    - EMAIL_SECURITY_GENERAL
+intent_mapping:
+  EMAIL_SECURITY_GENERAL:
+    endpoint: /mail
+    input:
+      domain:
+        from: domain
+        how: Mail domain.
+      record_type:
+        from: record_type
+        how: MX or TXT.
+    output:
+      lookup_ok:
+        path: lookup_ok
