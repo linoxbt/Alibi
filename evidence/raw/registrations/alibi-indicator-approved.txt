@@ -1,0 +1,1 @@
+{"registration_id":7803,"slug":"alibi-indicator","activation_status":"pending","mode":"enforce","intents":[{"intent_id":"THREAT_INTELLIGENCE_INDICATOR","state":"approved","basis":"liveness_only","asked":4,"answered":4,"graded":4,"passed":4,"reason":"passed 4 of 4 graded questions; needed 3","decided_at":"2026-12-30T13:18:25Z","attempts":1,"routable":false}]}

@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-url-live-approved",
+  "claim": "The network approved miner 7804: passed 3 of 3 graded questions, 2 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7804/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T14:38:30.719Z",
+  "ms": 846,
+  "commit": "c9bdc9cf2fbf7a5172432677123912620565bcd4",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-url-live-approved.txt",
+  "sha256": "932fb119a3e16e3ba1980f04f28a25624d3f872f45333018ab282cfcbcb3b0d1"
+}

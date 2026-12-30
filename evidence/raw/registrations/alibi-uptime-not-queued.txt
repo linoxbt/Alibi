@@ -1,0 +1,1 @@
+{"registration_id":7848,"slug":"alibi-uptime","activation_status":"rejected","mode":"enforce","intents":[{"intent_id":"SERVER_UPTIME_MONITOR_GENERAL","state":"not_queued","routable":false}]}

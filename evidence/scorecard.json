@@ -3,7 +3,7 @@
   "rows": [
     {
       "measure": "Miners past the network's entry test",
-      "result": "6 of 22",
+      "result": "10 of 22",
       "target": "18 or more",
       "pass": false,
       "proof": "evidence/registrations/"
@@ -112,19 +112,80 @@
     },
     "alibi-indicator": {
       "id": 7803,
-      "state": "queued",
+      "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 229,
-      "proof": "evidence/registrations/alibi-indicator.json",
-      "note": "registered, waiting in the network's test queue"
+      "proof": "evidence/registrations/alibi-indicator-approved.json"
     },
     "alibi-url-live": {
       "id": 7804,
-      "state": "queued",
+      "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 1016,
-      "proof": "evidence/registrations/alibi-url-live.json",
+      "proof": "evidence/registrations/alibi-url-live-approved.json"
+    },
+    "alibi-registry": {
+      "id": 7847,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 2637,
+      "proof": "evidence/registrations/alibi-registry-approved.json"
+    },
+    "alibi-filings": {
+      "id": 7849,
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 1170,
+      "proof": "evidence/registrations/alibi-filings-approved.json",
+      "note": "approved on its second file, 2 of 3 graded answers"
+    },
+    "alibi-tx": {
+      "id": 7844,
+      "state": "rejected",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 1396,
+      "proof": "evidence/registrations/alibi-tx-rejection-2.json",
+      "note": "rejected twice: 0 of 4, then 1 of 4 graded answers, 3 needed"
+    },
+    "alibi-blocklists": {
+      "id": 7846,
+      "state": "rejected",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 2580,
+      "proof": "evidence/registrations/alibi-blocklists-rejection-2.json",
+      "note": "rejected twice: 1 of 5 graded answers both times, 3 needed"
+    },
+    "alibi-hash": {
+      "id": 7845,
+      "state": "queued",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 221,
+      "proof": "evidence/registrations/alibi-hash.json",
       "note": "registered, waiting in the network's test queue"
+    },
+    "alibi-mail": {
+      "id": 7850,
+      "state": "queued",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 277,
+      "proof": "evidence/registrations/alibi-mail.json",
+      "note": "registered, waiting in the network's test queue"
+    },
+    "alibi-packages": {
+      "id": 7851,
+      "state": "queued",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 837,
+      "proof": "evidence/registrations/alibi-packages.json",
+      "note": "registered, waiting in the network's test queue"
+    },
+    "alibi-uptime": {
+      "id": 7848,
+      "state": "not tested",
+      "false_clears": "not measured",
+      "p95_ms": 679,
+      "proof": "evidence/registrations/alibi-uptime-not-queued.json",
+      "note": "the network never queued its intent for a test"
     }
   },
   "misses": [
@@ -146,7 +207,16 @@
     "alibi-indicator does not check file hashes or threat actor names; it answers cannot_clear for both.",
     "alibi-balance reads Ethereum and Polygon through one public node each. If that node is down the answer is cannot_clear.",
     "alibi-cve uses NVD without an API key, so NVD allows few calls. When NVD does not answer and CVE.org has no score, the answer is cannot_clear.",
-    "15 of the 22 planned miners are not built yet."
+    "alibi-tx was rejected twice: 0 of 4 graded answers, then 1 of 4 after the reply's status field was changed to carry the transaction's own status. 3 were needed. Proof: evidence/registrations/alibi-tx-rejection-2.json.",
+    "alibi-blocklists was rejected twice, 1 of 5 graded answers both times, 3 needed. Adding Quad9 and IP checks between the two tries did not change the score. Proof: evidence/registrations/alibi-blocklists-rejection-2.json.",
+    "alibi-filings was rejected once: it answered 400 to periods it could not read. It now answers for the last 12 months and says so, and passed 2 of 3 graded answers on its second file. Proof: evidence/registrations/alibi-filings-approved.json.",
+    "The first rejections of alibi-tx, alibi-blocklists and alibi-filings on 30 December were read from the network but not saved with the recorder. The network has since replaced them with the second results, so no proof file exists for them.",
+    "The Phishing.Database download failed on the hosted miner from 10:36 UTC on 30 December. alibi-blocklists then got 2 of 20 right on its live run. A copy of the list from 11:42 UTC is now loaded when the download fails, and the next live run got 20 of 20. Proof: evidence/quality/blocklists-fresh-live-2.json and blocklists-fresh-live-3.json.",
+    "alibi-uptime was registered as miner 7848 but never tested: the network shows its intent as not_queued. Proof: evidence/registrations/alibi-uptime-not-queued.json.",
+    "alibi-uptime got 19 of 20 right on its live run. Proof: evidence/quality/uptime-fresh-live.json.",
+    "alibi-triage is built but not registered. It needs an NVD API key set on the hosted service, which the human has not added yet.",
+    "alibi-packages answers cannot_clear for code snippets and web addresses. It reviews published npm and PyPI versions only.",
+    "5 of the 22 planned miners are not built yet."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",

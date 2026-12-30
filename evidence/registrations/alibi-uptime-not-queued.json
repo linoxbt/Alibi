@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-uptime-not-queued",
+  "claim": "The network marks miner 7848 rejected with its intent not_queued: it was never tested",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7848/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T14:38:56.104Z",
+  "ms": 610,
+  "commit": "c9bdc9cf2fbf7a5172432677123912620565bcd4",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-uptime-not-queued.txt",
+  "sha256": "ad1cee0727ec2dd4d14304b02c7fd67d48dc05ec647a11002b795ad58c0a30eb"
+}
