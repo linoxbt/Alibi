@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-local",
+  "claim": "Checks 20 new transfer claims on a local server: 8 true, 8 false, 4 odd",
+  "command": "npx tsx test/fresh-transfer.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:45:44.559Z",
+  "ms": 19951,
+  "commit": "38f32122e063134c408df8327b7a42892113421d",
+  "dirty": true,
+  "raw": "evidence/raw/quality/transfer-fresh-local.txt",
+  "sha256": "465fe2e8ab25bac13762e879de20a87010337f29aa400e987ec07e28ee053c17"
+}

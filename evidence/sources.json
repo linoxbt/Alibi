@@ -164,7 +164,8 @@
     "used_by": [
       "alibi-balance",
       "alibi-tx",
-      "alibi-txrisk"
+      "alibi-txrisk",
+      "alibi-transfer"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://www.publicnode.com/terms",
@@ -179,7 +180,8 @@
     "used_by": [
       "alibi-balance",
       "alibi-tx",
-      "alibi-txrisk"
+      "alibi-txrisk",
+      "alibi-transfer"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://docs.base.org/specifications/node-operators/run-a-node.md",
@@ -448,7 +450,8 @@
     "url": "https://eth.drpc.org, https://polygon.drpc.org, https://arbitrum.drpc.org, https://bsc.drpc.org",
     "used_by": [
       "alibi-tx",
-      "alibi-txrisk"
+      "alibi-txrisk",
+      "alibi-transfer"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://drpc.org/terms-of-use",

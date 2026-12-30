@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-controls",
+  "claim": "Answers false transfer claims 'not confirmed' only with 3 of 3 real transfers caught and a doctored one refused, and refuses broken nodes",
+  "command": "npx tsx test/run-transfer.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:45:37.468Z",
+  "ms": 7054,
+  "commit": "38f32122e063134c408df8327b7a42892113421d",
+  "dirty": true,
+  "raw": "evidence/raw/quality/transfer-controls.txt",
+  "sha256": "e15b13e67d7a48a6732757f3cb06e722537ab5e70dc9e83945e81f06cedde3f1"
+}
