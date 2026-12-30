@@ -1,0 +1,12 @@
+{
+  "id": "quality/txrisk-controls",
+  "claim": "Finds 521 of 521 OFAC crypto addresses, clears unlisted ones only with 3 of 3 controls caught, and refuses a broken list",
+  "command": "npx tsx test/run-txrisk.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:17:47.160Z",
+  "ms": 1441,
+  "commit": "1ac0de8bdd1945b18a3f23d05abee88741498ac0",
+  "dirty": true,
+  "raw": "evidence/raw/quality/txrisk-controls.txt",
+  "sha256": "41a83ec06a39ea84d325907f16879601560e7929849fa114062c34a34751b75b"
+}

@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js"; import { chainHint, levelOf, loadListed, type Listed, partsOf, type Resolved, resolveBtc, resolveEvm, txriskCheck } from "./miners/txrisk.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
-let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
-function load() { const m = JSON.parse(readFileSync("data/lists.json", "utf8")) as Meta; list = sanctionsCheck(loadAll("data"), oldest(m, FILES) ?? "unknown"); META = m; }
+let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>, LISTED: Listed[] = [];
+function load() { const m = JSON.parse(readFileSync("data/lists.json", "utf8")) as Meta; list = sanctionsCheck(loadAll("data"), oldest(m, FILES) ?? "unknown"); LISTED = loadListed("data"); META = m; }
 load();
 const refresh = () => execFile(process.execPath, ["scripts/fetch-lists.mjs"], { timeout: 15 * 60e3 }, err => {
   try { load(); console.log(`lists reloaded${err ? ", some downloads failed and kept their last good copy" : ""}`); } catch (e) { console.log("reload failed, kept the lists in memory:", (e as Error).message); } });
@@ -298,6 +298,36 @@ app.get("/tx", async c => {
   // cannot_clear goes in alibi_status for this miner. null means not known: the check could not run, or the node lost the receipt.
   return c.json({ tx_hash: tx, chain, status: st, tx_status: st, from: h?.from || null, to: h?.to ?? null, block_number: h?.block_number ?? null, value_eth: h?.value_eth ?? null, value_exact: h?.value_exact ?? null,
     alibi_status: v!.status, summary, alibi: v!.alibi });
+});
+// Transaction risk: every party to the transaction is checked against OFAC's crypto addresses, then a few facts the node gives are added as signals.
+const OFAC_FILES = ["sdn.csv", "cons_prim.csv"];
+const txrisk = txriskCheck(() => { const bad = staleLists(META, OFAC_FILES); if (bad.length) throw new Error(`the OFAC file is out of date (${bad.join("; ")})`); return LISTED; }, () => oldest(META, OFAC_FILES) ?? null);
+const EVM_TRY = ["ethereum", "base", "bnb", "arbitrum", "polygon", "optimism"];
+app.get("/tx-risk", async c => {
+  const text = z.string().trim().min(1, "transaction is missing").max(2000).parse(c.req.query("transaction") ?? c.req.query("tx") ?? c.req.query("tx_hash") ?? c.req.query("address"));
+  const none = (why: string, extra: Record<string, unknown> = {}) => c.json({ transaction: text, risk_level: null, risk_score: null, signals: [], status: "cannot_clear", summary: why, ...extra });
+  const { hashes, addresses } = partsOf(text), hint = chainHint(text);
+  let r: Resolved | null = null; const tried: string[] = [], errors: string[] = [];
+  if (hashes.length) {
+    const h = hashes[0], evm = h.startsWith("0x") || (hint !== null && hint !== "bitcoin"), btc = !h.startsWith("0x") && (hint === null || hint === "bitcoin");
+    const chains = evm ? (hint && hint !== "bitcoin" ? [hint] : EVM_TRY) : [];
+    const jobs: Promise<Resolved | null>[] = [...chains.map(ch => { tried.push(ch); return resolveEvm(ch, h.startsWith("0x") ? h : "0x" + h).catch(e => { errors.push(`${ch}: ${(e as Error).message}`); return null; }); }),
+      ...(btc ? [(tried.push("bitcoin"), resolveBtc(h.replace(/^0x/, "")).catch(e => { errors.push(`bitcoin: ${(e as Error).message}`); return null; }))] : [])];
+    r = (await Promise.all(jobs)).find(x => x) ?? null;
+    if (!r) return none(`Transaction ${h} was not found on ${tried.join(", ")}${errors.length ? `, and ${errors.length} node(s) could not answer (${errors.join("; ")})` : ""}. Its parties are unknown, so its risk was not graded. Name the chain to search only that one.`, { tx_hash: h, chains_searched: tried });
+  } else if (!addresses.length) return none("No transaction hash or wallet address was found in the text, so there was nothing to check. Send a transaction hash or an address.");
+  const parties = r ? r.parties : addresses;
+  const v = await withAlibi(txrisk, parties);
+  const seen = `${parties.length} part${parties.length === 1 ? "y" : "ies"} (${parties.join(", ")})`;
+  const sig = [`OFAC sanctioned crypto addresses: checked ${seen}.`, ...(r?.signals ?? [])];
+  if (v.status === "cannot_clear") return none(`The sanctions check could not be trusted, so no grade is given. ${v.why}`, { tx_hash: hashes[0] ?? null, chain: r?.chain ?? null, parties, signals: sig, alibi: v.alibi });
+  const hits = v.hits.map(h => `${h.party} is listed by ${h.list} for ${h.holder} (entry ${h.entry_id}, ${h.currency})`);
+  const score = v.status === "found" ? 0.97 : Math.min(0.84, 0.05 + (r?.extra ?? 0)), level = levelOf(score);
+  const signals = v.status === "found" ? [...hits.map(h => `Sanctions match: ${h}.`), ...sig] : [`No party is on OFAC's list of sanctioned crypto addresses.`, ...sig];
+  const what = r ? `Transaction ${hashes[0]} on ${r.chain}` : parties.length === 1 ? `Address ${parties[0]}` : `These ${parties.length} addresses`;
+  const summary = v.status === "found" ? `${r ? `${what} involves a sanctioned address: ${hits[0]}` : `${hits[0]}`}. US persons may not deal with it; stop and escalate before sending or accepting funds.`
+    : `${what}: ${level} risk. No party is on OFAC's sanctioned address list (${v.alibi.caught} of ${v.alibi.planted} listed controls caught).${r?.signals.length ? ` Also noted: ${r.signals.join(" ")}` : ""} The check covers sanctions only, not stolen funds or scams.`;
+  return c.json({ transaction: text, risk_level: level, risk_score: score, signals, status: v.status, summary, tx_hash: hashes[0] ?? null, chain: r?.chain ?? null, parties, alibi: v.alibi });
 });
 app.onError((e, c) => c.json({ status: "bad_request", summary: e instanceof z.ZodError ? e.issues[0].message : e.message }, 400));
 serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 8787) });
