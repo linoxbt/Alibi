@@ -1,0 +1,10 @@
+Phishing.Database 393374 domains
+ok   https://www.mozilla.org/ clear 3/3 controls https://4604dbertrand.jumpcsumcofhfhfhfhcrumxjhchcructshsamsonsballonnntdue.info/, https://malware.testcategory.com/, https://secure.eicar.org/eicar.com.txt
+ok   https://docs.python.org/3/ clear 3/3 controls https://40a4373fbb0260bc7ebb742be7bbf982-dot-gle9392420309493993.rj.r.appspot.com/, https://malware.testcategory.com/, https://secure.eicar.org/eicar.com
+ok   https://en.wikipedia.org/wiki/Certificate_authority clear 3/3 controls https://18.203.210.162/, https://malware.testcategory.com/, https://secure.eicar.org/eicar.com.txt
+scanner that never reads the content: cannot_clear
+ok   refused: http://127.0.0.1/
+ok   refused: http://169.254.169.254/latest/meta-data/
+ok   refused: http://[::1]/
+ok   refused: http://10.0.0.5/
+harmless pages safe with 3 of 3 controls caught; blind scanner, and private addresses refused
