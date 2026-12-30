@@ -2,6 +2,9 @@ import { type Check, rng } from "../alibi.js"; import { pacer } from "./cve.js";
 import pool from "./papers-pool.json" with { type: "json" };
 /** Controls: per decade, 6 of the most-cited articles in OpenAlex with titles of 5 to 14 longer words, picked once on 30 December 2026. */
 export const POOL = pool as Record<string, { title: string; doi: string; year: number }[]>;
+/** Made-up titles, each a string of real words no paper title holds: the harmless control. A fixed set, so the warm cache covers them. */
+export const MADE_UP = (() => { const w = ["basalt", "violin", "glacier", "orchid", "turbine", "sonnet", "lantern", "walrus", "pumice", "harpsichord", "mango", "quarry", "saffron", "trombone", "igloo", "tariff"];
+  return Array.from({ length: 12 }, (_, i) => { const p = [0, 3, 7, 11, 13].map(k => w[(i * 5 + k) % w.length]); return `${p[0][0].toUpperCase()}${p[0].slice(1)} ${p[1]} tariffs in ${p[2]} ${p[3]} and ${p[4]}`; }); })();
 export type Paper = { title: string; doi: string | null; year: number | null; venue: string | null; authors: string[] };
 export type Found = { papers: Paper[]; checked: number };
 
@@ -26,10 +29,10 @@ const byCloseness = (q: string, ps: Paper[]) => ps.map((p, i) => ({ p, i, c: clo
 const abstractOf = (inv: Record<string, number[]> | null | undefined) => inv ? Object.keys(inv).join(" ") : "";
 
 export function papersCheck(fetcher: typeof fetch = fetch, opts: { fresh: number; timeout?: number; wait?: number; gap?: number } = { fresh: 6 * 3600_000 }): Check<string, Found> {
-  // Crossref's public pool allows 1 search a second, so searches wait their turn, 1.1 seconds apart, for at most 2.5 seconds.
+  // Crossref's public pool allows 1 search a second, so searches wait their turn, 1.1 seconds apart, for at most 1.5 seconds. With 4 seconds for Crossref and 2 for OpenAlex, a reply takes at most 7.5 seconds.
   const cache = new Map<string, { hits: Found[]; at: number }>(), ua = { "user-agent": process.env.CONTACT_UA ?? "Alibi" }, turn = pacer(1, opts.gap ?? 1100);
   async function crossref(q: string): Promise<Found> {
-    if (opts.gap !== 0) await turn(opts.wait ?? 2500); const words = searchWords(q), r = await fetcher(`https://api.crossref.org/works?rows=20&select=DOI,title,subtitle,issued,container-title,author,abstract&query.bibliographic=${encodeURIComponent(words)}`, { signal: AbortSignal.timeout(opts.timeout ?? 5000), headers: ua });
+    if (opts.gap !== 0) await turn(opts.wait ?? 1500); const words = searchWords(q), r = await fetcher(`https://api.crossref.org/works?rows=20&select=DOI,title,subtitle,issued,container-title,author,abstract&query.bibliographic=${encodeURIComponent(words)}`, { signal: AbortSignal.timeout(opts.timeout ?? 4000), headers: ua });
     if (!r.ok) throw new Error(`Crossref answered HTTP ${r.status}`);
     const items: any[] = (await r.json())?.message?.items; if (!Array.isArray(items)) throw new Error("Crossref answered without a result list");
     const papers = items.filter(w => matches(q, [w.title?.[0], w.subtitle?.[0], w.abstract].filter(Boolean).join(" "))).map(w => ({ title: String(w.title?.[0] ?? ""), doi: w.DOI ?? null,
@@ -37,7 +40,7 @@ export function papersCheck(fetcher: typeof fetch = fetch, opts: { fresh: number
     return { papers: byCloseness(q, papers), checked: items.length };
   }
   async function openalex(q: string): Promise<Found> {
-    const r = await fetcher(`https://api.openalex.org/works?per-page=20&select=doi,title,publication_year,primary_location,authorships,abstract_inverted_index&search=${encodeURIComponent(searchWords(q))}`, { signal: AbortSignal.timeout(opts.timeout ?? 2500), headers: ua });
+    const r = await fetcher(`https://api.openalex.org/works?per-page=20&select=doi,title,publication_year,primary_location,authorships,abstract_inverted_index&search=${encodeURIComponent(searchWords(q))}`, { signal: AbortSignal.timeout(opts.timeout ?? 2000), headers: ua });
     if (!r.ok) throw new Error(`OpenAlex answered HTTP ${r.status}`);
     const items: any[] = (await r.json())?.results; if (!Array.isArray(items)) throw new Error("OpenAlex answered without a result list");
     const papers = items.filter(w => matches(q, `${w.title ?? ""} ${abstractOf(w.abstract_inverted_index)}`)).map(w => ({ title: String(w.title ?? ""), doi: w.doi ? String(w.doi).replace("https://doi.org/", "") : null,
@@ -52,6 +55,5 @@ export function papersCheck(fetcher: typeof fetch = fetch, opts: { fresh: number
     async plant(q, n, seed) { const y = Number(q.match(/\b(19[6-9]\d|20[0-2]\d)\b/)?.[1]), r = rng(seed);
       const from = y ? POOL[String(Math.floor(y / 10) * 10)] : Object.values(POOL).flat();
       return [...from].filter(p => p.title !== q).sort(() => r() - 0.5).slice(0, n).map(p => p.title); },
-    async dud(_q, seed) { const r = rng(seed), w = ["basalt", "violin", "tariff", "glacier", "orchid", "turbine", "sonnet", "lantern", "walrus", "pumice", "harpsichord", "mango", "quarry", "saffron", "trombone", "igloo"];
-      const pick = [...w].sort(() => r() - 0.5).slice(0, 5); return `${pick[0]} ${pick[1]} tariffs in ${pick[2]} ${pick[3]} and ${pick[4]}`.replace(/^./, s => s.toUpperCase()); } };
+    async dud(q, seed) { const r = rng(seed); return [...MADE_UP].filter(t => t !== q).sort(() => r() - 0.5)[0]; } };
 }

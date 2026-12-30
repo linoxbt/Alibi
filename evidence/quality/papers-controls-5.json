@@ -1,0 +1,12 @@
+{
+  "id": "quality/papers-controls-5",
+  "claim": "With a fixed set of 12 made-up titles: every paper control title is found, every made-up title matches nothing, a lookup that finds nothing is refused",
+  "command": "npx tsx test/run-papers.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:29:00.072Z",
+  "ms": 205520,
+  "commit": "07f222b66e6ee086119357255a9ff7a975641dbd",
+  "dirty": true,
+  "raw": "evidence/raw/quality/papers-controls-5.txt",
+  "sha256": "58fc9ecc811af366492d4dae99222f2ccd37cef98aa628f967f6089cbf973eb2"
+}
