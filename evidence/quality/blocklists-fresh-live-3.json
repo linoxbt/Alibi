@@ -1,0 +1,12 @@
+{
+  "id": "quality/blocklists-fresh-live-3",
+  "claim": "20 new inputs asked of the hosted blocklists route, after the list fallback and the Quad9 HTTP/2 fix",
+  "command": "npx tsx test/fresh-blocklists.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:57:50.540Z",
+  "ms": 12788,
+  "commit": "00e57394eb9793c79e9dcf8d6cd04ce827de9457",
+  "dirty": false,
+  "raw": "evidence/raw/quality/blocklists-fresh-live-3.txt",
+  "sha256": "35d0ed8f613f149037744fe7863a7a7ed43317b3e72fe9fbeaf646cbb4d6fc8e"
+}
