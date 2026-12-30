@@ -725,7 +725,7 @@
    "precipitation_mm": "precipitation_mm",
    "window": "window"
   },
-  "sources": "US National Weather Service; MET Norway forecast; GeoNames",
+  "sources": "US National Weather Service; MET Norway forecast; OpenStreetMap Nominatim",
   "plants": "3 places under an active alert now",
   "dud": "A place with no alert",
   "trap": "US alerts cover the US only. Elsewhere, score from the forecast and say so."

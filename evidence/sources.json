@@ -519,5 +519,44 @@
     "limits": "not stated",
     "credit": "Finnish Patent and Registration Office (PRH), Finnish Business Information System",
     "note": "The open data page says: 'Mention the original source when you use the data. Services based on the data are not allowed to use the PRH or Finnish Business Information System logos, or in some other manner mix up the services with the PRH's services by using a similar layout.' It describes services built on the data and sets those two conditions; it says nothing on paid use, so that is marked unknown and the human is told. The records include the Tax Administration's registers, among them the VAT register (register 6), with dates. Read in a browser on 2026-12-30."
+  },
+  {
+    "source": "US National Weather Service API (alerts, points, grid forecast)",
+    "url": "https://api.weather.gov/alerts/active",
+    "used_by": [
+      "alibi-storm"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.weather.gov/disclaimer",
+    "allows_paid_use": true,
+    "limits": "none stated; a User-Agent naming the application is required",
+    "credit": "NOAA National Weather Service",
+    "note": "'The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose so long as you do not: 1) claim it is your own ... 2) use it in a manner that implies an endorsement'."
+  },
+  {
+    "source": "MET Norway locationforecast 2.0",
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete",
+    "used_by": [
+      "alibi-storm"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://api.met.no/doc/TermsOfService",
+    "allows_paid_use": true,
+    "limits": "identify with a User-Agent; keep each forecast until its Expires header",
+    "credit": "Data from MET Norway (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/; summed into window totals",
+    "note": "Open data under CC BY 4.0: 'You must give appropriate credit, provide a link to the license, and indicate if changes were made.' Gusts are given only for the Nordic area."
+  },
+  {
+    "source": "OpenStreetMap Nominatim",
+    "url": "https://nominatim.openstreetmap.org/search",
+    "used_by": [
+      "alibi-storm"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://operations.osmfoundation.org/policies/nominatim/",
+    "allows_paid_use": true,
+    "limits": "an absolute maximum of 1 request per second; results cached for a day",
+    "credit": "Data (c) OpenStreetMap contributors, ODbL 1.0",
+    "note": "The policy allows use 'directly triggered by the end-user' and warns that 'Commercial applications should keep that in mind' because access may be withdrawn. It forbids bulk geocoding, which this miner does not do. The spec planned the GeoNames cities15000 file, which holds only places of 15,000 people or more; Nominatim also finds counties, regions and small towns."
   }
 ]
