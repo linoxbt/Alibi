@@ -1,0 +1,7 @@
+ok   Norway          clear 3/3 dud_ignored=true 2445 ms controls: 04 INVEST AS | 05060 TAXI AS | 0XHOLDING AS
+ok   Germany         clear 3/3 dud_ignored=true 1230 ms controls: finance38 GmbH & Co. KG | FS Invest GmbH | TG Equity GmbH
+ok   United Kingdom  clear 3/3 dud_ignored=true 711 ms controls: The Toby Bonham 1989 Settlement | THE GUY ERNEST TRIGGOL WILL TRUST | R GOLDEN MANAGEMENT LTD
+ok   France          clear 3/3 dud_ignored=true 762 ms controls: ASCLEPIOS | STMI | CEM Consulting
+ok   Delaware        clear 3/3 dud_ignored=true 1112 ms controls: 251M MRR Owner LLC | 10 VAN DYCK, LLC | Morgan Stanley Private Equity India CV, LLC
+ok   Japan           clear 3/3 dud_ignored=true 700 ms controls: 株式会社日本カストディ銀行/080556024 | 日本マスタートラスト信託銀行株式会社/T940400265 | 日本マスタートラスト信託銀行株式会社/T220122686
+6 of 6 places: made-up company not found with 3 of 3 controls caught and the harmless control ignored; 6 broken lookups refused

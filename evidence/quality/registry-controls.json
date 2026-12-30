@@ -1,0 +1,12 @@
+{
+  "id": "quality/registry-controls",
+  "claim": "In 6 places a made-up company is not found only after 3 of 3 active companies from the same register were found; broken lookups refused",
+  "command": "npx tsx test/run-registry.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:33:18.243Z",
+  "ms": 16250,
+  "commit": "8accc93f8bb6a7752b734579c5601c22c9ccd2e4",
+  "dirty": true,
+  "raw": "evidence/raw/quality/registry-controls.txt",
+  "sha256": "a6be116a2d2b84b2ce64293ffdb25e0ec5aa0ba8986a45d364a101a09280e29f"
+}
