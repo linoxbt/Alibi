@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-sanctions-approved",
+  "claim": "The network approved miner 7579: passed 4 of 5 graded questions, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7579/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:12:29.433Z",
+  "ms": 647,
+  "commit": "29c2606f67c7c9d175a67c88ec4ad133e71b240c",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-sanctions-approved.txt",
+  "sha256": "b9c04c05028dd253327e681931b851f34505ecfc31d5972530e36f1cd0e89fff"
+}
