@@ -1,0 +1,7 @@
+Phishing.Database: 393374 domains, read 2026-12-30T10:27:10.997Z. Block List Project: 198720 domains, last changed 2026-07-06T00:40:29Z (stale: its no is not counted).
+ok   alibi-check-one.example    clear 3/3 dud_ignored=true controls 29rvewkn7n.projects.webpages.one appleconta.com malware.testcategory.com 215 ms
+ok   github.com                 clear 3/3 dud_ignored=true controls 107.173.84.139 bestinjurylawyer.co malware.testcategory.com 74 ms
+FAIL bbc.co.uk                  cannot_clear 3/3 dud_ignored=true controls 4604dbertrand.jumpcsumcofhfhfhfhcrumxjhchcructshsamsonsballonnntdue.info bmvd.com.tr malware.testcategory.com 559 ms | The source could not answer: Cloudflare security DNS answered HTTP 403.
+ok   nasa.gov                   clear 3/3 dud_ignored=true controls 165.22.125.138 alescoficina.com malware.testcategory.com 280 ms
+ok   mozilla.org                clear 3/3 dud_ignored=true controls 21921222192122.epicurecigars.com balajigroupsecurity.com malware.testcategory.com 27 ms
+1 FAILED
