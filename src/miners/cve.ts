@@ -27,14 +27,17 @@ export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fr
   const turn = pacer(), cache = new Map<string, { hits: CveHit[]; at: number }>(), info = new Map<string, CveInfo>();
   async function cveOrg(id: string): Promise<CveHit[]> {
     const r = await fetcher(`https://cveawg.mitre.org/api/cve/${id}`, { signal: AbortSignal.timeout(3000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
-    if (r.status === 404) { info.set(id, { exists: false, nvd_status: null, at: Date.now() }); cache.set(id, { hits: [], at: Date.now() }); return []; }
+    if (r.status === 404) { info.set(id, { exists: false, nvd_status: null, at: Date.now() }); cache.set(id, { hits: [], at: Date.now() - opts.fresh + 15 * 60_000 }); return []; }
     if (!r.ok) throw new Error(`CVE.org answered HTTP ${r.status}`);
     const d: any = await r.json(); if (!d?.cveMetadata) throw new Error("CVE.org answered without a record");
     const sets: { by: string; metrics: any[] }[] = [{ by: d.containers?.cna?.providerMetadata?.shortName ?? "the CVE's publisher", metrics: d.containers?.cna?.metrics ?? [] },
       ...(d.containers?.adp ?? []).map((a: any) => ({ by: a.providerMetadata?.shortName ?? "CVE.org", metrics: a.metrics ?? [] }))];
     let hit: CveHit | null = null;
     for (const v of ["cvssV3_1", "cvssV3_0"]) { for (const set of sets) { const m = set.metrics.find(x => x[v]?.baseScore != null); if (m) { hit = { score: Number(m[v].baseScore), version: String(m[v].version ?? (v === "cvssV3_1" ? "3.1" : "3.0")), scored_by: `${set.by} via CVE.org`, kind: "Secondary" }; break; } } if (hit) break; }
-    const hits = hit ? [hit] : []; info.set(id, { exists: true, nvd_status: `CVE.org: ${String(d.cveMetadata.state).toLowerCase()}`, at: Date.now() }); cache.set(id, { hits, at: Date.now() }); return hits;
+    // A record with no score here is not a "no": NVD often scores what the publisher did not. Only NVD can say "unscored".
+    if (!hit) throw new Error(`NVD did not answer, and the CVE.org record of ${id} carries no CVSS v3 score, so whether NVD scored it is not known`);
+    // A score read from CVE.org is kept for 15 minutes only, so NVD is asked again soon.
+    info.set(id, { exists: true, nvd_status: `CVE.org: ${String(d.cveMetadata.state).toLowerCase()}`, at: Date.now() }); cache.set(id, { hits: [hit], at: Date.now() - opts.fresh + 15 * 60_000 }); return [hit];
   }
   return { info, source: "NVD API 2.0 (This product uses the NVD API but is not endorsed or certified by the NVD.), with CVE.org records (CVE is a trademark of The MITRE Corporation; records used under the CVE Terms of Use) when NVD cannot answer", asOf: async () => new Date().toISOString(),
     async lookup(id) {

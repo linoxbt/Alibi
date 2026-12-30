@@ -1,0 +1,12 @@
+{
+  "id": "quality/papers-fresh-live-2",
+  "claim": "The same 20 paper searches asked of the hosted miner with replies capped at 7.5 seconds",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-papers.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:53:26.363Z",
+  "ms": 76385,
+  "commit": "ca5d2afa6c95a75c9504da866be4c5442ca70bc9",
+  "dirty": true,
+  "raw": "evidence/raw/quality/papers-fresh-live-2.txt",
+  "sha256": "3d1d5cc923e7323062d454e24e7e3b99fafe4f6f5fa368b3d1e34b005298d6f4"
+}

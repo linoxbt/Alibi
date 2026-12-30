@@ -24,3 +24,9 @@ test("when NVD cannot answer, the score is read from CVE.org", async () => {
     return new Response(JSON.stringify({ message: "does not exist" }), { status: 404 }); }) as unknown as typeof fetch;
   const v = await withAlibi(cveCheck(f), "CVE-2024-1111"); expect(v.status).toBe("found"); expect(v.hits[0].score).toBe(8.1); expect(v.hits[0].scored_by).toBe("acme via CVE.org");
   expect((await withAlibi(cveCheck(f), "CVE-2024-5555")).status).toBe("clear"); });
+test("a CVE.org record with no score is not taken as unscored while NVD cannot answer", async () => {
+  const f = (async (u: string) => {
+    if (u.includes("services.nvd.nist.gov")) return new Response("busy", { status: 503 });
+    const id = u.split("/").pop()!, score = scored.has(id) ? [{ cvssV3_1: { version: "3.1", baseScore: 7.5 } }] : [];
+    return new Response(JSON.stringify({ cveMetadata: { state: "PUBLISHED" }, containers: { cna: { providerMetadata: { shortName: "acme" }, metrics: score } } }), { status: 200 }); }) as unknown as typeof fetch;
+  const v = await withAlibi(cveCheck(f), "CVE-2025-0108"); expect(v.status).toBe("cannot_clear"); expect(v.hits).toEqual([]); });
