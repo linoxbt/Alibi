@@ -1,0 +1,12 @@
+{
+  "id": "quality/uptime-controls",
+  "claim": "5 missing names are called down only after 3 of 3 sites that are up answered at the same moment; broken lookups refused",
+  "command": "npx tsx test/run-uptime.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:36:18.434Z",
+  "ms": 1135,
+  "commit": "a55bee211b95bcc9e824db1cd1d76f130d6948ac",
+  "dirty": true,
+  "raw": "evidence/raw/quality/uptime-controls.txt",
+  "sha256": "a6377911d4718a56e6fb0c4dfb5b3e1ef024bb3040c2fc44c09dabb3d5e146d3"
+}

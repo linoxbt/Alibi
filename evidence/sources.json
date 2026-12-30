@@ -370,5 +370,18 @@
     "limits": "not stated",
     "credit": "Contains data under the Norwegian licence for Open Government data (NLOD) made available by the Brønnøysund Register Centre",
     "note": "NLOD allows reuse, including commercial, with the credit line. The register holds every Norwegian entity, so a name it does not hold is answered as not registered in Norway."
+  },
+  {
+    "source": "Direct HTTP request to the target, and to public sites used as controls",
+    "url": "the target itself; controls from a fixed list of 8 public sites (Wikipedia, GitHub, Cloudflare, Debian, Python, Mozilla, kernel.org, W3C)",
+    "used_by": [
+      "alibi-uptime"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "not applicable: one GET to each public home page, closed after the headers",
+    "allows_paid_use": true,
+    "limits": "one request per target and per control per question",
+    "credit": "none needed",
+    "note": "No third-party data. The control sites get one small request each per question; the user agent names the repository."
   }
 ]

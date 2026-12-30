@@ -15,7 +15,7 @@ export function urlOf(s: string): URL | null {
   return /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,62}\.?$/i.test(h) ? u : null;
 }
 // Every address is checked when the connection is made, so a name that later points inside a network is refused too.
-const safeLookup: any = (host: string, opts: any, cb: any) => dns.lookup(host, { ...opts, all: true }, (err, addrs: any) => {
+export const safeLookup: any = (host: string, opts: any, cb: any) => dns.lookup(host, { ...opts, all: true }, (err, addrs: any) => {
   if (err) return cb(err); const list = (Array.isArray(addrs) ? addrs : [{ address: addrs, family: 4 }]).filter((a: any) => !isPrivate(a.address));
   if (!list.length) return cb(Object.assign(new Error(`${host} points to a private or reserved address`), { code: "EPRIVATE" }));
   return opts.all ? cb(null, list) : cb(null, list[0].address, list[0].family); });
