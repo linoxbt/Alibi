@@ -9,12 +9,12 @@ const NVD = "https://services.nvd.nist.gov/rest/json/cves/2.0";
 /** "cve-2021-44228", "CVE 2021 44228" and " CVE-2021-44228 " all become "CVE-2021-44228". */
 export function cveId(s: string): string | null { const m = s.match(/cve[-_\s]*(\d{4})[-_\s]*(\d{4,7})/i); return m ? `CVE-${m[1]}-${m[2]}` : null; }
 
-/** NVD allows 5 requests in a rolling 30 seconds without a key. Calls wait their turn, and give up after `wait` ms. */
-export function pacer(perWindow = 5, windowMs = 30_000) { const sent: number[] = [];
+/** NVD allows 5 requests in a rolling 30 seconds without a key, 50 with one (read from NVD_API_KEY, never logged). Calls wait their turn, and give up after `wait` ms. */
+export function pacer(perWindow = process.env.NVD_API_KEY ? 50 : 5, windowMs = 30_000) { const sent: number[] = [];
   return async (wait: number) => { const t0 = Date.now();
     for (;;) { const now = Date.now(); while (sent.length && now - sent[0] > windowMs) sent.shift();
       if (sent.length < perWindow) { sent.push(now); return; }
-      const next = sent[0] + windowMs - now + 50; if (now + next - t0 > wait) throw new Error("NVD's rate limit of 5 requests in 30 seconds is used up"); await new Promise(r => setTimeout(r, next)); } }; }
+      const next = sent[0] + windowMs - now + 50; if (now + next - t0 > wait) throw new Error(`NVD's rate limit of ${perWindow} requests in 30 seconds is used up`); await new Promise(r => setTimeout(r, next)); } }; }
 
 /** The score NVD's own analysts gave ("Primary"), else the one the CVE's publisher gave ("Secondary"). CVSS v3.1 before v3.0. */
 export function pickScore(metrics: any): CveHit | null {
@@ -46,7 +46,7 @@ export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fr
       const c = cache.get(id); if (c && Date.now() - c.at < opts.fresh) return c.hits;
       try {
         await turn(opts.wait);
-        const r = await fetcher(`${NVD}?cveId=${id}`, { signal: AbortSignal.timeout(opts.timeout ?? 3500), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
+        const r = await fetcher(`${NVD}?cveId=${id}`, { signal: AbortSignal.timeout(opts.timeout ?? 3500), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi", ...(process.env.NVD_API_KEY ? { apiKey: process.env.NVD_API_KEY } : {}) } });
         if (!r.ok) throw new Error(`NVD answered HTTP ${r.status}`);
         const t = await r.text(); let d: any; try { d = JSON.parse(t); } catch { throw new Error("NVD answered with a web page instead of data"); }
         if (typeof d.totalResults !== "number") throw new Error("NVD answered without a result count");
