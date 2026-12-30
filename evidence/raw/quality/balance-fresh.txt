@@ -1,0 +1,22 @@
+ok   HTTP 200 found        5.994025197623098  ETH    ethereum a well-known personal wallet, ETH | 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 holds 5.994025197623098208 ETH on ethereum at block 26739967.
+ok   HTTP 200 found        1352587.321219     USDT   ethereum an exchange hot wallet, USDT | 0x28C6c06298d514Db089934071355E5743bf21d60 holds 1352587.321219 USDT on ethereum at block 26739967.
+ok   HTTP 200 found        9021460.297774     USDC   ethereum a USDC/WETH trading pool, USDC | 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 holds 9021460.297774 USDC on ethereum at block 26739967.
+ok   HTTP 200 found        792326.2967168639  ETH    ethereum the Arbitrum bridge on Ethereum, ETH | 0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a holds 792326.296716863894641255 ETH on ethereum at block 26739967.
+ok   HTTP 200 found        6.575202304997973  WETH   arbitrum a trading vault on Arbitrum, WETH | 0x489ee077994B6658eAfA855C308275EAd8097C4A holds 6.575202304997972271 WETH on arbitrum at block 537913508.
+ok   HTTP 200 found        9019365.836001223  BNB    bnb      an exchange wallet, BNB | 0xF977814e90dA44bFA03b6295A0616a897441aceC holds 9019365.836001222106647456 BNB on bnb at block 142283261.
+ok   HTTP 200 found        11052943.491358    USDC   polygon  a lending pool's USDC on Polygon, token given by contract | 0xA4D94019934D8333Ef880ABFFbF2FDd611C762BD holds 11052943.491358 USDC on polygon at block 99926751.
+ok   HTTP 200 found        21896012.529477    USDC   base     a lending pool's USDC on Base | 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB holds 21896012.529477 USDC on base at block 77026460.
+ok   HTTP 200 clear        0                  ETH    ethereum a newly made address | 0xf85927a3a2D064F0FAa71837786765e295De49EC holds 0 ETH on ethereum at block 26739967. The same check caught 3 of 3 known entries tested the 
+ok   HTTP 200 clear        0                  USDC   base     a newly made address | 0x45796165dd42E80805762D5210492Aa01838babE holds 0 USDC on base at block 77026462. The same check caught 3 of 3 known entries tested the sam
+ok   HTTP 200 clear        0                  USD₮0  arbitrum a newly made address | 0x80780bA695793bF06da8BdEBfEF7677977889E78 holds 0 USD₮0 on arbitrum at block 537913515. The same check caught 3 of 3 known entries tested t
+ok   HTTP 200 clear        0                  WETH   optimism a newly made address | 0x7d99AB6D550eC789684FeFbE56e6519785065C77 holds 0 WETH on optimism at block 161498443. The same check caught 3 of 3 known entries tested th
+ok   HTTP 200 clear        0                  DAI    polygon  a newly made address | 0xe04F2F641D53DA302B5cA4017B12d14cad7e3757 holds 0 DAI on polygon at block 99926752. The same check caught 3 of 3 known entries tested the s
+ok   HTTP 200 clear        0                  USDT   bnb      a newly made address | 0xc53ad602a652446e04D3317Ec42c2c8ae21E9b5C holds 0 USDT on bnb at block 142283268. The same check caught 3 of 3 known entries tested the sam
+ok   HTTP 200 clear        0                  WBTC   ethereum a newly made address | 0x8f1c74D27cEdF4F27f49218e019E9ee8a80B3D27 holds 0 WBTC on ethereum at block 26739967. The same check caught 3 of 3 known entries tested the
+ok   HTTP 200 clear        0                  ETH    arbitrum a newly made address | 0x9999BBd864daA623FB2EC2c9981C076713a7fc5F holds 0 ETH on arbitrum at block 537913521. The same check caught 3 of 3 known entries tested the
+ok   HTTP 200 found        5.994025197623098  ETH    eth      odd: an ENS name and a short chain name | 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 holds 5.994025197623098208 ETH on ethereum at block 26739967.
+ok   HTTP 200 found        200000317.3405914  USDT   BSC      odd: lower case address, chain and token | 0xF977814e90dA44bFA03b6295A0616a897441aceC holds 200000317.340591392117436428 USDT on bnb at block 142283270.
+ok   HTTP 200 cannot_clear null               null   solana   odd: a chain this miner does not read, must not say 0 | solana is not covered. This miner reads ethereum, base, arbitrum, optimism, polygon, bnb.
+ok   HTTP 400 bad_request  undefined          undefined ethereum odd: makes no sense, must answer 400 | not-an-address is not a wallet address (0x and 40 hex characters) or a name such as vitalik.eth
+
+20 of 20 right. Wrong zeros: 0. Slowest reply 836 ms, 95th percentile 582 ms.

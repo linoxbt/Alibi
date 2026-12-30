@@ -152,5 +152,31 @@
     "limits": "none stated",
     "credit": "CISA Known Exploited Vulnerabilities catalog",
     "note": "A work of the US government. Used once, offline, to pick the control CVEs (catalog version 2026.12.29); not read when answering."
+  },
+  {
+    "source": "PublicNode RPC endpoints (Allnodes)",
+    "url": "https://ethereum-rpc.publicnode.com and the base, arbitrum-one, optimism, polygon-bor and bsc endpoints",
+    "used_by": [
+      "alibi-balance"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.publicnode.com/terms",
+    "allows_paid_use": true,
+    "limits": "shared rate limits, HTTP 429 when exceeded",
+    "credit": "PublicNode by Allnodes",
+    "note": "The terms allow automated access by scripts, bots and AI agents for development and production, with no prior authorization. Not allowed: getting around rate limits, and reselling PublicNode access or data without permission. Alibi answers one balance per question; ask PublicNode before charging real money."
+  },
+  {
+    "source": "Base, Arbitrum, Optimism and BNB Chain public RPC endpoints",
+    "url": "https://mainnet.base.org, https://arb1.arbitrum.io/rpc, https://mainnet.optimism.io, https://bsc-dataseed.bnbchain.org",
+    "used_by": [
+      "alibi-balance"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://docs.base.org/specifications/node-operators/run-a-node.md",
+    "allows_paid_use": null,
+    "limits": "rate-limited; BNB Chain states 10,000 requests per 5 minutes per IP",
+    "credit": "each chain's public endpoint",
+    "note": "Run by each chain's team. Their docs say the endpoints are rate-limited and not suitable for production, but do not forbid this use. Used only as a fallback when PublicNode fails."
   }
 ]

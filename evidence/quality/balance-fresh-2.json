@@ -1,0 +1,12 @@
+{
+  "id": "quality/balance-fresh-2",
+  "claim": "With PublicNode first: 20 new balance inputs, 8 held, 8 empty, 4 odd, asked through the route",
+  "command": "env BASE=http://localhost:8787 npx tsx test/fresh-balance.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:55:57.762Z",
+  "ms": 7592,
+  "commit": "cd617a22b07f3f001a0f1bdf6efcc2eca966c207",
+  "dirty": true,
+  "raw": "evidence/raw/quality/balance-fresh-2.txt",
+  "sha256": "e7b6a462df3f075176c291fc7b0989184f0a1261ac51e3181d27000e48a5f62e"
+}
