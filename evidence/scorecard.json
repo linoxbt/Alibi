@@ -201,6 +201,14 @@
       "p95_ms": 395,
       "proof": "evidence/quality/txrisk-fresh-live.json",
       "note": "checks every party against OFAC's 521 crypto addresses; sanctions only, not stolen funds or scams"
+    },
+    "alibi-storm": {
+      "id": null,
+      "state": "built, not registered",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 2266,
+      "proof": "evidence/quality/storm-fresh-live.json",
+      "note": "official alerts are read for the US only; elsewhere the grade comes from MET Norway's forecast and says so"
     }
   },
   "misses": [
