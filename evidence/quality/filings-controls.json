@@ -1,0 +1,12 @@
+{
+  "id": "quality/filings-controls",
+  "claim": "In 5 periods a made-up company has 0 Federal Register documents only after 3 of 3 titles from the same period were found; broken lookups refused",
+  "command": "npx tsx test/run-filings.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:44:44.704Z",
+  "ms": 3350,
+  "commit": "3c359ba596c92026dd7b3437ef7790377632b0c5",
+  "dirty": true,
+  "raw": "evidence/raw/quality/filings-controls.txt",
+  "sha256": "3bf8c872ff3bcf8e5c7df6301966987b6a47d442323d6af4b41b99daaa7364d9"
+}

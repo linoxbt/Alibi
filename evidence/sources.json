@@ -383,5 +383,18 @@
     "limits": "one request per target and per control per question",
     "credit": "none needed",
     "note": "No third-party data. The control sites get one small request each per question; the user agent names the repository."
+  },
+  {
+    "source": "Federal Register API (FederalRegister.gov, Office of the Federal Register and GPO)",
+    "url": "https://www.federalregister.gov/api/v1/documents.json",
+    "used_by": [
+      "alibi-filings"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+    "allows_paid_use": true,
+    "limits": "not stated; one search per question and per control, plus one listing for the controls",
+    "credit": "Federal Register, via FederalRegister.gov",
+    "note": "Works of the US government, not under copyright (17 U.S.C. 105). The API answered without a key from this container on 2026-12-30. The site's web pages ask browsers to pass a bot check, so the developer page's own wording was not read here; the no-key point rests on the live API and on third-party docs. FederalRegister.gov is not the official legal edition (that is the PDF on govinfo.gov). SEC EDGAR, the other planned source, needs a contact in the User-Agent and is not used yet."
   }
 ]
