@@ -1,0 +1,12 @@
+{
+  "id": "quality/hash-fresh-live-2",
+  "claim": "The hosted hash route reads hashes written with a prefix, quotes, 0x or a file name",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-hash-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T16:28:15.624Z",
+  "ms": 2761,
+  "commit": "0efb16539a3ec5084f829218c951c64ad6a874c1",
+  "dirty": true,
+  "raw": "evidence/raw/quality/hash-fresh-live-2.txt",
+  "sha256": "b94577ca8f3309d5a0eb97084dd8609ee8eceb66b053e1a1b37288ee979e0cb6"
+}
