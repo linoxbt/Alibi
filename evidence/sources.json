@@ -344,5 +344,31 @@
     "limits": "static files served by GitHub Pages",
     "credit": "The Block List Project (MIT)",
     "note": "Each file states its last change; on 30 December 2026 that was 6 July 2026. A list older than 30 days still counts when it flags a domain, but its not-listed is not counted towards Safe, and every answer prints the date."
+  },
+  {
+    "source": "GLEIF LEI records API",
+    "url": "https://api.gleif.org/api/v1/lei-records",
+    "used_by": [
+      "alibi-registry"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "allows_paid_use": true,
+    "limits": "not stated; one search per question and control",
+    "credit": "GLEIF, Global Legal Entity Identifier Foundation (CC0)",
+    "note": "The access service is free and the data are CC0. GLEIF holds only entities with an LEI, so a name it does not hold is answered with active unknown, not false."
+  },
+  {
+    "source": "Brønnøysund Register Centre, Enhetsregisteret open data API",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter",
+    "used_by": [
+      "alibi-registry"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html",
+    "allows_paid_use": true,
+    "limits": "not stated",
+    "credit": "Contains data under the Norwegian licence for Open Government data (NLOD) made available by the Brønnøysund Register Centre",
+    "note": "NLOD allows reuse, including commercial, with the credit line. The register holds every Norwegian entity, so a name it does not hold is answered as not registered in Norway."
   }
 ]
