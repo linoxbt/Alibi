@@ -1,0 +1,12 @@
+{
+  "id": "quality/dns-fresh-live",
+  "claim": "20 new DNS inputs against the hosted miner",
+  "command": "npx tsx test/fresh-dns.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T01:32:31.131Z",
+  "ms": 3973,
+  "commit": "d74996f3d2ff917e59b37c31100d8207b2fe47f3",
+  "dirty": false,
+  "raw": "evidence/raw/quality/dns-fresh-live.txt",
+  "sha256": "b5ac936fe9e0c10598109280fd4c4fc020d761406e76ada68ba171f321464a7b"
+}

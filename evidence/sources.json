@@ -126,5 +126,31 @@
     "limits": "none stated on the terms page",
     "credit": "Google Public DNS",
     "note": "Use falls under the Google APIs Terms of Service. Used only when Cloudflare cannot answer."
+  },
+  {
+    "source": "NVD CVE API 2.0",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "used_by": [
+      "alibi-cve"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://nvd.nist.gov/developers/terms-of-use",
+    "allows_paid_use": true,
+    "limits": "5 requests in a rolling 30 seconds without a key, 50 with a free key",
+    "credit": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+    "note": "The terms say the API is meant for services that search, display and retrieve NVD data, and ask services to show the notice above. NIST publications are public domain under Title 17 of the US Code. The notice is in every reply's alibi.source. A key needs an email address, so it is not used yet."
+  },
+  {
+    "source": "CISA Known Exploited Vulnerabilities catalog",
+    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "used_by": [
+      "alibi-cve"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "allows_paid_use": true,
+    "limits": "none stated",
+    "credit": "CISA Known Exploited Vulnerabilities catalog",
+    "note": "A work of the US government. Used once, offline, to pick the control CVEs (catalog version 2026.12.29); not read when answering."
   }
 ]
