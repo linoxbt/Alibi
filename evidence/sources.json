@@ -491,5 +491,16 @@
     "limits": "not stated",
     "credit": "DNS4EU",
     "note": "An EU-backed public resolver that answers names it blocks as malware or phishing with its block page address, 51.15.69.11. No terms of use were found: the site's legal page is a list of court-ordered blocks and a transparency report. To check before any paid use; the human is told. CleanBrowsing, OpenDNS and Control D were tried and left out because their terms limit the free service to personal use or forbid using it for others."
+  },
+  {
+    "source": "EU VIES VAT number check (REST API)",
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+    "used_by": [],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://ec.europa.eu/taxation_customs/vies/#/disclaimer",
+    "allows_paid_use": false,
+    "limits": "concurrent requests are capped per member state; heavy users can have their IP address blocked (FAQ Q15)",
+    "credit": "European Commission, VIES",
+    "note": "Not used. The service's specific disclaimer says: 'Any retransmission of the contents of this site, whether for a commercial purpose or otherwise, as well as any more general use other than as far as is necessary to support the activity of a legitimate user (for example: to draw up their own invoices) is expressly forbidden.' A public miner that passes VIES answers to other people's agents is retransmission, so alibi-vat may not read VIES. Read in a browser on 2026-12-30 from the VIES disclaimer page."
   }
 ]
