@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-cve",
+  "intent": "CVE_LOOKUP_CVSS",
+  "registration_id": "7806",
+  "tx": "0xf09931a2496d6fa003d4b58795a87faf17658173dd5285596f188ad0994c6552",
+  "block": 12441768,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-cve.yaml",
+  "yaml_sha256": "0x2b58d385f2ebb6dd351e12a3733e96d379c864a7a3cd0f3e44ff70caa613b492",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T08:02:26.518Z"
+}

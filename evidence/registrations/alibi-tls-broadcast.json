@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-tls-broadcast",
+  "claim": "alibi-tls registered on Sepolia from the signed transactions",
+  "command": "node scripts/broadcast-signed.mjs alibi-tls evidence/registrations/alibi-tls-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-tls.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T08:01:29.056Z",
+  "ms": 13178,
+  "commit": "0b552744ae0324f9274a28e9cbc7ea352c33ca20",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-tls-broadcast.txt",
+  "sha256": "1929b05a4bbea65bcd8e34306171b0162c7c87e627e7f8f67fc4d5a7b159b5ee"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-url-live-broadcast",
+  "claim": "alibi-url-live registered on Sepolia from the signed transactions",
+  "command": "node scripts/broadcast-signed.mjs alibi-url-live evidence/registrations/alibi-url-live-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-url-live.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T08:01:55.185Z",
+  "ms": 13329,
+  "commit": "0b552744ae0324f9274a28e9cbc7ea352c33ca20",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-url-live-broadcast.txt",
+  "sha256": "a67ce221f532f274c486aaef6a478d892b3c16c24561baf06ca555cf84e07a64"
+}
