@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailQ } from "./miners/mail.js"; import { filingsCheck, periodOf } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailQ } from "./miners/mail.js"; import { filingsCheck, periodOf } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -201,6 +201,29 @@ app.get("/mail", async c => {
   return c.json({ domain, record_type: type, lookup_ok, dns_status: rawAns ? (rawAns.status === 0 ? "NOERROR" : "NXDOMAIN") : null, name_asked: a.name, records: v.hits.map(h => h.record),
     mx: mx, spf: spf?.[0] ?? null, dmarc: dmarc?.[0] ?? null, dmarc_policy: policy, spoofing_protected: dmarc === null || spf === null ? null : !!spf.length && (policy === "quarantine" || policy === "reject"),
     status: v.status, summary, alibi: v.alibi });
+});
+const pk = packagesCheck();
+app.get("/packages", async c => {
+  const raw = z.string().trim().min(1, "target is missing").max(500).parse(c.req.query("target") ?? c.req.query("package"));
+  const no = (summary: string) => c.json({ target: raw, verdict: null, vulnerability_count: null, issues: [], package: null, status: "cannot_clear", summary });
+  const t = parseTarget(raw);
+  if (!t) return no(`This miner reviews published npm and PyPI package versions, such as lodash@4.17.15 or requests==2.19.0. "${raw.slice(0, 80)}" is not one, so it was not reviewed.`);
+  // Which registry holds the name (and the version, if one was given). Both are asked when the input does not say.
+  const ecos: Eco[] = t.eco ? [t.eco] : ["npm", "PyPI"];
+  let regs: (Awaited<ReturnType<typeof registry>> | Error)[];
+  try { regs = await Promise.all(ecos.map(e => registry(e, t.name).catch(err => err as Error))); } catch (e) { return no(`The package registry could not answer: ${(e as Error).message}.`); }
+  const okIdx = ecos.map((_, i) => i).filter(i => regs[i] && !(regs[i] instanceof Error) && (!t.version || !!findVersion(ecos[i], (regs[i] as any).versions, t.version)));
+  if (!okIdx.length) { const err = regs.find(r => r instanceof Error) as Error | undefined; if (err) return no(`The package registry could not answer: ${err.message}.`);
+    const named = ecos.filter((_, i) => regs[i]); return no(named.length ? `${t.name} is on ${named.join(" and ")} but has no version ${t.version}${named.some(e => (regs[ecos.indexOf(e)] as any).latest) ? `; the latest is ${named.map(e => (regs[ecos.indexOf(e)] as any).latest ?? "none").join(" / ")}` : ", and no version at all"}. Nothing was reviewed.`
+      : `No package named ${t.name} is published on ${ecos.join(" or ")}. Check the spelling; OSV would answer a wrong name as if it were clean, so no count is given.`); }
+  const i = okIdx[0], eco = ecos[i], reg = regs[i] as { latest: string; canonical: string }, version = t.version ? findVersion(eco, (regs[i] as any).versions, t.version)! : reg.latest, pkg = { eco, name: t.name, version };
+  const v = await withAlibi(pk, pkg), n = v.hits.length, sev = worst(v.hits);
+  const verdict = v.status === "cannot_clear" ? null : n === 0 ? "Secure" : sev === "CRITICAL" || sev === "HIGH" ? "Insecure" : "Needs changes";
+  const also = okIdx.length > 1 ? ` A package of the same name is also on ${ecos[okIdx[1]]}; name the registry (npm:${t.name} or pypi:${t.name}) to review that one.` : "";
+  const summary = v.status === "cannot_clear" ? v.why : (n ? `${eco} ${reg.canonical} ${version} has ${n} known vulnerabilit${n === 1 ? "y" : "ies"} in OSV${sev ? `, the worst rated ${sev.toLowerCase()}` : ""}: ${v.hits.slice(0, 3).map(h => h.id).join(", ")}${n > 3 ? ", ..." : ""}. The latest version is ${reg.latest}.`
+    : `${eco} ${reg.canonical} ${version} has no known vulnerability in OSV. ${v.why.replace(/^Not found\. /, "")} This covers published advisories only, not a code review.`) + (t.version ? "" : ` No version was given, so the latest (${version}) was reviewed.`) + also;
+  return c.json({ target: raw, verdict, vulnerability_count: v.status === "cannot_clear" ? null : n, issues: v.hits.map(h => h.aliases.find(a => a.startsWith("CVE-")) ? `${h.id} (${h.aliases.find(a => a.startsWith("CVE-"))})` : h.id),
+    package: { ecosystem: eco, name: reg.canonical, version, latest: reg.latest }, worst_severity: sev?.toLowerCase() ?? null, status: v.status, summary, alibi: v.alibi });
 });
 const up = uptimeCheck();
 app.get("/uptime", async c => {

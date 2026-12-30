@@ -1,0 +1,12 @@
+{
+  "id": "quality/packages-controls",
+  "claim": "In npm and PyPI a clean version gets 0 only after 3 of 3 flawed versions were found the same way; broken lookups refused",
+  "command": "npx tsx test/run-packages.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:19:00.024Z",
+  "ms": 1463,
+  "commit": "822aa438768276d12aabedc1065eb10a07b42823",
+  "dirty": true,
+  "raw": "evidence/raw/quality/packages-controls.txt",
+  "sha256": "90ceb60d6133727a2c4887cec888e0af4d554ca0ef68943db59ac20ab5801b2c"
+}

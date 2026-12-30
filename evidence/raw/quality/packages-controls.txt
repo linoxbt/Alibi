@@ -1,0 +1,5 @@
+ok   npm is-odd@3.0.1 clear 3/3 dud_ignored=true 271 ms controls: {"eco":"npm","name":"jquery","version":"3.4.0"} {"eco":"npm","name":"lodash","version":"4.17.15"} {"eco":"npm","name":"ws","version":"7.4.5"}
+ok   npm ms@2.1.3 clear 3/3 dud_ignored=true 180 ms controls: {"eco":"npm","name":"node-fetch","version":"2.6.0"} {"eco":"npm","name":"axios","version":"0.21.0"} {"eco":"npm","name":"jquery","version":"3.4.0"}
+ok   PyPI tomli@2.0.1 clear 3/3 dud_ignored=true 343 ms controls: {"eco":"PyPI","name":"requests","version":"2.19.0"} {"eco":"PyPI","name":"django","version":"2.2"} {"eco":"PyPI","name":"pyyaml","version":"5.3"}
+ok   PyPI click@8.1.7 clear 3/3 dud_ignored=true 378 ms controls: {"eco":"PyPI","name":"django","version":"2.2"} {"eco":"PyPI","name":"pillow","version":"8.0.0"} {"eco":"PyPI","name":"jinja2","version":"2.10"}
+4 of 4 clean versions answered 0 with 3 of 3 controls caught and the harmless control ignored; 4 broken lookups refused
