@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-tx-update",
+  "claim": "Pointed alibi-tx at its fixed YAML with the owner's signed updateMiner transaction",
+  "command": "node scripts/broadcast-signed.mjs alibi-tx evidence/registrations/alibi-tx-signed-3.json https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-tx.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T12:41:35.377Z",
+  "ms": 8996,
+  "commit": "bd58c8a3d0dec68e1e24b9628d8148fd4276fe31",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-tx-update.txt",
+  "sha256": "883ed95c1c34e9f745dbe6c0108d28b92037dbfa79daa6e6170e82109a784116"
+}

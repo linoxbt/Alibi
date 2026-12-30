@@ -2,12 +2,12 @@
   "slug": "alibi-filings",
   "intent": "REGULATORY_FILING_MONITOR_GENERAL",
   "registration_id": "7849",
-  "tx": "0xceb4acc1c6a5fb06694bd23f6cd53ecbdbe8dc1e95633baaa8d2f2cc5a5eff18",
-  "block": 12442577,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-filings.yaml",
-  "yaml_sha256": "0x897fc4910fbd2ce8ec7b860265c70e074916ad6a43501c29c24e2ef5c7916086",
+  "tx": "0xeaca5e703c99ba96e720bdeffa81ea666e2c3d74a25d9e4d8ac65db67afd14b2",
+  "block": 12442957,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/bd58c8a3d0dec68e1e24b9628d8148fd4276fe31/yaml/alibi-filings.yaml",
+  "yaml_sha256": "0xd8755aca52239d90025819e7ba59122c3213272b3175c286516358054330ac98",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-30T11:13:14.945Z"
+  "sent_at": "2026-12-30T12:42:14.831Z"
 }

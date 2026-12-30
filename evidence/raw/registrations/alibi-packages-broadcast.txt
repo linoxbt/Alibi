@@ -1,0 +1,4 @@
+ok   1: nonce 26, registerMiner, signed by 0x4842b371cf0f44f772333a528de5c51d6e947ccd
+ok   the contract accepts the registration, needs about 1705241 gas of 4000000
+sent 1: 0xe1dc51aff2f052a9390414ef4e862cd021d9331c845d674c1f98a6e97e24328b in block 12442959
+miner id 7851. Watch https://devnode.telegraphprotocol.com/api/miners/7851/validation
