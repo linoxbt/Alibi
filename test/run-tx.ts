@@ -5,7 +5,7 @@ const madeUp = () => "0x" + [...crypto.getRandomValues(new Uint8Array(32))].map(
 let bad = 0, cleared = 0;
 for (const chain of Object.keys(CHAINS)) {
   let v: Verdict<TxHit> | null = null, used = "";
-  for (const n of CHAINS[chain].rpc) { used = n; v = await withAlibi(txCheck(chain, n), madeUp()); if (v.status !== "cannot_clear") break; }
+  for (const n of CHAINS[chain].history ?? CHAINS[chain].rpc) { used = n; v = await withAlibi(txCheck(chain, n), madeUp()); if (v.status !== "cannot_clear") break; }
   const ok = v!.status === "clear" && v!.alibi.caught === 3 && v!.alibi.dud_ignored; if (ok) cleared++;
   console.log(`${ok ? "ok  " : "NO  "} ${chain.padEnd(9)} ${used.padEnd(40)} ${v!.alibi.as_of} ${v!.status} ${v!.alibi.caught}/${v!.alibi.planted} dud_ignored=${v!.alibi.dud_ignored} ${v!.alibi.ms} ms${ok ? "" : " | " + v!.why}`);
   const broken = await withAlibi({ ...txCheck(chain, used), lookup: async () => [] }, madeUp());

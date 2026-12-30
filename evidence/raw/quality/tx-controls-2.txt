@@ -1,0 +1,8 @@
+ok   ethereum  https://eth.drpc.org                     block 26742804 clear 3/3 dud_ignored=true 417 ms
+ok   base      https://mainnet.base.org                 block 77197759 clear 3/3 dud_ignored=true 384 ms
+ok   arbitrum  https://arbitrum.drpc.org                block 538035598 clear 3/3 dud_ignored=true 477 ms
+ok   optimism  https://mainnet.optimism.io              block 161515576 clear 3/3 dud_ignored=true 838 ms
+ok   polygon   https://polygon.drpc.org                 block 99949596 clear 3/3 dud_ignored=true 1901 ms
+ok   bnb       https://bsc-dataseed.bnbchain.org        block 142359377 clear 3/3 dud_ignored=true 699 ms
+wrong-chain node: cannot_clear (The source could not be read: the node at https://ethereum-rpc.publicnode.com serves chain 1, not base)
+6 of 6 chains can say not_found right now; the others answer cannot_clear. Every broken lookup and the wrong-chain node were refused.

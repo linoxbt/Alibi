@@ -437,5 +437,18 @@
     "limits": "not stated as a number",
     "credit": "PyPI, the Python Package Index",
     "note": "Read only to confirm a package and version exist before OSV is asked. The terms page was read for licence wording; no clause against reading public metadata was found."
+  },
+  {
+    "source": "dRPC free public nodes",
+    "url": "https://eth.drpc.org, https://polygon.drpc.org, https://arbitrum.drpc.org, https://bsc.drpc.org",
+    "used_by": [
+      "alibi-tx"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://drpc.org/terms-of-use",
+    "allows_paid_use": true,
+    "limits": "free public nodes are rate limited; the rate-limiting page lists paid-plan limits and says free nodes have their own rules (https://drpc.org/docs/howitworks/ratelimiting)",
+    "credit": "dRPC",
+    "note": "Named first for Ethereum and Polygon in the spec's node table. Kept receipts back to 2016 when tested on 2026-12-30, where PublicNode had lost them. The terms of use were found but no clause on reselling answers was read; to check again before paid use."
   }
 ]

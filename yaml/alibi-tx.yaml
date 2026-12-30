@@ -24,7 +24,7 @@ input_schema:
 output_schema:
   type: object
   required:
-    - status
+    - alibi_status
     - summary
     - alibi
   properties:
@@ -33,11 +33,7 @@ output_schema:
       description: The transaction hash looked up
     status:
       type: string
-      enum:
-        - found
-        - clear
-        - cannot_clear
-      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+      description: Transaction status
     from:
       type: string
       description: Sender address
@@ -54,6 +50,13 @@ output_schema:
         - number
         - "null"
       description: Native-token value transferred, in whole units
+    alibi_status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
     summary:
       type: string
       description: One plain sentence a person can act on
@@ -105,7 +108,7 @@ intent_mapping:
       tx_hash:
         path: tx_hash
       status:
-        path: tx_status
+        path: status
       from:
         path: from
       to:
