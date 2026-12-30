@@ -23,10 +23,11 @@ export function pickScore(metrics: any): CveHit | null {
   return null;
 }
 
-export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fresh: number; timeout?: number } = { wait: 6000, fresh: 6 * 3600_000 }): Check<string, CveHit> & { info: Map<string, CveInfo> } {
+export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fresh: number; timeout?: number } = { wait: 2000, fresh: 6 * 3600_000 }): Check<string, CveHit> & { info: Map<string, CveInfo> } {
   const turn = pacer(), cache = new Map<string, { hits: CveHit[]; at: number }>(), info = new Map<string, CveInfo>();
   async function cveOrg(id: string): Promise<CveHit[]> {
-    const r = await fetcher(`https://cveawg.mitre.org/api/cve/${id}`, { signal: AbortSignal.timeout(3000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
+    // At most 2 s waiting for a turn, 3.5 s for NVD and 2 s for CVE.org: a reply takes at most 7.5 seconds.
+    const r = await fetcher(`https://cveawg.mitre.org/api/cve/${id}`, { signal: AbortSignal.timeout(2000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
     if (r.status === 404) { info.set(id, { exists: false, nvd_status: null, at: Date.now() }); cache.set(id, { hits: [], at: Date.now() - opts.fresh + 15 * 60_000 }); return []; }
     if (!r.ok) throw new Error(`CVE.org answered HTTP ${r.status}`);
     const d: any = await r.json(); if (!d?.cveMetadata) throw new Error("CVE.org answered without a record");
@@ -45,7 +46,7 @@ export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fr
       const c = cache.get(id); if (c && Date.now() - c.at < opts.fresh) return c.hits;
       try {
         await turn(opts.wait);
-        const r = await fetcher(`${NVD}?cveId=${id}`, { signal: AbortSignal.timeout(opts.timeout ?? 5000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
+        const r = await fetcher(`${NVD}?cveId=${id}`, { signal: AbortSignal.timeout(opts.timeout ?? 3500), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
         if (!r.ok) throw new Error(`NVD answered HTTP ${r.status}`);
         const t = await r.text(); let d: any; try { d = JSON.parse(t); } catch { throw new Error("NVD answered with a web page instead of data"); }
         if (typeof d.totalResults !== "number") throw new Error("NVD answered without a result count");
