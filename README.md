@@ -1,12 +1,12 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 6 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
+**Every "clear" needs an alibi.** 10 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
 
 ## Score
 
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
-| Miners past the network's entry test | 6 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
+| Miners past the network's entry test | 10 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
@@ -22,25 +22,25 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Alibi CVE Score | `CVE_LOOKUP_CVSS` | 7806 | approved | 0 of 20 new inputs | not measured | 3836 | [proof](evidence/registrations/alibi-cve-approved.json) |
 | Alibi TLS Certificate | `SSL_VERIFICATION_CERT` | 7802 | approved | 0 of 20 new inputs | not measured | 615 | [proof](evidence/registrations/alibi-tls-approved.json) |
-| Alibi Live URL Check | `URL_SCAN_VERDICT` | 7804 | queued | 0 of 20 new inputs | not measured | 1016 | [proof](evidence/registrations/alibi-url-live.json) |
-| Alibi Threat Indicator | `THREAT_INTELLIGENCE_INDICATOR` | 7803 | queued | 0 of 20 new inputs | not measured | 229 | [proof](evidence/registrations/alibi-indicator.json) |
+| Alibi Live URL Check | `URL_SCAN_VERDICT` | 7804 | approved | 0 of 20 new inputs | not measured | 1016 | [proof](evidence/registrations/alibi-url-live-approved.json) |
+| Alibi Threat Indicator | `THREAT_INTELLIGENCE_INDICATOR` | 7803 | approved | 0 of 20 new inputs | not measured | 229 | [proof](evidence/registrations/alibi-indicator-approved.json) |
 | Alibi DNS Record | `DNS_RECORD_LOOKUP_GENERAL` | 7807 | approved | 0 of 20 new inputs | not measured | 750 | [proof](evidence/registrations/alibi-dns-approved.json) |
 | Alibi Sanctions Screen | `SANCTIONS_SCREENING_MATCH_GENERAL` | 7579 | approved | 0 of 40 new inputs | 0 of 7,940 ordinary companies | 153 | [proof](evidence/registrations/alibi-sanctions-approved.json) |
 | Alibi Paper Finder | `ACADEMIC_SEARCH_GENERAL` | 7805 | approved | 0 of 20 new inputs | not measured | 4687 | [proof](evidence/registrations/alibi-papers-approved.json) |
 | Alibi Wallet Balance | `WALLET_BALANCE_CHECK_GENERAL` | 7801 | approved | 0 of 20 new inputs | not measured | 563 | [proof](evidence/registrations/alibi-balance-approved.json) |
-| Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | 7849 | approved | 0 of 20 new inputs | not measured | 1170 | [proof](evidence/registrations/alibi-filings-approved.json) |
+| Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 7847 | approved | 0 of 20 new inputs | not measured | 2637 | [proof](evidence/registrations/alibi-registry-approved.json) |
+| Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | rejected | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-rejection-2.json) |
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Blocklist Count | `URL_SAFE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi File Hash | `MALWARE_DETECTION_HASH` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-2.json) |
+| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | queued | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash.json) |
+| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | not tested | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-not-queued.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | queued | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Package Review | `SECURITY_REVIEW_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | queued | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages.json) |
 
 ## Points lost
 
@@ -62,7 +62,16 @@
 - alibi-indicator does not check file hashes or threat actor names; it answers cannot_clear for both.
 - alibi-balance reads Ethereum and Polygon through one public node each. If that node is down the answer is cannot_clear.
 - alibi-cve uses NVD without an API key, so NVD allows few calls. When NVD does not answer and CVE.org has no score, the answer is cannot_clear.
-- 15 of the 22 planned miners are not built yet.
+- alibi-tx was rejected twice: 0 of 4 graded answers, then 1 of 4 after the reply's status field was changed to carry the transaction's own status. 3 were needed. Proof: evidence/registrations/alibi-tx-rejection-2.json.
+- alibi-blocklists was rejected twice, 1 of 5 graded answers both times, 3 needed. Adding Quad9 and IP checks between the two tries did not change the score. Proof: evidence/registrations/alibi-blocklists-rejection-2.json.
+- alibi-filings was rejected once: it answered 400 to periods it could not read. It now answers for the last 12 months and says so, and passed 2 of 3 graded answers on its second file. Proof: evidence/registrations/alibi-filings-approved.json.
+- The first rejections of alibi-tx, alibi-blocklists and alibi-filings on 30 December were read from the network but not saved with the recorder. The network has since replaced them with the second results, so no proof file exists for them.
+- The Phishing.Database download failed on the hosted miner from 10:36 UTC on 30 December. alibi-blocklists then got 2 of 20 right on its live run. A copy of the list from 11:42 UTC is now loaded when the download fails, and the next live run got 20 of 20. Proof: evidence/quality/blocklists-fresh-live-2.json and blocklists-fresh-live-3.json.
+- alibi-uptime was registered as miner 7848 but never tested: the network shows its intent as not_queued. Proof: evidence/registrations/alibi-uptime-not-queued.json.
+- alibi-uptime got 19 of 20 right on its live run. Proof: evidence/quality/uptime-fresh-live.json.
+- alibi-triage is built but not registered. It needs an NVD API key set on the hosted service, which the human has not added yet.
+- alibi-packages answers cannot_clear for code snippets and web addresses. It reviews published npm and PyPI versions only.
+- 5 of the 22 planned miners are not built yet.
 
 ## Check the score yourself
 

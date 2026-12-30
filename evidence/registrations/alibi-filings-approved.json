@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-filings-approved",
+  "claim": "The network approved miner 7849 on its fixed file: passed 2 of 3 graded questions, 2 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7849/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T14:38:31.603Z",
+  "ms": 597,
+  "commit": "c9bdc9cf2fbf7a5172432677123912620565bcd4",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-filings-approved.txt",
+  "sha256": "b031820fd8d622e6b40183220c05877201430aaa466d2989f4721ee8d15524fa"
+}

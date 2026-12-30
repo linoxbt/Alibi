@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-tx-rejection-2",
+  "claim": "The network rejected miner 7844 a second time: 1 of 4 graded answers scored at least halfway, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7844/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T14:38:32.237Z",
+  "ms": 628,
+  "commit": "c9bdc9cf2fbf7a5172432677123912620565bcd4",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-tx-rejection-2.txt",
+  "sha256": "5bf42e348751d2c4944504b194131d032b9446bee958fe650df45361e21e62c3"
+}

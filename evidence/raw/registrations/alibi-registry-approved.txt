@@ -1,0 +1,1 @@
+{"registration_id":7847,"slug":"alibi-registry","activation_status":"active","mode":"enforce","intents":[{"intent_id":"CORPORATE_REGISTRY_LOOKUP_GENERAL","state":"approved","basis":"graded","asked":4,"answered":4,"graded":4,"passed":4,"reason":"passed 4 of 4 graded questions; needed 3","decided_at":"2026-12-30T11:15:45Z","attempts":1,"routable":true}]}

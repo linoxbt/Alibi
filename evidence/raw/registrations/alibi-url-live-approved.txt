@@ -1,0 +1,1 @@
+{"registration_id":7804,"slug":"alibi-url-live","activation_status":"pending","mode":"enforce","intents":[{"intent_id":"URL_SCAN_VERDICT","state":"approved","basis":"liveness_only","asked":3,"answered":3,"graded":3,"passed":3,"reason":"passed 3 of 3 graded questions; needed 2","decided_at":"2026-12-30T13:18:29Z","attempts":1,"routable":false}]}
