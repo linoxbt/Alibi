@@ -1,0 +1,12 @@
+{
+  "id": "quality/storm-fresh-local",
+  "claim": "Grades 20 new places on a local server: counties under NWS storm alerts, quiet US cities, places outside the US, odd inputs",
+  "command": "npx tsx test/fresh-storm.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:29:37.112Z",
+  "ms": 30619,
+  "commit": "e474e700a6897dbd7eaabe918e418ed4594732bb",
+  "dirty": true,
+  "raw": "evidence/raw/quality/storm-fresh-local.txt",
+  "sha256": "9217e9c51e50404b107204cfd63ae6cfb5a3fb5c6df54500e5003906140c7d40"
+}

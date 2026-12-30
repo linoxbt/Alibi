@@ -1,0 +1,14 @@
+ok   Topeka KS      KSZ039,KSC177 clear 3/3 dud_ignored=true controls ["FLC079","FLZ999"] ["CAZ055","CAC999"] ["CAC079","CAZ999"] 784 ms
+ok   Boise ID       IDZ014,IDC001 clear 3/3 dud_ignored=true controls ["NVZ037","NVC999"] ["FLC073","FLZ999"] ["CAZ111","CAC999"] 459 ms
+ok   Phoenix AZ     AZZ543,AZC013 found 3/3 dud_ignored=true controls ["NVZ018","NVC999"] ["WAZ312","WAC999"] ["CAZ505","CAC999"] 380 ms
+ok   Nashville TN   TNZ027,TNC037 clear 3/3 dud_ignored=true controls ["NVZ037","NVC999"] ["NMC039","NMZ999"] ["MTZ006","MTC999"] 518 ms
+ok   Oslo           forecast found 25 steps 3/3 dud_ignored=true 410 ms
+ok   Lagos          forecast found 25 steps 3/3 dud_ignored=true 392 ms
+ok   Sydney         forecast found 25 steps 3/3 dud_ignored=true 394 ms
+ok   Lima           forecast found 25 steps 3/3 dud_ignored=true 397 ms
+ok   broken (503): cannot_clear
+ok   broken (503): cannot_clear
+ok   broken (throw): cannot_clear
+ok   broken (throw): cannot_clear
+
+8 of 8 live checks passed with 3 of 3 controls caught and the harmless control ignored; 4 of 4 broken lookups refused

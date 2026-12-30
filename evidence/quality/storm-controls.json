@@ -1,0 +1,12 @@
+{
+  "id": "quality/storm-controls",
+  "claim": "Clears quiet US zones only with 3 of 3 alerted zones caught, reads forecasts elsewhere with 3 of 3 nearby points answering, and refuses broken services",
+  "command": "npx tsx test/run-storm.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:29:32.724Z",
+  "ms": 4348,
+  "commit": "e474e700a6897dbd7eaabe918e418ed4594732bb",
+  "dirty": true,
+  "raw": "evidence/raw/quality/storm-controls.txt",
+  "sha256": "c4d4f9989b461f42b785db21f98a878ff355a9e9eaf290f85d968f7ffeeb55fd"
+}
