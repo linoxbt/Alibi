@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js";
+import { withAlibi } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { txCheck } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -89,6 +89,22 @@ app.get("/tls", async c => {
     : v.why;
   return c.json({ certificate_valid: valid, host: key, status: v.status, summary, problems: v.status === "cannot_clear" ? null : v.hits,
     issuer: i?.issuer ?? null, subject: i?.subject ?? null, valid_from: i?.valid_from ?? null, valid_to: i?.valid_to ?? null, days_left: i?.days_left ?? null, alibi: v.alibi });
+});
+// Threat lists: read at boot and every 6 hours. A failed download keeps the last good copy.
+if (process.env.NODE_ENV !== "test") { const go = () => refreshThreat().then(bad => bad.length && console.log("threat lists kept:", bad.join("; "))); go(); setInterval(go, 6 * 3600_000); }
+const ind = { ip: indicatorCheck("ip"), domain: indicatorCheck("domain"), cve: indicatorCheck("cve") };
+app.get("/indicator", async c => {
+  const raw = z.string().trim().min(1, "indicator is missing").max(300).parse(c.req.query("indicator") ?? c.req.query("ioc") ?? c.req.query("q")), k = kindOf(raw);
+  if (!k) throw new Error(`${raw} is not an IP address, domain, file hash, CVE or actor name`);
+  const none = (why: string) => c.json({ malicious: null, indicator: raw, kind: k.kind, status: "cannot_clear", summary: why, listings: null });
+  if (k.kind === "hash") return none(`File hashes are not checked by this miner yet, so ${raw} is neither cleared nor flagged.`);
+  if (k.kind === "actor") return none(`Threat actor names are not checked by this miner, so "${raw}" is neither cleared nor flagged.`);
+  if (k.kind === "ip" && k.value.includes(":")) return none(`The lists this miner reads hold IPv4 addresses only, so ${raw} is neither cleared nor flagged.`);
+  const v = await withAlibi(ind[k.kind as "ip" | "domain" | "cve"], k.value), tor = k.kind === "ip" && THREAT.tor.has(k.value);
+  const summary = v.status === "found" ? `${k.value} is flagged: ${v.hits.map(h => `${h.source}, ${h.detail}`).join("; ")}.`
+    : v.status === "clear" ? `${k.value} is on none of the lists checked${tor ? " for abuse, though it is a Tor exit node" : ""}. ${v.why}` : v.why;
+  return c.json({ malicious: v.status === "found" ? true : v.status === "clear" ? false : null, indicator: raw, kind: k.kind, status: v.status, summary,
+    listings: v.status === "cannot_clear" ? null : v.hits, tor_exit: k.kind === "ip" ? tor : undefined, alibi: v.alibi });
 });
 const NODES: Record<string, string[]> = { ethereum: ["https://eth.drpc.org", "https://cloudflare-eth.com"], base: ["https://mainnet.base.org"] };
 app.get("/tx", async c => {
