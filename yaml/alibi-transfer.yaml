@@ -1,0 +1,91 @@
+version: "1"
+kind: miner
+slug: alibi-transfer
+protocol: generic
+name: Alibi Transfer Proof
+description: 'Verifies that a claimed token transfer happened: right token, amount, sender and recipient. Every "not found" is tested against known entries at the same moment. Sources: The RPC nodes in section 6 of the spec.'
+base_url: https://alibi-sanctions-production.up.railway.app
+docs:
+  repository: https://github.com/linoxbt/Alibi
+auth:
+  type: none
+input_schema:
+  type: object
+  required:
+    - tx_hash
+    - chain
+  properties:
+    tx_hash:
+      type: string
+      description: Transaction hash.
+    chain:
+      type: string
+      description: Chain name.
+    to:
+      type: string
+      description: Claimed recipient.
+    amount:
+      type: string
+      description: Claimed amount in whole tokens.
+output_schema:
+  type: object
+  required:
+    - status
+    - summary
+    - alibi
+  properties:
+    status:
+      type: string
+      enum:
+        - found
+        - clear
+        - cannot_clear
+      description: found, clear, or cannot_clear when the check could not prove it would have found a known entry
+    summary:
+      type: string
+      description: One plain sentence a person can act on
+    alibi:
+      type: object
+      description: Source, source date, controls planted and caught, harmless control ignored, seed and time taken
+rate_limit_per_sec: 5
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: summary
+endpoints:
+  - path: /transfer
+    external_path: /transfer
+    method: GET
+    description: "Verifies that a claimed token transfer happened: right token, amount, sender and recipient."
+    intents:
+      - CRYPTO_TRANSFER_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: tx_hash
+            type: string
+            intents:
+              - "*"
+            description: Transaction hash.
+          - name: chain
+            type: string
+            intents:
+              - "*"
+            description: Chain name.
+        optional:
+          - name: to
+            type: string
+            intents:
+              - "*"
+            description: Claimed recipient.
+          - name: amount
+            type: string
+            intents:
+              - "*"
+            description: Claimed amount in whole tokens.
+semantics:
+  signal_mapping:
+    label_field: status
+    reason_field: summary
+  supported_intents:
+    - CRYPTO_TRANSFER_VERIFY_GENERAL

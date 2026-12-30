@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-live",
+  "claim": "Checks 20 new transfer claims on the hosted miner: 8 true, 8 false, 4 odd",
+  "command": "npx tsx test/fresh-transfer.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T21:49:40.947Z",
+  "ms": 34795,
+  "commit": "7042ff693ea65c7136eab1283cf2650940f0592f",
+  "dirty": false,
+  "raw": "evidence/raw/quality/transfer-fresh-live.txt",
+  "sha256": "fbef3d52bec5c81c9a31dbd5ce2a8462961b217bf0b7184b61ceb824e11b4114"
+}
