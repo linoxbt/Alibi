@@ -28,8 +28,8 @@ app.get("/dns", async c => {
   return c.json({ name, record_type: type, has_record: v.status === "cannot_clear" ? null : v.status === "found", records: v.hits, status: v.status, summary, alibi: v.alibi });
 });
 const cve = cveCheck();
-// Fill the cache with the controls slowly after boot, one NVD call every 7 seconds, through the same lookup as every question. Again every 5 hours.
-const warm = async () => { for (const id of Object.entries(POOL).flatMap(([y, ids]) => [...ids, `CVE-${y}-9999991`])) { await cve.lookup(id).catch(() => {}); await new Promise(r => setTimeout(r, 7000)); } };
+// Fill the cache with the controls slowly after boot, one NVD call every 15 seconds, so at most 2 of the 5 calls NVD allows in 30 seconds go to it, through the same lookup as every question. Again every 5 hours.
+const warm = async () => { for (const id of Object.entries(POOL).flatMap(([y, ids]) => [...ids, `CVE-${y}-9999991`])) { await cve.lookup(id).catch(() => {}); await new Promise(r => setTimeout(r, 15000)); } };
 if (process.env.NODE_ENV !== "test") { setTimeout(warm, 5000); setInterval(warm, 5 * 3600_000); }
 app.get("/cve", async c => {
   const raw = z.string().trim().min(1, "cve_id is missing").max(100).parse(c.req.query("cve_id") ?? c.req.query("cve") ?? c.req.query("id")), id = cveId(raw);
