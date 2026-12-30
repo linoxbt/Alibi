@@ -3,7 +3,7 @@ kind: miner
 slug: alibi-blocklists
 protocol: generic
 name: Alibi Blocklist Count
-description: "Counts how many independent blocklists flag a URL's domain, and names each list with its date. Every \"not found\" is tested against known entries at the same moment. Sources: Phishing.Database; Block List Project; Cloudflare security DNS."
+description: "Counts how many independent blocklists flag a URL's domain, or for an IP host how many lists in IPsum hold it, and names each list with its date. Every \"not found\" is tested against known entries at the same moment. Sources: Phishing.Database; Block List Project; Cloudflare security DNS; Quad9; IPsum and the Tor exit list for IP hosts."
 base_url: https://alibi-sanctions-production.up.railway.app
 docs:
   repository: https://github.com/linoxbt/Alibi
@@ -57,7 +57,7 @@ endpoints:
   - path: /blocklists
     external_path: /blocklists
     method: GET
-    description: Counts how many independent blocklists flag a URL's domain, and names each list with its date.
+    description: Counts how many independent blocklists flag a URL's domain, or for an IP host how many lists in IPsum hold it, and names each list with its date.
     intents:
       - URL_SAFE_GENERAL
     params:

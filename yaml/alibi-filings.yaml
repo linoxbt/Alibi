@@ -3,7 +3,7 @@ kind: miner
 slug: alibi-filings
 protocol: generic
 name: Alibi Filing Monitor
-description: 'Counts and lists US regulatory filings that match a company, product or concern in a period. Every "not found" is tested against known entries at the same moment. Sources: SEC EDGAR full-text search; Federal Register API.'
+description: 'Counts and lists Federal Register documents that name a company, product or concern in a period. A period it cannot read is answered for the last 12 months, and the answer says so. Every "not found" is tested against known entries at the same moment. Sources: Federal Register API.'
 base_url: https://alibi-sanctions-production.up.railway.app
 docs:
   repository: https://github.com/linoxbt/Alibi
@@ -64,7 +64,7 @@ endpoints:
   - path: /filings
     external_path: /filings
     method: GET
-    description: Counts and lists US regulatory filings that match a company, product or concern in a period.
+    description: Counts and lists Federal Register documents that name a company, product or concern in a period. A period it cannot read is answered for the last 12 months, and the answer says so.
     intents:
       - REGULATORY_FILING_MONITOR_GENERAL
     params:

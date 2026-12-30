@@ -268,7 +268,7 @@
    "asset-management",
    "business-commerce"
   ],
-  "does": "Counts and lists US regulatory filings that match a company, product or concern in a period.",
+  "does": "Counts and lists Federal Register documents that name a company, product or concern in a period. A period it cannot read is answered for the last 12 months, and the answer says so.",
   "params": [
    {
     "name": "entity",
@@ -289,7 +289,7 @@
    "filings": "filings",
    "urls": "urls"
   },
-  "sources": "SEC EDGAR full-text search; Federal Register API",
+  "sources": "Federal Register API",
   "plants": "3 companies that filed in the same period",
   "dud": "A made-up company name",
   "trap": "Resolve the company to its SEC number first, or text hits inflate the count. SEC allows 10 calls per second and wants a contact in the User-Agent."
@@ -413,7 +413,7 @@
    "consumer-platform",
    "consumer-automation"
   ],
-  "does": "Counts how many independent blocklists flag a URL's domain, and names each list with its date.",
+  "does": "Counts how many independent blocklists flag a URL's domain, or for an IP host how many lists in IPsum hold it, and names each list with its date.",
   "params": [
    {
     "name": "url",
@@ -428,7 +428,7 @@
    "detections": "detections",
    "summary": "summary"
   },
-  "sources": "Phishing.Database; Block List Project; Cloudflare security DNS",
+  "sources": "Phishing.Database; Block List Project; Cloudflare security DNS; Quad9; IPsum and the Tor exit list for IP hosts",
   "plants": "One domain taken from each list",
   "dud": "example.com",
   "trap": "Block List Project's phishing list was last changed in July 2026. Print each list's date, and never count a stale list as clean."
