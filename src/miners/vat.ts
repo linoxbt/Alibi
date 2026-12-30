@@ -29,6 +29,23 @@ export const countryOf = (raw: string) => raw.trim().toUpperCase().replace(/^(VA
 const get = async (u: string, ms = 3500) => { const r = await fetch(u, { headers: { accept: "application/json", "user-agent": process.env.CONTACT_UA ?? "Alibi" }, signal: AbortSignal.timeout(ms) });
   if (r.status === 404 || r.status === 410) return null; if (!r.ok) throw new Error(`${new URL(u).host} answered HTTP ${r.status}`); return r.json() as Promise<any>; };
 const PRH = "https://avoindata.prh.fi/opendata-ytj-api/v3/companies";
+/** PRH answers HTTP 429 to bursts, and sends cache-control max-age=3600 on its records. So each record is kept as long as PRH says,
+ *  calls are spaced 200 ms apart, and a 429 is retried once after 1.5 s. */
+const prhCache = new Map<string, { at: number; ttl: number; data: any }>();
+let prhNext = 0;
+export async function prhGet(id: string): Promise<any> {
+  const c = prhCache.get(id); if (c && Date.now() - c.at < c.ttl) return c.data;
+  for (let attempt = 0; ; attempt++) {
+    const wait = Math.max(0, prhNext - Date.now()); prhNext = Math.max(prhNext, Date.now()) + 200; if (wait) await new Promise(r => setTimeout(r, wait));
+    const r = await fetch(`${PRH}?businessId=${id}`, { headers: { accept: "application/json", "user-agent": process.env.CONTACT_UA ?? "Alibi" }, signal: AbortSignal.timeout(3500) });
+    if (r.status === 429 && attempt === 0) { await new Promise(res => setTimeout(res, 1500)); continue; }
+    if (!r.ok) throw new Error(`avoindata.prh.fi answered HTTP ${r.status}`);
+    const data = await r.json(), age = Number(r.headers.get("cache-control")?.match(/max-age=(\d+)/)?.[1] ?? 0);
+    if (!data || !Array.isArray(data.companies)) throw new Error("avoindata.prh.fi answered without a company list");
+    if (age > 0) prhCache.set(id, { at: Date.now(), ttl: Math.min(age, 3600) * 1000, data });
+    return data;
+  }
+}
 const BRREG = "https://data.brreg.no/enhetsregisteret/api/enheter";
 
 function prhHit(c: any): VatHit {
@@ -81,7 +98,7 @@ export function vatCheck(country: "FI" | "NO") {
       const p = parseVat(raw); if (!p || p.country !== country) throw new Error(`${raw} is not a ${country} VAT number`);
       if (!p.check_ok) return [];
       let h: VatHit | null = null;
-      if (country === "FI") { const d = await get(`${PRH}?businessId=${p.id}`); if (!d || !Array.isArray(d.companies)) throw new Error("avoindata.prh.fi answered without a company list"); h = d.companies[0] ? prhHit(d.companies[0]) : null; }
+      if (country === "FI") { const d = await prhGet(p.id); h = d.companies[0] ? prhHit(d.companies[0]) : null; }
       else { const d = await get(`${BRREG}/${p.id}`); h = d ? brregHit(d) : null; }
       if (h) seen.set(p.id, h);
       return h && h.vat_registered && h.active ? [h] : [];
