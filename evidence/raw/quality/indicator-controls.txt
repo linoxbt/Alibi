@@ -1,0 +1,9 @@
+lists: IPsum 155676, Tor 1347, Phishing.Database 393374, CISA KEV 1874
+ok   ip     8.8.4.4        clear 3/3 controls 45.156.129.177, 66.132.195.64, 45.156.129.110
+ok   ip     1.0.0.1        clear 3/3 controls 165.154.6.224, 185.226.197.9, 40.124.113.236
+ok   domain mozilla.org    clear 3/3 controls 4ep57.app.link, 151dab420864259635697e632e7f1cdf-dot-dbenitonline.ey.r.appspot.com, phishing.testcategory.com
+ok   domain python.org     clear 3/3 controls 310056283395515580.weebly.com, 0vnwpqr1nx1zmw.liusanjie.cc, malware.testcategory.com
+ok   cve    CVE-2020-0001  clear 3/3 controls CVE-2020-3950, CVE-2020-11652, CVE-2020-8644
+ok   cve    CVE-2016-0001  clear 3/3 controls CVE-2020-1040, CVE-2021-28664, CVE-2020-0601
+empty IPsum: cannot_clear; resolver that blocks nothing: cannot_clear
+all harmless entries clear with 3 of 3 controls caught; empty list and blind resolver refused

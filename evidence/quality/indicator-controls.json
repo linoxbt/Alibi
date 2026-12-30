@@ -1,0 +1,12 @@
+{
+  "id": "quality/indicator-controls",
+  "claim": "With the real lists loaded, harmless indicators of each kind are clear only with 3 of 3 controls caught; an empty list and a blind resolver are refused",
+  "command": "npx tsx test/run-indicator.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:34:05.070Z",
+  "ms": 2300,
+  "commit": "8b59fe6d50b5ff9cc93a5f11269c2dbff5986ebf",
+  "dirty": true,
+  "raw": "evidence/raw/quality/indicator-controls.txt",
+  "sha256": "3ea2d9b36616f2db67834f2738b6f4b5a01fbaff32d12876ea064733e5fd431e"
+}

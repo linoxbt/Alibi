@@ -144,14 +144,15 @@
     "source": "CISA Known Exploited Vulnerabilities catalog",
     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "used_by": [
-      "alibi-cve"
+      "alibi-cve",
+      "alibi-indicator"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     "allows_paid_use": true,
     "limits": "none stated",
     "credit": "CISA Known Exploited Vulnerabilities catalog",
-    "note": "A work of the US government. Used once, offline, to pick the control CVEs (catalog version 2026.12.29); not read when answering."
+    "note": "A work of the US government. Used once, offline, to pick the control CVEs (catalog version 2026.12.29); not read when answering. Also read every 6 hours by alibi-indicator: a CVE on it counts as flagged."
   },
   {
     "source": "PublicNode RPC endpoints (Allnodes)",
@@ -230,5 +231,57 @@
     "limits": "none stated; 3 handshakes to them per question",
     "credit": "test sites of Amazon Trust Services and SSL.com",
     "note": "Section 2.2 of the CA/Browser Forum Baseline Requirements: 'The CA SHALL host test Web pages that allow Application Software Suppliers to test their software with Subscriber Certificates that chain up to each publicly trusted Root Certificate', valid, revoked and expired. No separate terms of use were found. Only a handshake is opened; nothing is copied. badssl.com was tried first and dropped: its README says it 'is meant for manual testing of security UI in web clients', and Railway's connections to it were reset (ECONNRESET) on 30 December."
+  },
+  {
+    "source": "IPsum",
+    "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
+    "used_by": [
+      "alibi-indicator"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://raw.githubusercontent.com/stamparm/ipsum/master/LICENSE",
+    "allows_paid_use": true,
+    "limits": "one download every 6 hours",
+    "credit": "IPsum by Miroslav Stampar",
+    "note": "Released into the public domain (the Unlicense): 'Anyone is free to copy, modify, publish, use, compile, sell, or distribute'. An address counts as flagged when it is on 2 or more of the blocklists IPsum combines."
+  },
+  {
+    "source": "Tor Project exit list",
+    "url": "https://check.torproject.org/torbulkexitlist",
+    "used_by": [
+      "alibi-indicator"
+    ],
+    "terms_checked": null,
+    "terms_url": "https://check.torproject.org/torbulkexitlist",
+    "allows_paid_use": null,
+    "limits": "one download every 6 hours",
+    "credit": "The Tor Project",
+    "note": "Terms not found. Used only to say that an address is a Tor exit node; it never decides whether an indicator is flagged."
+  },
+  {
+    "source": "Phishing.Database active domains",
+    "url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
+    "used_by": [
+      "alibi-indicator"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/LICENSE",
+    "allows_paid_use": true,
+    "limits": "one download every 6 hours",
+    "credit": "Phishing.Database by Mitchell Krog, Nissar Chababy and contributors (MIT License)",
+    "note": "MIT License. 393,374 domains on 30 December 2026."
+  },
+  {
+    "source": "Cloudflare security DNS (1.1.1.2)",
+    "url": "https://security.cloudflare-dns.com/dns-query",
+    "used_by": [
+      "alibi-indicator"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://developers.cloudflare.com/1.1.1.1/terms-of-use/",
+    "allows_paid_use": true,
+    "limits": "none stated",
+    "credit": "Cloudflare 1.1.1.1 for Families",
+    "note": "The same free public resolver service, and the same terms, as the DNS miner's Cloudflare entry; this address answers 0.0.0.0 for malware and phishing names. Its test names malware.testcategory.com and phishing.testcategory.com are blocked and serve as controls."
   }
 ]
