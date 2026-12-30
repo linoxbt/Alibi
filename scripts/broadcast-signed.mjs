@@ -31,6 +31,9 @@ for (const [i, { r, t }] of txs.entries()) {
     // A call has no gas limit, so it can pass while the signed transaction would run out. Compare with an estimate.
     const need = await pub.estimateGas({ account: me, to: t.to, data: t.data }); if (t.gas < need * 11n / 10n) stop(`the registration allows ${t.gas} gas and needs about ${need}`);
     console.log(`ok   the contract accepts the registration, needs about ${need} gas of ${t.gas}`); }
+  else { // An approval or mint can run out of gas too: compare every transaction's limit with an estimate before sending it.
+    const need = await pub.estimateGas({ account: me, to: t.to, data: t.data }); if (t.gas < need * 11n / 10n) stop(`transaction ${i + 1} allows ${t.gas} gas and needs about ${need}`);
+    console.log(`ok   transaction ${i + 1} needs about ${need} gas of ${t.gas}`); }
   tx = await pub.sendRawTransaction({ serializedTransaction: r }); rc = await pub.waitForTransactionReceipt({ hash: tx, confirmations: 1, timeout: 300_000 });
   console.log(`${rc.status === "success" ? "sent" : "FAILED"} ${i + 1}: ${tx} in block ${rc.blockNumber}`); if (rc.status !== "success") stop(`transaction ${i + 1} reverted`);
 }

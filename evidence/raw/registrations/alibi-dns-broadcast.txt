@@ -1,0 +1,4 @@
+ok   1: nonce 6, approve, signed by 0x4842b371cf0f44f772333a528de5c51d6e947ccd
+ok   2: nonce 7, registerMiner, signed by 0x4842b371cf0f44f772333a528de5c51d6e947ccd
+FAILED 1: 0xe8eb273bb98c5fed81e06e43e6a5cbc63cf5dee914923c1dcc52d805dd3033eb in block 12441691
+STOP transaction 1 reverted
