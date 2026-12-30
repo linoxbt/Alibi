@@ -1,0 +1,12 @@
+{
+  "id": "quality/filings-fresh-live",
+  "claim": "20 new inputs asked of the hosted filings route",
+  "command": "npx tsx test/fresh-filings.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:47:44.967Z",
+  "ms": 21215,
+  "commit": "a90f655f7061b2ef5f51cee2e5a9483869adeac8",
+  "dirty": true,
+  "raw": "evidence/raw/quality/filings-fresh-live.txt",
+  "sha256": "b3e348340cfd456ebf622c9f7fe34d95e108cf1052c7a0f77d8ecfed05c3eb1d"
+}
