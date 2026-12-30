@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-blocklists-rejection-3",
+  "claim": "The network rejected alibi-blocklists a third time, on the six-source YAML: 1 of 5 graded answers passed",
+  "command": "curl -s https://devnode.telegraphprotocol.com/api/miners/7846/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T18:59:21.231Z",
+  "ms": 633,
+  "commit": "e76b18c4b84c1083847e5be7ee866a724b270346",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-blocklists-rejection-3.txt",
+  "sha256": "eebae8c1a8563ff2ac8c44dba02b0c7a67ece905c9404cd56075ffb9912884db"
+}

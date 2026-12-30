@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-mail-rejection-2",
+  "claim": "The network rejected alibi-mail a second time, on the SERVFAIL-fix YAML: 1 of 4 graded answers passed",
+  "command": "curl -s https://devnode.telegraphprotocol.com/api/miners/7850/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T18:59:20.451Z",
+  "ms": 739,
+  "commit": "e76b18c4b84c1083847e5be7ee866a724b270346",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-mail-rejection-2.txt",
+  "sha256": "186d9764e00c8973866b51b930e07d2ca9891df6f589abb86dbaf78383fe2dae"
+}

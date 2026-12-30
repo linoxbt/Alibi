@@ -152,8 +152,8 @@
       "state": "rejected",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2580,
-      "proof": "evidence/registrations/alibi-blocklists-rejection-2.json",
-      "note": "rejected twice: 1 of 5 graded answers both times, 3 needed"
+      "proof": "evidence/registrations/alibi-blocklists-rejection-3.json",
+      "note": "rejected three times: 1 of 5 graded answers each time, 3 needed"
     },
     "alibi-hash": {
       "id": 7845,
@@ -168,8 +168,8 @@
       "state": "rejected",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 277,
-      "proof": "evidence/registrations/alibi-mail-rejection.json",
-      "note": "rejected once: 1 of 4 graded answers; fixed, update not yet signed"
+      "proof": "evidence/registrations/alibi-mail-rejection-2.json",
+      "note": "rejected twice: 1 of 4 graded answers both times, 3 needed"
     },
     "alibi-packages": {
       "id": 7851,
@@ -185,6 +185,14 @@
       "p95_ms": 679,
       "proof": "evidence/registrations/alibi-uptime-not-queued.json",
       "note": "the network never queued its intent for a test"
+    },
+    "alibi-vat": {
+      "id": null,
+      "state": "built, not registered",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 2626,
+      "proof": "evidence/quality/vat-fresh-live-2.json",
+      "note": "Finland and Norway only; other countries answer cannot_clear because VIES forbids passing its answers on"
     }
   },
   "misses": [
@@ -217,7 +225,11 @@
     "alibi-packages answers cannot_clear for code snippets and web addresses. It reviews published npm and PyPI versions only.",
     "5 of the 22 planned miners are not built yet.",
     "alibi-hash was rejected on 30 December: it answered HTTP 400 to both of the network's questions, which counts as no answer. It turned down a hash written with a prefix such as sha256:, or with quotes or a file name. It now reads those, and a live run got 10 of 10 such inputs right. Proof: evidence/registrations/alibi-hash-rejection.json and evidence/quality/hash-fresh-live-2.json.",
-    "alibi-mail was rejected on 30 December: 1 of 4 graded answers. A lookup that failed with SERVFAIL or REFUSED came back cannot_clear with lookup_ok null, while the contract says it is false. It now answers false and names the status; a live run got 8 of 8 right. Proof: evidence/registrations/alibi-mail-rejection.json and evidence/quality/mail-fresh-live-2.json."
+    "alibi-mail was rejected on 30 December: 1 of 4 graded answers. A lookup that failed with SERVFAIL or REFUSED came back cannot_clear with lookup_ok null, while the contract says it is false. It now answers false and names the status; a live run got 8 of 8 right. Proof: evidence/registrations/alibi-mail-rejection.json and evidence/quality/mail-fresh-live-2.json.",
+    "alibi-mail was rejected a second time on 30 December, on the YAML with the SERVFAIL fix: 1 of 4 graded answers again. The intent is graded by an evaluator model, not by a fixed answer, and the network does not say which answers failed. Proof: evidence/registrations/alibi-mail-rejection-2.json.",
+    "alibi-blocklists was rejected a third time on 30 December, after CERT Polska and DNS4EU were added: 1 of 5 graded answers again, although a live run of 20 new inputs got 20 of 20 right. Proof: evidence/registrations/alibi-blocklists-rejection-3.json and evidence/quality/blocklists-fresh-live-4.json.",
+    "alibi-vat covers Finland and Norway only. The EU's VIES service, which the spec planned to use, forbids retransmitting its answers, so VAT numbers from the other 25 EU countries are answered cannot_clear. Proof: evidence/sources.json and evidence/quality/vat-fresh-live-2.json.",
+    "alibi-vat's first hosted run failed 3 of 20: the Finnish register answered HTTP 429 to a burst of calls. Records are now kept as long as its cache header allows and calls are spaced out; the second run got 20 of 20. Proof: evidence/quality/vat-fresh-live.json and evidence/quality/vat-fresh-live-2.json."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",
