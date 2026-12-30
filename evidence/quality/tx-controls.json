@@ -1,0 +1,12 @@
+{
+  "id": "quality/tx-controls",
+  "claim": "On 5 of 6 chains a made-up transaction is not_found only after 3 of 3 real transactions of three ages were found; Polygon answers cannot_clear; broken lookups refused",
+  "command": "npx tsx test/run-tx.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T10:17:37.285Z",
+  "ms": 7202,
+  "commit": "51f261059a129d369e92ba2003eaa0ea438d8725",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tx-controls.txt",
+  "sha256": "262bac40df014d2d6fd943270349a3d65ac655a11c53f9270658b6ad1f9af841"
+}

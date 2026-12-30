@@ -158,7 +158,8 @@
     "source": "PublicNode RPC endpoints (Allnodes)",
     "url": "https://ethereum-rpc.publicnode.com and the base, arbitrum-one, optimism, polygon-bor and bsc endpoints",
     "used_by": [
-      "alibi-balance"
+      "alibi-balance",
+      "alibi-tx"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://www.publicnode.com/terms",
@@ -171,7 +172,8 @@
     "source": "Base, Arbitrum, Optimism and BNB Chain public RPC endpoints",
     "url": "https://mainnet.base.org, https://arb1.arbitrum.io/rpc, https://mainnet.optimism.io, https://bsc-dataseed.bnbchain.org",
     "used_by": [
-      "alibi-balance"
+      "alibi-balance",
+      "alibi-tx"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://docs.base.org/specifications/node-operators/run-a-node.md",
