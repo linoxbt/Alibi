@@ -1,0 +1,12 @@
+{
+  "id": "quality/tx-controls-2",
+  "claim": "With the spec's history nodes first, made-up hashes are not found on each chain only after 3 of 3 real transactions were found; broken lookups refused",
+  "command": "npx tsx test/run-tx.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:25:26.183Z",
+  "ms": 7010,
+  "commit": "7585d7acb583a4a3a6ced234f0aff712295b5b11",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tx-controls-2.txt",
+  "sha256": "7e4550f90497ccd82d2b34c03d05417a5981d61990a3f15c94cae7f8023eab7c"
+}

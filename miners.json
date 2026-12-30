@@ -363,7 +363,7 @@
   ],
   "out": {
    "tx_hash": "tx_hash",
-   "status": "tx_status",
+   "status": "status",
    "from": "from",
    "to": "to",
    "block_number": "block_number",
