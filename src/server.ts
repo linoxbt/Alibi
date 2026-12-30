@@ -41,6 +41,25 @@ app.get("/cve", async c => {
   return c.json({ cve_id: id, cvss_score: v.status === "found" ? h.score : null, cvss_version: h?.version ?? null, scored_by: h?.scored_by ?? null, nvd_status: i?.nvd_status ?? null,
     status: v.status, summary, alibi: v.alibi });
 });
+// Triage reads the same NVD cache as /cve, so the two routes share one NVD rate limit. The exploited list is the one /indicator holds.
+async function epss(id: string): Promise<{ epss: number; percentile: number; date: string } | null> {
+  try { const r = await fetch(`https://api.first.org/data/v1/epss?cve=${id}`, { signal: AbortSignal.timeout(1500) }); if (!r.ok) return null;
+    const d = (await r.json() as { data?: { epss: string; percentile: string; date: string }[] }).data?.[0]; return d ? { epss: Number(d.epss), percentile: Number(d.percentile), date: d.date } : null; } catch { return null; } }
+app.get("/triage", async c => {
+  const raw = z.string().trim().min(1, "cve_id is missing").max(100).parse(c.req.query("cve_id") ?? c.req.query("cve")), id = cveId(raw);
+  if (!id) throw new Error(`${raw} is not a CVE identifier such as CVE-2021-44228`);
+  const [v, e] = await Promise.all([withAlibi(cve, id), epss(id)]), h = v.hits[0], i = cve.info.get(id);
+  // "Not on the exploited list" is said only when the list is loaded and holds the 3 controls, which are all on it, and not the made-up dud.
+  const kevOk = THREAT.kev.size > 0 && v.alibi.controls.length === 3 && v.alibi.controls.every(x => THREAT.kev.has(x)) && !THREAT.kev.has(`CVE-${id.slice(4, 8)}-9999991`);
+  const kev = THREAT.kev.has(id) ? true : kevOk ? false : null;
+  const urgency = v.status !== "found" ? null : kev ? "act now" : h.score >= 9 || (e?.epss ?? 0) >= 0.1 ? "high" : h.score >= 7 ? "medium" : "low";
+  const parts = [kev ? "is on CISA's list of vulnerabilities exploited in the wild" : kev === false ? "is not on CISA's exploited list, which does not make it safe" : "could not be checked against CISA's exploited list",
+    e ? `EPSS gives a ${(e.epss * 100).toFixed(1)}% chance of exploitation in the next 30 days (${e.date})` : "has no EPSS score available right now"];
+  const summary = v.status === "found" ? `${id} scores ${h.score.toFixed(1)} of 10 (CVSS ${h.version}), ${parts.join(", and ")}. Urgency: ${urgency}.`
+    : v.status === "cannot_clear" ? v.why : !i?.exists ? `No published record of ${id} was found, so it cannot be triaged.` : `${id} has no CVSS v3 score yet (status: ${i.nvd_status}), so it cannot be scored; it ${parts[0]}.`;
+  return c.json({ cve_id: id, cvss_base_score: v.status === "found" ? h.score : null, cvss_version: h?.version ?? null, scored_by: h?.scored_by ?? null, known_exploited: kev,
+    epss: e?.epss ?? null, epss_percentile: e?.percentile ?? null, epss_date: e?.date ?? null, urgency, status: v.status, summary, alibi: v.alibi });
+});
 app.get("/balance", async c => {
   const given = z.string().trim().min(1, "address is missing").max(200).parse(c.req.query("address")), chainIn = (c.req.query("chain") ?? "ethereum").trim(), token = c.req.query("token") ?? undefined;
   const chain = chainOf(chainIn), base = { address: given, chain: chain ?? chainIn, balance: null as number | null, token_symbol: null as string | null, as_of: null as string | null };

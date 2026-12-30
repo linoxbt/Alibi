@@ -1,0 +1,5 @@
+CISA exploited list: 1874 CVEs
+ok   CVE-2018-9999993 clear 3/3 dud_ignored=true controls on the exploited list 3/3 CVE-2018-0125 CVE-2018-0147 CVE-2018-0151
+ok   CVE-2022-9999993 clear 3/3 dud_ignored=true controls on the exploited list 3/3 CVE-2022-0492 CVE-2022-0342 CVE-2022-0185
+FAIL CVE-2025-9999993 cannot_clear 2/3 dud_ignored=true controls on the exploited list 3/3 CVE-2025-0282 CVE-2025-0411 CVE-2025-0111 | The check missed 1 of 3 entries that are known to exist, so its no means nothing right now.
+1 FAILED
