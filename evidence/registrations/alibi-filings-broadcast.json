@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-filings-broadcast",
+  "claim": "Sends the signed registration of alibi-filings and reads the receipt",
+  "command": "node scripts/broadcast-signed.mjs alibi-filings evidence/registrations/alibi-filings-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-filings.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:13:05.915Z",
+  "ms": 12919,
+  "commit": "3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-filings-broadcast.txt",
+  "sha256": "b333444ddfb7753402a5b4c04768359ea19f627ae474182c12ae9a680508198c"
+}

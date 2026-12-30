@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-blocklists-broadcast",
+  "claim": "Sends the signed registration of alibi-blocklists and reads the receipt",
+  "command": "node scripts/broadcast-signed.mjs alibi-blocklists evidence/registrations/alibi-blocklists-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-blocklists.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:12:18.687Z",
+  "ms": 12959,
+  "commit": "3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-blocklists-broadcast.txt",
+  "sha256": "463d0602baa2953b7a505bd82bd63dcb2229452b21b619b41ec64e8a9825df79"
+}

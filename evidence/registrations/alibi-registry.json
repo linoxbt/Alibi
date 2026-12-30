@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-registry",
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "registration_id": "7847",
+  "tx": "0x9144c2a184be5cad398b4a279032d1b2835091aa90cc0f704a4ed03f66b02f7d",
+  "block": 12442575,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-registry.yaml",
+  "yaml_sha256": "0x7ca6e8eece219b1c7319ec9159d7d13168d6a3c62ce815998752cb3f98d87ceb",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T11:12:53.110Z"
+}
