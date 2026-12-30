@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { filingsCheck, periodOf } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { isTxHash, txCheck, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailQ } from "./miners/mail.js"; import { filingsCheck, periodOf } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, blp, FRESH_DAYS, isStale, refreshBlp } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>;
@@ -181,6 +181,26 @@ app.get("/filings", async c => {
     : v.status === "clear" ? `No Federal Register document mentions "${entity}" between ${p.from} and ${p.to}. ${v.why.replace(/^Not found\. /, "")}` : v.why;
   return c.json({ entity, filing_count: v.status === "found" ? h.filing_count : v.status === "clear" ? 0 : null, filings: h?.filings ?? [], urls: h?.urls ?? [], dates: h?.dates ?? [],
     period: { asked: praw, from: p.from, to: p.to }, searched: "Federal Register, every document type, the name as one exact phrase", status: v.status, summary, alibi: v.alibi });
+});
+app.get("/mail", async c => {
+  const type = z.string().trim().toUpperCase().refine(t => (MAIL_TYPES as readonly string[]).includes(t), { message: `record_type must be one of ${MAIL_TYPES.join(", ")}` }).parse(c.req.query("record_type") ?? c.req.query("type") ?? "MX") as MailQ["type"];
+  const raw = z.string().trim().min(1, "domain is missing").max(300).parse(c.req.query("domain") ?? c.req.query("name")), domain = hostOf(raw, "A").replace(/^www\.(?=[^.]+\.[^.]+)/, ""); // A web address's mail domain drops "www."
+  if (!/^[a-z0-9]([a-z0-9-]{0,62})(\.[a-z0-9]([a-z0-9-]{0,62}))+$/.test(domain) || domain.length > 253) throw new Error(`${raw} is not a domain name`);
+  let res = "https://cloudflare-dns.com/dns-query", check = mailCheck(res), v = await withAlibi(check, { domain, type });
+  if (v.status === "cannot_clear") { res = "https://dns.google/resolve"; check = mailCheck(res); v = await withAlibi(check, { domain, type }); }
+  const rawAns = check.last.get(`${type} ${domain}`), a = askOf({ domain, type });
+  // The other mail records, read once each from the same resolver. They inform the summary; the asked lookup is the answer.
+  const side = async (t: MailQ["type"]) => { const x = askOf({ domain, type: t }); try { const r = await doh(res, x.name, x.type); return r.answers.filter(x.keep); } catch { return null; } };
+  const [mx, spf, dmarc] = await Promise.all([side("MX"), side("SPF"), side("DMARC")]), policy = dmarcPolicy(dmarc?.[0] ?? null);
+  const lookup_ok = v.status === "cannot_clear" ? null : rawAns?.status === 0;
+  const posture = [mx === null ? "MX not read" : mx.length ? `${mx.length} MX record(s)` : "no MX record", spf === null ? "SPF not read" : spf.length ? "an SPF record" : "no SPF record",
+    dmarc === null ? "DMARC not read" : policy ? `DMARC policy ${policy}` : "no DMARC record"].join(", ");
+  const summary = v.status === "cannot_clear" ? v.why : (v.status === "found" ? `The ${type} lookup for ${a.name} answered NOERROR with ${v.hits.length} record(s): ${v.hits.slice(0, 2).map(h => h.record).join(" | ").slice(0, 160)}.`
+    : rawAns?.status === 3 ? `${a.name} does not exist (NXDOMAIN), so it has no ${type} record. ${v.why.replace(/^Not found\. /, "")}` : `The ${type} lookup for ${a.name} answered NOERROR but holds no ${type} record. ${v.why.replace(/^Not found\. /, "")}`)
+    + (type === "MX" && v.hits.some(h => /^0 \.$/.test(h.record)) ? ` The MX record "0 ." is a null MX: ${domain} says it accepts no mail.` : "") + ` Mail records for ${domain}: ${posture}.`;
+  return c.json({ domain, record_type: type, lookup_ok, dns_status: rawAns ? (rawAns.status === 0 ? "NOERROR" : "NXDOMAIN") : null, name_asked: a.name, records: v.hits.map(h => h.record),
+    mx: mx, spf: spf?.[0] ?? null, dmarc: dmarc?.[0] ?? null, dmarc_policy: policy, spoofing_protected: dmarc === null || spf === null ? null : !!spf.length && (policy === "quarantine" || policy === "reject"),
+    status: v.status, summary, alibi: v.alibi });
 });
 const up = uptimeCheck();
 app.get("/uptime", async c => {

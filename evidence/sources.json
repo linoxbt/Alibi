@@ -105,7 +105,8 @@
     "source": "Cloudflare 1.1.1.1 DNS over HTTPS, JSON API",
     "url": "https://cloudflare-dns.com/dns-query",
     "used_by": [
-      "alibi-dns"
+      "alibi-dns",
+      "alibi-mail"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://developers.cloudflare.com/1.1.1.1/terms-of-use/",
@@ -118,7 +119,8 @@
     "source": "Google Public DNS, JSON API",
     "url": "https://dns.google/resolve",
     "used_by": [
-      "alibi-dns"
+      "alibi-dns",
+      "alibi-mail"
     ],
     "terms_checked": "2026-12-30",
     "terms_url": "https://developers.google.com/speed/public-dns/terms",

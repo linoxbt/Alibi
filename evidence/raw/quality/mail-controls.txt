@@ -1,0 +1,10 @@
+ok   MX       clear 3/3 dud_ignored=true 154 ms controls: {"domain":"protonmail.com","type":"MX"} {"domain":"yahoo.com","type":"MX"} {"domain":"outlook.com","type":"MX"}
+ok   TXT      clear 3/3 dud_ignored=true 73 ms controls: {"domain":"microsoft.com","type":"TXT"} {"domain":"google.com","type":"TXT"} {"domain":"github.com","type":"TXT"}
+ok   SPF      clear 3/3 dud_ignored=true 39 ms controls: {"domain":"github.com","type":"SPF"} {"domain":"microsoft.com","type":"SPF"} {"domain":"paypal.com","type":"SPF"}
+ok   DMARC    clear 3/3 dud_ignored=true 28 ms controls: {"domain":"github.com","type":"DMARC"} {"domain":"paypal.com","type":"DMARC"} {"domain":"google.com","type":"DMARC"}
+ok   MTA-STS  clear 3/3 dud_ignored=true 42 ms controls: {"domain":"gmail.com","type":"MTA-STS"} {"domain":"yahoo.com","type":"MTA-STS"} {"domain":"outlook.com","type":"MTA-STS"}
+ok   A        clear 3/3 dud_ignored=true 24 ms controls: {"domain":"example.com","type":"A"} {"domain":"iana.org","type":"A"} {"domain":"wikipedia.org","type":"A"}
+ok   AAAA     clear 3/3 dud_ignored=true 62 ms controls: {"domain":"facebook.com","type":"AAAA"} {"domain":"wikipedia.org","type":"AAAA"} {"domain":"google.com","type":"AAAA"}
+ok   NS       clear 3/3 dud_ignored=true 43 ms controls: {"domain":"example.com","type":"NS"} {"domain":"iana.org","type":"NS"} {"domain":"wikipedia.org","type":"NS"}
+ok   CAA      clear 3/3 dud_ignored=true 47 ms controls: {"domain":"google.com","type":"CAA"} {"domain":"letsencrypt.org","type":"CAA"} {"domain":"wikipedia.org","type":"CAA"}
+9 of 9 record types: missing domain has no record with 3 of 3 controls caught and the harmless control ignored; broken lookups refused

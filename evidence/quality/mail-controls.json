@@ -1,0 +1,12 @@
+{
+  "id": "quality/mail-controls",
+  "claim": "For 9 record types a missing domain has no record only after 3 of 3 domains known to publish it were found; broken lookups refused",
+  "command": "npx tsx test/run-mail.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T11:15:42.898Z",
+  "ms": 819,
+  "commit": "1e007297d43f7f88d171e71c75704e8a08eb0dcb",
+  "dirty": true,
+  "raw": "evidence/raw/quality/mail-controls.txt",
+  "sha256": "a7593dd0795d99dd0d4964b569808633503d00987ab8de25f7fc66c70c67c990"
+}
