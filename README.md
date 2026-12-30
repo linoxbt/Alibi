@@ -1,12 +1,12 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 10 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
+**Every "clear" needs an alibi.** 11 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
 
 ## Score
 
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
-| Miners past the network's entry test | 10 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
+| Miners past the network's entry test | 11 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
@@ -33,14 +33,14 @@
 | Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | rejected | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-rejection-2.json) |
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-2.json) |
-| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | queued | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash.json) |
+| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | rejected | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-rejection.json) |
 | Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | not tested | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-not-queued.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | queued | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail.json) |
+| Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | queued | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages.json) |
+| Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
 
 ## Points lost
 
@@ -72,6 +72,8 @@
 - alibi-triage is built but not registered. It needs an NVD API key set on the hosted service, which the human has not added yet.
 - alibi-packages answers cannot_clear for code snippets and web addresses. It reviews published npm and PyPI versions only.
 - 5 of the 22 planned miners are not built yet.
+- alibi-hash was rejected on 30 December: it answered HTTP 400 to both of the network's questions, which counts as no answer. It turned down a hash written with a prefix such as sha256:, or with quotes or a file name. It now reads those, and a live run got 10 of 10 such inputs right. Proof: evidence/registrations/alibi-hash-rejection.json and evidence/quality/hash-fresh-live-2.json.
+- alibi-mail was rejected on 30 December: 1 of 4 graded answers. A lookup that failed with SERVFAIL or REFUSED came back cannot_clear with lookup_ok null, while the contract says it is false. It now answers false and names the status; a live run got 8 of 8 right. Proof: evidence/registrations/alibi-mail-rejection.json and evidence/quality/mail-fresh-live-2.json.
 
 ## Check the score yourself
 
