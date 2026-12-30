@@ -5,7 +5,7 @@ const { BASE_URL, REPO_URL } = process.env;
 if (!/^https:\/\//.test(BASE_URL ?? "") || !/^https:\/\//.test(REPO_URL ?? "")) throw new Error("Set BASE_URL and REPO_URL to https:// addresses");
 mkdirSync("yaml", { recursive: true });
 // Each answer field's type comes from the intent's live contract. A field the miner may leave unset when it cannot check is nullable.
-const TYPE = { string: "string", bool: "boolean", list: "array", number: "number", integer: "integer", object: "object" };
+const TYPE = { string: "string", bool: "boolean", list: "array", number: "number", integer: "integer", object: "object", date: "string", enum: "string" };
 const live = async i => { const r = await fetch(`https://devnode.telegraphprotocol.com/engine/v1/intents/${i}`); if (!r.ok) throw new Error(`intent ${i} answered ${r.status}`); return await r.json(); };
 const only = process.argv.slice(2); // slugs to build; none means every miner
 for (const m of JSON.parse(readFileSync("miners.json", "utf8")).filter(x => !only.length || only.includes(x.slug))) {
