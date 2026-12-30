@@ -16,3 +16,11 @@ test("a parser that reads the wrong score field is refused", async () => {
 test("a sixth call in 30 seconds waits, and gives up rather than answer late", async () => {
   const c = cveCheck(real, { wait: 200, fresh: 0 }); for (let i = 0; i < 5; i++) await c.lookup(`CVE-2024-${3000 + i}`);
   await expect(c.lookup("CVE-2024-4000")).rejects.toThrow(/rate limit/); });
+test("when NVD cannot answer, the score is read from CVE.org", async () => {
+  const f = (async (u: string) => {
+    if (u.includes("services.nvd.nist.gov")) return new Response("busy", { status: 503 });
+    const id = u.split("/").pop()!;
+    if (scored.has(id) || id === "CVE-2024-1111") return new Response(JSON.stringify({ cveMetadata: { state: "PUBLISHED" }, containers: { cna: { providerMetadata: { shortName: "acme" }, metrics: [{ cvssV3_1: { version: "3.1", baseScore: id === "CVE-2024-1111" ? 8.1 : 7.5 } }] } } }), { status: 200 });
+    return new Response(JSON.stringify({ message: "does not exist" }), { status: 404 }); }) as unknown as typeof fetch;
+  const v = await withAlibi(cveCheck(f), "CVE-2024-1111"); expect(v.status).toBe("found"); expect(v.hits[0].score).toBe(8.1); expect(v.hits[0].scored_by).toBe("acme via CVE.org");
+  expect((await withAlibi(cveCheck(f), "CVE-2024-5555")).status).toBe("clear"); });

@@ -25,7 +25,18 @@ export function pickScore(metrics: any): CveHit | null {
 
 export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fresh: number; timeout?: number } = { wait: 6000, fresh: 6 * 3600_000 }): Check<string, CveHit> & { info: Map<string, CveInfo> } {
   const turn = pacer(), cache = new Map<string, { hits: CveHit[]; at: number }>(), info = new Map<string, CveInfo>();
-  return { info, source: "NVD API 2.0 (This product uses the NVD API but is not endorsed or certified by the NVD.)", asOf: async () => new Date().toISOString(),
+  async function cveOrg(id: string): Promise<CveHit[]> {
+    const r = await fetcher(`https://cveawg.mitre.org/api/cve/${id}`, { signal: AbortSignal.timeout(3000), headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi" } });
+    if (r.status === 404) { info.set(id, { exists: false, nvd_status: null, at: Date.now() }); cache.set(id, { hits: [], at: Date.now() }); return []; }
+    if (!r.ok) throw new Error(`CVE.org answered HTTP ${r.status}`);
+    const d: any = await r.json(); if (!d?.cveMetadata) throw new Error("CVE.org answered without a record");
+    const sets: { by: string; metrics: any[] }[] = [{ by: d.containers?.cna?.providerMetadata?.shortName ?? "the CVE's publisher", metrics: d.containers?.cna?.metrics ?? [] },
+      ...(d.containers?.adp ?? []).map((a: any) => ({ by: a.providerMetadata?.shortName ?? "CVE.org", metrics: a.metrics ?? [] }))];
+    let hit: CveHit | null = null;
+    for (const v of ["cvssV3_1", "cvssV3_0"]) { for (const set of sets) { const m = set.metrics.find(x => x[v]?.baseScore != null); if (m) { hit = { score: Number(m[v].baseScore), version: String(m[v].version ?? (v === "cvssV3_1" ? "3.1" : "3.0")), scored_by: `${set.by} via CVE.org`, kind: "Secondary" }; break; } } if (hit) break; }
+    const hits = hit ? [hit] : []; info.set(id, { exists: true, nvd_status: `CVE.org: ${String(d.cveMetadata.state).toLowerCase()}`, at: Date.now() }); cache.set(id, { hits, at: Date.now() }); return hits;
+  }
+  return { info, source: "NVD API 2.0 (This product uses the NVD API but is not endorsed or certified by the NVD.), with CVE.org records (CVE is a trademark of The MITRE Corporation; records used under the CVE Terms of Use) when NVD cannot answer", asOf: async () => new Date().toISOString(),
     async lookup(id) {
       // The same cache for every input: a CVE read in the last 6 hours is not asked again. If NVD fails, the last good copy answers.
       const c = cache.get(id); if (c && Date.now() - c.at < opts.fresh) return c.hits;
@@ -37,7 +48,10 @@ export function cveCheck(fetcher: typeof fetch = fetch, opts: { wait: number; fr
         if (typeof d.totalResults !== "number") throw new Error("NVD answered without a result count");
         const cve = d.vulnerabilities?.[0]?.cve, hit = cve ? pickScore(cve.metrics) : null, hits = hit ? [hit] : [];
         info.set(id, { exists: !!cve, nvd_status: cve?.vulnStatus ?? null, at: Date.now() }); cache.set(id, { hits, at: Date.now() }); return hits;
-      } catch (e) { if (c) return c.hits; throw e; } },
+      } catch (e) {
+        if (c) return c.hits;
+        // NVD out of calls, slow or failing: read the CVE record itself from CVE.org, the publisher's score first, then CISA's.
+        try { return await cveOrg(id); } catch (e2) { throw new Error(`${(e as Error).message}; CVE.org: ${(e2 as Error).message}`); } } },
     async plant(id, n, seed) { const y = Math.min(Math.max(Number(id.slice(4, 8)) || 2016, 2016), 2026), r = rng(seed);
       return [...(POOL[String(y)] ?? POOL["2016"])].filter(x => x !== id).sort(() => r() - 0.5).slice(0, n); },
     async dud(id) { return `CVE-${id.slice(4, 8)}-9999991`; } };

@@ -178,5 +178,44 @@
     "limits": "rate-limited; BNB Chain states 10,000 requests per 5 minutes per IP",
     "credit": "each chain's public endpoint",
     "note": "Run by each chain's team. Their docs say the endpoints are rate-limited and not suitable for production, but do not forbid this use. Used only as a fallback when PublicNode fails."
+  },
+  {
+    "source": "Crossref REST API",
+    "url": "https://api.crossref.org/works",
+    "used_by": [
+      "alibi-papers"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication",
+    "allows_paid_use": true,
+    "limits": "public pool: 1 search a second, 5 at a time; 50 single records a second",
+    "credit": "Metadata from Crossref",
+    "note": "Crossref makes the metadata it holds publicly available to everyone, without a key. Calls are spaced 1.1 seconds apart. Abstracts can be under the publisher's copyright, so they are only used to decide a match and never returned. The faster polite pool needs an email address in each call; not used, because that would send a person's email to Crossref."
+  },
+  {
+    "source": "OpenAlex API",
+    "url": "https://api.openalex.org/works",
+    "used_by": [
+      "alibi-papers"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://help.openalex.org/access/example-costs",
+    "allows_paid_use": true,
+    "limits": "without a key, 0.10 US dollars of use a day per network address (about 100 searches); a free key gives 1 dollar a day",
+    "credit": "Data from OpenAlex (CC0)",
+    "note": "The data is CC0. Used only when Crossref fails. Railway's outgoing address is shared, so the keyless allowance may run out; a free key needs an account, which is the human's decision."
+  },
+  {
+    "source": "CVE.org CVE Services API",
+    "url": "https://cveawg.mitre.org/api/cve/<CVE-ID>",
+    "used_by": [
+      "alibi-cve"
+    ],
+    "terms_checked": "2026-12-30",
+    "terms_url": "https://www.cve.org/legal/termsofuse",
+    "allows_paid_use": true,
+    "limits": "none stated",
+    "credit": "CVE is a trademark of The MITRE Corporation; CVE records used under the CVE Terms of Use",
+    "note": "The CVE Terms of Use grant a perpetual, worldwide, no-charge license to reproduce, display and distribute CVE records, provided MITRE's copyright designation and the license come with any copy. Used only when NVD cannot answer. Scores there come from the CVE's publisher or from CISA, so they can differ from NVD's own; the reply's scored_by says which."
   }
 ]
