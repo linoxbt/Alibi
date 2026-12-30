@@ -1,0 +1,12 @@
+{
+  "id": "quality/tls-fresh-live",
+  "claim": "20 new hosts on the hosted miner: 8 valid, 8 expired at other authorities' test sites, 4 odd",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-tls.ts fresh",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:26:21.551Z",
+  "ms": 6077,
+  "commit": "172a217e087f2661c2da7f371230d9768a288eb1",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tls-fresh-live.txt",
+  "sha256": "03b7b6413a0375c012409f3f4197af09ae5cac3c282ce1d546165dbccadbe70c"
+}
