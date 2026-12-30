@@ -1,0 +1,12 @@
+{
+  "id": "quality/tls-resigned-3",
+  "claim": "With the certificate authority test sites as controls: in this container, which re-signs all TLS traffic, every TLS answer is cannot_clear",
+  "command": "npx tsx test/run-tls.ts expect-resigned",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T02:24:48.656Z",
+  "ms": 1507,
+  "commit": "c8222bcd7dc8a35d3b5c020c8c60eb9cd6042af9",
+  "dirty": true,
+  "raw": "evidence/raw/quality/tls-resigned-3.txt",
+  "sha256": "f7f95123c60766133699cee6944112facf085604e13e51d44dc861a0ee025235"
+}

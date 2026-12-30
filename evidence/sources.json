@@ -219,16 +219,16 @@
     "note": "The CVE Terms of Use grant a perpetual, worldwide, no-charge license to reproduce, display and distribute CVE records, provided MITRE's copyright designation and the license come with any copy. Used only when NVD cannot answer. Scores there come from the CVE's publisher or from CISA, so they can differ from NVD's own; the reply's scored_by says which."
   },
   {
-    "source": "badssl.com test hosts",
-    "url": "https://expired.badssl.com, https://self-signed.badssl.com, https://wrong.host.badssl.com, https://untrusted-root.badssl.com, and example.com, example.org, badssl.com, www.iana.org as good hosts",
+    "source": "Certificate authority test sites (Amazon Trust Services, SSL.com)",
+    "url": "https://expired.sca1a.amazontrust.com to sca4a, https://expired-rsa-dv.ssl.com and the ecc and ev variants; good.sca1a to sca4a.amazontrust.com as good hosts",
     "used_by": [
       "alibi-tls"
     ],
     "terms_checked": "2026-12-30",
-    "terms_url": "https://github.com/chromium/badssl.com",
+    "terms_url": "https://crt.sh/test-websites",
     "allows_paid_use": null,
-    "limits": "none stated; 3 handshakes to it per question",
-    "credit": "badssl.com, maintained by people at Mozilla and Google",
-    "note": "No terms of use were found. The project README says: 'badssl.com is meant for manual testing of security UI in web clients' and 'anything could change without notice', and suggests hosting your own copy for a documented guarantee. Automated use is not forbidden but is not its stated purpose. Question for the human before any paid use: keep it, or host our own copy. Nothing is copied from it; the miner only opens a handshake."
+    "limits": "none stated; 3 handshakes to them per question",
+    "credit": "test sites of Amazon Trust Services and SSL.com",
+    "note": "Section 2.2 of the CA/Browser Forum Baseline Requirements: 'The CA SHALL host test Web pages that allow Application Software Suppliers to test their software with Subscriber Certificates that chain up to each publicly trusted Root Certificate', valid, revoked and expired. No separate terms of use were found. Only a handshake is opened; nothing is copied. badssl.com was tried first and dropped: its README says it 'is meant for manual testing of security UI in web clients', and Railway's connections to it were reset (ECONNRESET) on 30 December."
   }
 ]
