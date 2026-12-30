@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-indicator",
+  "intent": "THREAT_INTELLIGENCE_INDICATOR",
+  "registration_id": "7803",
+  "tx": "0xd0747e5e326fa99d2554dcbe558101bba1cbef7e8c775cbc791fb1f87dcb63c2",
+  "block": 12441765,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-indicator.yaml",
+  "yaml_sha256": "0xe62a533aecf3d468acc0acde19951c2a86c039dea8aae200f7c5403e543a18d2",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T08:01:51.377Z"
+}

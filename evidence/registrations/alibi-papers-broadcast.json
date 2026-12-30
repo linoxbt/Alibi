@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-papers-broadcast",
+  "claim": "alibi-papers registered on Sepolia from the signed transactions",
+  "command": "node scripts/broadcast-signed.mjs alibi-papers evidence/registrations/alibi-papers-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-papers.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T08:02:08.551Z",
+  "ms": 8867,
+  "commit": "0b552744ae0324f9274a28e9cbc7ea352c33ca20",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-papers-broadcast.txt",
+  "sha256": "ad570d943dd7fe8b2d180df7a30f24ed61b9b8db21a9da5281059372cdf09868"
+}

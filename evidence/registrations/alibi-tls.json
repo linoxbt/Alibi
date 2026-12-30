@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-tls",
+  "intent": "SSL_VERIFICATION_CERT",
+  "registration_id": "7802",
+  "tx": "0x3375bcf10a28fd6fc956339c421bdc5f97e008ae81f238fd91ce01a547ac99e3",
+  "block": 12441764,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-tls.yaml",
+  "yaml_sha256": "0x1df13125cfc86427c49d808b2658fbb2d002b8ab4291b06345163771b1a92c3b",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T08:01:38.347Z"
+}

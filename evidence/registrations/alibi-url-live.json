@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-url-live",
+  "intent": "URL_SCAN_VERDICT",
+  "registration_id": "7804",
+  "tx": "0xcd50b42a39f2d3a4ad233e15e4ceec516d191fe7862a9e8d3481c45e1cb580ad",
+  "block": 12441766,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-url-live.yaml",
+  "yaml_sha256": "0xfa5b13afbd785b94a8ca0e97e33ef48c754c5ee1667652f24f80ee86361f2a61",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T08:02:04.626Z"
+}

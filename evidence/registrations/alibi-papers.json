@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-papers",
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "registration_id": "7805",
+  "tx": "0x0ccbef30a0caf7502c73fe01cd62f6525f9b3f73fd4d2bd2aa1e3613aa50b0cf",
+  "block": 12441767,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-papers.yaml",
+  "yaml_sha256": "0xaa86c67644ea5cbaa941fb7f4c8042544ac96d878a242512fdec81d4ac30bab9",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-30T08:02:13.471Z"
+}

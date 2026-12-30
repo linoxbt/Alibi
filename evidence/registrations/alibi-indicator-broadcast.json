@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-indicator-broadcast",
+  "claim": "alibi-indicator registered on Sepolia from the signed transactions",
+  "command": "node scripts/broadcast-signed.mjs alibi-indicator evidence/registrations/alibi-indicator-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/ca5d2afa6c95a75c9504da866be4c5442ca70bc9/yaml/alibi-indicator.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-30T08:01:42.270Z",
+  "ms": 12877,
+  "commit": "0b552744ae0324f9274a28e9cbc7ea352c33ca20",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-indicator-broadcast.txt",
+  "sha256": "5fa39e9a6c1f84968ebe216452e575ada67ede58eb54ab0a949a19d09f7c3e0c"
+}
