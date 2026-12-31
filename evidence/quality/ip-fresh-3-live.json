@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-fresh-3-live",
+  "claim": "20 new ip inputs against the hosted miner after the fix",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-ip-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:04:44.924Z",
+  "ms": 4376,
+  "commit": "2858f48bc599d60e327b7ebcfad73554b21dd66e",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-fresh-3-live.txt",
+  "sha256": "198e345dafa6179d102230e646f633f3fc5e1960c7abbb724aef9042068c3bb7"
+}

@@ -2,12 +2,12 @@
   "slug": "alibi-ip",
   "intent": "THREAT_IP_REPUTATION_GENERAL",
   "registration_id": "7890",
-  "tx": "0xbb592ecbb93d03a35de9b6e574889e239ba2fc37e7733c3e42e774f35a4bd23e",
-  "block": 12448675,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-ip.yaml",
-  "yaml_sha256": "0xb2d08cdfe78924f047649adec425602910083141744bed8cd51fbcf03094191d",
+  "tx": "0x8bfa775363d8010dc51c1206c4fb48a848419618d71a358de0f5be56e83fb191",
+  "block": 12449217,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/2858f48bc599d60e327b7ebcfad73554b21dd66e/yaml/alibi-ip.yaml",
+  "yaml_sha256": "0x54a5198fc97ba7e9aeb761042c93ebbe7402438b902f7a928593106ddae29924",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-31T11:01:49.873Z"
+  "sent_at": "2026-12-31T13:04:40.983Z"
 }
