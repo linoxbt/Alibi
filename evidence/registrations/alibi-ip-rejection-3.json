@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip-rejection-3",
+  "claim": "Network verdict on alibi-ip after the third update: rejected, 0 of 4 graded answers passed",
+  "command": "curl -s -m 30 https://devnode.telegraphprotocol.com/api/miners/7890/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T15:44:59.632Z",
+  "ms": 638,
+  "commit": "499b4dfec37943aacbaccf73803d17e052ca0a9d",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-ip-rejection-3.txt",
+  "sha256": "66b28fcff520bdfde2b6305f03b7a1665e9132c242535b82fb841934e0b7aacf"
+}

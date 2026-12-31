@@ -220,11 +220,11 @@
     },
     "alibi-ip": {
       "id": 7890,
-      "state": "update sent, waiting for the network (third try)",
+      "state": "rejected three times, stopped",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 181,
       "proof": "evidence/quality/ip-fresh-6-live.json",
-      "note": "rejected twice (1 of 4, then 0 of 4). Tried a third time on 31 December at the owner's request: each answer now gives a risk score out of 100, botnet associations and brute-force history, the three things the intent describes. Hosted run: 20 of 20. Update: evidence/registrations/alibi-ip-update-3.json"
+      "note": "rejected three times: 1 of 4, then 0 of 4, then 0 of 4 at 14:04 UTC on 31 December, after each answer gave a risk score out of 100, botnet associations and brute-force history. Our own hosted run passed 20 of 20, so the network grades against answers we cannot see. Stopped. Proof: evidence/registrations/alibi-ip-rejection-3.json"
     },
     "alibi-triage": {
       "id": 7895,
@@ -277,7 +277,8 @@
     "The first local run of the new ip inputs scored 19 of 20: the test sent no address because its Tor list download failed. The test now stops when a source list is empty; the rerun scored 20 of 20. Proof: evidence/quality/ip-fresh-2-local.json, evidence/quality/ip-fresh-3-local.json.",
     "alibi-ip and alibi-transfer each passed 20 of 20 of our own new inputs on the hosted miner, then failed the network's graded test a second time (0 of 4 each). Our tests do not predict the graders. Proof: evidence/registrations/alibi-ip-rejection-2.json, evidence/registrations/alibi-transfer-rejection-2.json.",
     "The first Telegraph MCP attempts failed: Node's fetch skipped the session proxy, so the key never reached the backend (401), then the account had no deposit. Both are recorded. After the fix and the deposit, 3 questions were answered on 31 December for $0.04 in total, with payment receipts. A question on a second date is still to come. Proof: evidence/mcp/00-key-refused.json, evidence/mcp/00-no-balance.json, evidence/mcp/01.json, evidence/mcp/02.json, evidence/mcp/03.json.",
-    "A local ip run on 31 December had 17 inputs instead of 20, by mistake in the test; it passed 17 of 17 and was run again with 20. Proof: evidence/quality/ip-fresh-4-local.json, evidence/quality/ip-fresh-5-local.json."
+    "A local ip run on 31 December had 17 inputs instead of 20, by mistake in the test; it passed 17 of 17 and was run again with 20. Proof: evidence/quality/ip-fresh-4-local.json, evidence/quality/ip-fresh-5-local.json.",
+    "alibi-ip was rejected a third time (0 of 4) after the update that answered every point in the intent description. Our 20-input run passed 20 of 20, which shows our tests do not measure what the network grades. Proof: evidence/registrations/alibi-ip-rejection-3.json."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",
