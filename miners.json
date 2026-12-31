@@ -498,13 +498,13 @@
    "stablecoin",
    "mining-and-power"
   ],
-  "does": "Grades a transaction or address by checking both sides against sanctioned crypto addresses.",
+  "does": "Grades a transaction, an address or a written description of a payment: every party against sanctioned crypto addresses and Tornado Cash contracts, and the text against 14 named red-flag rules.",
   "params": [
    {
     "name": "transaction",
     "type": "string",
     "required": true,
-    "description": "Transaction hash, address or a short description that contains one."
+    "description": "Transaction hash, address, or a written description of the payment, with or without a hash or address in it."
    }
   ],
   "out": {
@@ -513,9 +513,9 @@
    "signals": "signals",
    "summary": "summary"
   },
-  "sources": "521 crypto addresses in the OFAC file of 17 December; the RPC nodes in section 6 of the spec",
-  "plants": "3 listed addresses on the same chain",
-  "dud": "A random address",
+  "sources": "521 crypto addresses in the OFAC file of 17 December; 91 Tornado Cash addresses from OFAC's 2022 notices; red-flag rules from FATF (2020) and FinCEN; the RPC nodes in section 6 of the spec",
+  "plants": "3 listed addresses on the same chain; for a description, 3 ordinary sentences each holding one red flag",
+  "dud": "A random address; for a description, an ordinary sentence with none",
   "trap": "No sanctions hit is one signal, not a clean bill. Say which signals were checked."
  },
  {

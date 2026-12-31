@@ -1,0 +1,12 @@
+{
+  "id": "quality/txrisk-fresh-2-live",
+  "claim": "Grades 20 new risk inputs on the hosted miner after the fix: 8 risky, 8 ordinary, 4 odd",
+  "command": "npx tsx test/fresh-txrisk-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:20:55.571Z",
+  "ms": 2433,
+  "commit": "23395c49adf75bbb03fef54834191d2ee1353638",
+  "dirty": false,
+  "raw": "evidence/raw/quality/txrisk-fresh-2-live.txt",
+  "sha256": "b016cedba7909041abd6f1dba610058e9ca78c53b02b84e3c1bd83e06807f9f7"
+}

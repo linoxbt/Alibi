@@ -35,7 +35,7 @@
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
 | Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
 | Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | not tested | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-not-queued.json) |
-| Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs | not measured | 395 | [proof](evidence/registrations/alibi-txrisk-rejection-1.json) |
+| Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected, fix built, update not yet sent | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/quality/txrisk-fresh-2-live.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | registered, not tested yet | 0 of 20 new inputs | not measured | 190 | [proof](evidence/quality/ip-fresh-live.json) |
