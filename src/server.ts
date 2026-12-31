@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
+import { combine, loadMixers, ORDINARY, readText, RULES, type RuleHit, textCheck } from "./miners/txrisk.js"; import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
 import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js"; import { inDrop, ipCheck, refreshDrop } from "./miners/ip.js"; import { btcTransferCheck, type Claim, type Moved, movedBy, transferCheck } from "./miners/transfer.js"; import { alertCheck, alertScore, type FQ, forecastCheck, forecastScore, geocode, levelOf as stormLevel, metSteps, nwsGrid, type Step } from "./miners/storm.js"; import { chainHint, levelOf, loadListed, type Listed, partsOf, type Resolved, resolveBtc, resolveEvm, txriskCheck } from "./miners/txrisk.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
@@ -303,31 +303,62 @@ app.get("/tx", async c => {
 const OFAC_FILES = ["sdn.csv", "cons_prim.csv"];
 const txrisk = txriskCheck(() => { const bad = staleLists(META, OFAC_FILES); if (bad.length) throw new Error(`the OFAC file is out of date (${bad.join("; ")})`); return LISTED; }, () => oldest(META, OFAC_FILES) ?? null);
 const EVM_TRY = ["ethereum", "base", "bnb", "arbitrum", "polygon", "optimism"];
+const MIXERS = loadMixers("snapshots/tornado-cash-ofac-2022.json"), textc = textCheck();
+// Transaction risk. The input is a hash, an address, a written description, or a description holding a hash or address.
+// Every part found is read: the text by the red-flag rules, each party against OFAC's crypto addresses and Tornado Cash's contracts,
+// and a found transaction's own signs. The score combines them: 1 - (1 - w1)(1 - w2)...
 app.get("/tx-risk", async c => {
   const text = z.string().trim().min(1, "transaction is missing").max(2000).parse(c.req.query("transaction") ?? c.req.query("tx") ?? c.req.query("tx_hash") ?? c.req.query("address"));
   const none = (why: string, extra: Record<string, unknown> = {}) => c.json({ transaction: text, risk_level: null, risk_score: null, signals: [], status: "cannot_clear", summary: why, ...extra });
   const { hashes, addresses } = partsOf(text), hint = chainHint(text);
-  let r: Resolved | null = null; const tried: string[] = [], errors: string[] = [];
+  // Words beyond the hash and addresses make it a description worth reading.
+  const words = text.replace(/0x[0-9a-f]{40,64}|\b[0-9a-f]{64}\b|\b(bc1|tb1|ltc1)[0-9a-z]{20,}|\bT[1-9A-HJ-NP-Za-km-z]{33}\b|\b[13][1-9A-HJ-NP-Za-km-z]{25,34}\b/gi, " ").match(/[a-z]{3,}/gi) ?? [];
+  const described = words.length >= 3;
+  let r: Resolved | null = null; const tried: string[] = [], errors: string[] = []; let missing = "";
   if (hashes.length) {
     const h = hashes[0], evm = h.startsWith("0x") || (hint !== null && hint !== "bitcoin"), btc = !h.startsWith("0x") && (hint === null || hint === "bitcoin");
     const chains = evm ? (hint && hint !== "bitcoin" ? [hint] : EVM_TRY) : [];
     const jobs: Promise<Resolved | null>[] = [...chains.map(ch => { tried.push(ch); return resolveEvm(ch, h.startsWith("0x") ? h : "0x" + h).catch(e => { errors.push(`${ch}: ${(e as Error).message}`); return null; }); }),
       ...(btc ? [(tried.push("bitcoin"), resolveBtc(h.replace(/^0x/, "")).catch(e => { errors.push(`bitcoin: ${(e as Error).message}`); return null; }))] : [])];
     r = (await Promise.all(jobs)).find(x => x) ?? null;
-    if (!r) return none(`Transaction ${h} was not found on ${tried.join(", ")}${errors.length ? `, and ${errors.length} node(s) could not answer (${errors.join("; ")})` : ""}. Its parties are unknown, so its risk was not graded. Name the chain to search only that one.`, { tx_hash: h, chains_searched: tried });
-  } else if (!addresses.length) return none("No transaction hash or wallet address was found in the text, so there was nothing to check. Send a transaction hash or an address.");
+    if (!r) { missing = `Transaction ${h} was not found on ${tried.join(", ")}${errors.length ? `, and ${errors.length} node(s) could not answer (${errors.join("; ")})` : ""}.`;
+      if (!described && !addresses.length) return none(`${missing} Its parties are unknown, so its risk was not graded. Name the chain to search only that one.`, { tx_hash: h, chains_searched: tried }); }
+  }
+  if (!r && !addresses.length && !described) return none("No transaction hash, wallet address or description of a payment was found in the text, so there was nothing to grade. Send a hash, an address, or a sentence describing the payment.");
   const parties = r ? r.parties : addresses;
-  const v = await withAlibi(txrisk, parties);
-  const seen = `${parties.length} part${parties.length === 1 ? "y" : "ies"} (${parties.join(", ")})`;
-  const sig = [`OFAC sanctioned crypto addresses: checked ${seen}.`, ...(r?.signals ?? [])];
-  if (v.status === "cannot_clear") return none(`The sanctions check could not be trusted, so no grade is given. ${v.why}`, { tx_hash: hashes[0] ?? null, chain: r?.chain ?? null, parties, signals: sig, alibi: v.alibi });
-  const hits = v.hits.map(h => `${h.party} is listed by ${h.list} for ${h.holder} (entry ${h.entry_id}, ${h.currency})`);
-  const score = v.status === "found" ? 0.97 : Math.min(0.84, 0.05 + (r?.extra ?? 0)), level = levelOf(score);
-  const signals = v.status === "found" ? [...hits.map(h => `Sanctions match: ${h}.`), ...sig] : [`No party is on OFAC's list of sanctioned crypto addresses.`, ...sig];
-  const what = r ? `Transaction ${hashes[0]} on ${r.chain}` : parties.length === 1 ? `Address ${parties[0]}` : `These ${parties.length} addresses`;
-  const summary = v.status === "found" ? `${r ? `${what} involves a sanctioned address: ${hits[0]}` : `${hits[0]}`}. US persons may not deal with it; stop and escalate before sending or accepting funds.`
-    : `${what}: ${level} risk. No party is on OFAC's sanctioned address list (${v.alibi.caught} of ${v.alibi.planted} listed controls caught).${r?.signals.length ? ` Also noted: ${r.signals.join(" ")}` : ""} The check covers sanctions only, not stolen funds or scams.`;
-  return c.json({ transaction: text, risk_level: level, risk_score: score, signals, status: v.status, summary, tx_hash: hashes[0] ?? null, chain: r?.chain ?? null, parties, alibi: v.alibi });
+  const signals: string[] = [], weights: number[] = [], parts: string[] = []; const alibi: Record<string, unknown> = {}; let anyClear = false, sanctioned: string[] = [];
+  // 1. The written description.
+  let ruleHits: RuleHit[] = [];
+  if (described) { const t = await withAlibi(textc, text); alibi.text = t.alibi;
+    if (t.status === "cannot_clear") return none(`The description rules could not be trusted, so no grade is given. ${t.why}`, { alibi });
+    ruleHits = readText(text); anyClear ||= t.status === "clear";
+    for (const h of ruleHits) { weights.push(h.weight); signals.push(`The description ${h.says} ("${h.matched}"; ${h.source}).`); }
+    if (!ruleHits.length) signals.push(`None of the ${RULES.length} red-flag rules matched the description (${t.alibi.caught} of ${t.alibi.planted} planted red flags caught).`);
+    parts.push("the description"); }
+  // 2. The parties: OFAC's crypto addresses, run blind, and Tornado Cash's own contracts.
+  if (parties.length) { const v = await withAlibi(txrisk, parties); alibi.sanctions = v.alibi;
+    if (v.status === "cannot_clear") return none(`The sanctions check could not be trusted, so no grade is given. ${v.why}`, { tx_hash: hashes[0] ?? null, chain: r?.chain ?? null, parties, alibi });
+    const seen = `${parties.length} part${parties.length === 1 ? "y" : "ies"} (${parties.join(", ")})`;
+    if (v.status === "found") { sanctioned = v.hits.map(h => `${h.party} is listed by ${h.list} for ${h.holder} (entry ${h.entry_id}, ${h.currency})`); weights.push(0.97); signals.push(...sanctioned.map(h => `Sanctions match: ${h}.`)); }
+    else { anyClear = true; signals.push(`OFAC sanctioned crypto addresses: none of ${seen} is listed.`); }
+    const mixed = parties.filter(p => MIXERS.has(p.toLowerCase()));
+    if (mixed.length) { weights.push(0.65); signals.push(`${mixed.join(", ")} ${mixed.length === 1 ? "is a Tornado Cash contract" : "are Tornado Cash contracts"}, named by OFAC in 2022 and delisted in March 2025. Funds through a mixer hide where they came from.`); }
+    parts.push(seen); }
+  // 3. What the found transaction itself shows.
+  if (r) { if (r.extra > 0) weights.push(r.extra); signals.push(...r.signals); }
+  if (missing) signals.push(`${missing} The grade rests on the description alone.`);
+  let score = combine(weights); const strong = weights.some(w => w >= 0.5);
+  if (!strong && described && ORDINARY.test(text)) { score *= 0.6; signals.push("The description reads as an ordinary, recurring kind of payment, which lowers the score."); }
+  score = Math.round(Math.min(0.99, Math.max(0.03, score || 0.05)) * 1e6) / 1e6; const level = levelOf(score);
+  const what = r ? `Transaction ${hashes[0]} on ${r.chain}` : !described && parties.length === 1 ? `Address ${parties[0]}` : !described ? `These ${parties.length} addresses` : "This transaction";
+  const why = sanctioned.length ? `it involves a sanctioned address: ${sanctioned[0]}. US persons may not deal with it; stop and escalate`
+    : weights.length ? `${[...ruleHits.map(h => h.says), ...(signals.find(s => s.includes("Tornado Cash")) ? ["touches a Tornado Cash contract"] : []), ...(r?.signals.length ? [r.signals[0].replace(/\.$/, "").toLowerCase()] : [])].slice(0, 3).join("; ")}`
+    : "no red flag was found in what was read";
+  const advice = level === "CRITICAL" ? " Do not proceed." : level === "HIGH" ? " Hold it and review before sending or accepting funds." : level === "MEDIUM" ? " Check the counterparty before going ahead." : "";
+  const limits = described && !parties.length ? " Only the description was read; no hash or address was given to check on chain." : !described ? " The check covers sanctions and Tornado Cash only, not stolen funds or scams." : "";
+  const summary = `${what}: ${level} risk, because ${why}.${advice}${limits}`;
+  return c.json({ transaction: text, risk_level: level, risk_score: score, signals, status: weights.length ? "found" : anyClear ? "clear" : "cannot_clear", summary,
+    tx_hash: hashes[0] ?? null, chain: r?.chain ?? null, parties, read: parts, alibi });
 });
 // Storm risk for a place: Nominatim finds it; in the US, NWS alerts for its zone and county decide SEVERE and HIGH, and the NWS grid gives gusts and rain;
 // elsewhere, MET Norway's forecast gives them, and the summary says no official alert source was read.

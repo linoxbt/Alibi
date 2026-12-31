@@ -31,3 +31,23 @@ test("a broken or empty list answers cannot_clear, never clear", async () => {
 test("scores map to the contract's four grades", () => {
   expect(levelOf(0.05)).toBe("LOW"); expect(levelOf(0.4)).toBe("MEDIUM"); expect(levelOf(0.84)).toBe("HIGH"); expect(levelOf(0.97)).toBe("CRITICAL");
 });
+
+import { combine, readText, RULES, textCheck } from "../src/miners/txrisk.js";
+test("every red-flag rule fires on its own examples, and only on words, not on a plain sentence", () => {
+  for (const r of RULES) for (const e of r.examples) expect(readText(e).map(h => h.rule), `${r.id}: ${e}`).toContain(r.id);
+  for (const p of ["A payment was made on Tuesday afternoon.", "The transfer went out from the business account. It was 120 dollars for office chairs."]) expect(readText(p)).toEqual([]);
+});
+test("a negation just before a match stops the rule", () => {
+  expect(readText("no mixer was used and the wallet is not new").map(h => h.rule)).not.toContain("mixer");
+  expect(readText("the funds went through a mixer").map(h => h.rule)).toContain("mixer");
+});
+test("a threshold named in the text is not read as the amount moved", () => {
+  expect(readText("a wire just under $10,000").some(h => h.rule === "large_amount")).toBe(false);
+  expect(readText("a wire of $250,000").find(h => h.rule === "large_amount")?.weight).toBe(0.2);
+});
+test("weights combine without passing 1", () => { expect(combine([])).toBe(0); expect(combine([0.5, 0.5])).toBeCloseTo(0.75); expect(combine([0.97, 0.9, 0.9])).toBeLessThan(1); });
+test("the description check clears only with its planted red flags caught, and a broken reader is refused", async () => {
+  const ok = await withAlibi(textCheck(), "Paid the rent for March to the landlord."); expect(ok.status).toBe("clear"); expect(ok.alibi.caught).toBe(3);
+  const broken = { ...textCheck(), lookup: async () => [] }; expect((await withAlibi(broken, "Paid the rent for March.")).status).toBe("cannot_clear");
+  const thrown = { ...textCheck(), lookup: async () => { throw new Error("rules not loaded"); } }; expect((await withAlibi(thrown, "Paid the rent.")).status).toBe("cannot_clear");
+});

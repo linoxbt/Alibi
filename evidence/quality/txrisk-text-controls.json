@@ -1,0 +1,12 @@
+{
+  "id": "quality/txrisk-text-controls",
+  "claim": "Clears ordinary payment descriptions only with 3 of 3 planted red flags caught and the dud ignored, and refuses a broken rule reader",
+  "command": "npx tsx test/run-txrisk-text.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:19:06.619Z",
+  "ms": 710,
+  "commit": "cc2383962232c06b4476280b779f250670a6c142",
+  "dirty": true,
+  "raw": "evidence/raw/quality/txrisk-text-controls.txt",
+  "sha256": "7e26ed93b176f99a126ab4066c1f205ec1ffeb7cd94de4ba7885b2c42f5399ae"
+}
