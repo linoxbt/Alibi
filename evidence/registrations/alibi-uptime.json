@@ -2,12 +2,12 @@
   "slug": "alibi-uptime",
   "intent": "SERVER_UPTIME_MONITOR_GENERAL",
   "registration_id": "7848",
-  "tx": "0x218b6ec166872e437e7184a1a98fc43c34d8f8e088a2e2f171307b0d43cced8d",
-  "block": 12442576,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/3bf0fa5239e0f1e143f2c694db3d347e27c4b3c2/yaml/alibi-uptime.yaml",
-  "yaml_sha256": "0xe59c357480d2d0408501ab7fab6b17e46b5398e4f7288d919dcd42df559bb762",
+  "tx": "0x5096392615763339744f5d4b209274eb80b425b53324c7a506ae2f27e927d627",
+  "block": 12448682,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-uptime.yaml",
+  "yaml_sha256": "0x50737fc5be210f243f3c23a54b561abb3de661aac6e4d197f23ed6ea0673313b",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-30T11:13:01.933Z"
+  "sent_at": "2026-12-31T11:03:15.630Z"
 }

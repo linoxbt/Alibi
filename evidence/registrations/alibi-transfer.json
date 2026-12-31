@@ -1,12 +1,13 @@
 {
-  "id": "registrations/alibi-transfer",
-  "claim": "alibi-transfer registered on the Telegraph diamond",
-  "command": "node scripts/broadcast-signed.mjs alibi-transfer evidence/registrations/alibi-transfer-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/319baa50ae46b1db1d3c961fa7e92d788afcd1b7/yaml/alibi-transfer.yaml",
-  "exit_code": 0,
-  "ran_at": "2026-12-31T08:09:55.623Z",
-  "ms": 13644,
-  "commit": "319baa50ae46b1db1d3c961fa7e92d788afcd1b7",
-  "dirty": true,
-  "raw": "evidence/raw/registrations/alibi-transfer.txt",
-  "sha256": "af919d1d2711d15b9eb17abdf3d2076f802c17b0380d48b31538b926c1556d6a"
+  "slug": "alibi-transfer",
+  "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+  "registration_id": "7888",
+  "tx": "0xb3ec92069c001d12559e73620a4babb2d0101ebfe33ea5ee528f601365b9f46b",
+  "block": 12448667,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-transfer.yaml",
+  "yaml_sha256": "0xee8d8a6c33c3c0ad0c72f67ba20f08c3826852860e26a0479af47ea12ebc5e92",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-31T11:00:15.570Z"
 }
