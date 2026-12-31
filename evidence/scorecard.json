@@ -196,7 +196,7 @@
     },
     "alibi-txrisk": {
       "id": 7873,
-      "state": "rejected, fix built, update not yet sent",
+      "state": "rejected once, update sent, waiting for retest",
       "false_clears": "0 of 20 new inputs graded LOW when risky; 19 of 20 right",
       "p95_ms": 234,
       "proof": "evidence/quality/txrisk-fresh-2-live.json",

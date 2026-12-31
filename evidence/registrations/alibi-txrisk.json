@@ -1,12 +1,13 @@
 {
-  "id": "registrations/alibi-txrisk",
-  "claim": "alibi-txrisk registered on the Telegraph diamond",
-  "command": "node scripts/broadcast-signed.mjs alibi-txrisk evidence/registrations/alibi-txrisk-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/5a5890121c9a84efe01ee4b97d6be01791221575/yaml/alibi-txrisk.yaml",
-  "exit_code": 0,
-  "ran_at": "2026-12-30T21:24:04.250Z",
-  "ms": 13398,
-  "commit": "5a5890121c9a84efe01ee4b97d6be01791221575",
-  "dirty": true,
-  "raw": "evidence/raw/registrations/alibi-txrisk.txt",
-  "sha256": "57f461010136dcdadca5c7718705701ab1134e9066646051199e32f868d2f857"
+  "slug": "alibi-txrisk",
+  "intent": "TRANSACTION_RISK_GENERAL",
+  "registration_id": "7873",
+  "tx": "0xc7905f2301d322c6142c85901afb12f381ffab570a64302ed99692d15f476a7b",
+  "block": 12447954,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/cb1ef4501dac61667fc09a03648b062217a78e7e/yaml/alibi-txrisk.yaml",
+  "yaml_sha256": "0x290d215525212d72c374aa8942ded5cf0aa10de4ac71e4c0faa311c7c24a5b2f",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2026-12-31T08:22:50.666Z"
 }
