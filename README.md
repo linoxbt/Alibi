@@ -36,7 +36,7 @@
 | Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
 | Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | approved | 0 of 20 new inputs | not measured | 679 | [proof](evidence/registrations/alibi-uptime-approved.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/registrations/alibi-txrisk-rejection-2.json) |
-| Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
+| Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | active and routable, not graded (inconclusive) | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | rejected three times, stopped | 0 of 20 new inputs | not measured | 181 | [proof](evidence/quality/ip-fresh-6-live.json) |
 | Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | update sent, waiting for the network (third try) | 0 of 20 new inputs | not measured | 2448 | [proof](evidence/quality/transfer-fresh-5-live.json) |
@@ -88,6 +88,7 @@
 - The first Telegraph MCP attempts failed: Node's fetch skipped the session proxy, so the key never reached the backend (401), then the account had no deposit. Both are recorded. After the fix and the deposit, 3 questions were answered on 31 December for $0.04 in total, with payment receipts. A question on a second date is still to come. Proof: evidence/mcp/00-key-refused.json, evidence/mcp/00-no-balance.json, evidence/mcp/01.json, evidence/mcp/02.json, evidence/mcp/03.json.
 - A local ip run on 31 December had 17 inputs instead of 20, by mistake in the test; it passed 17 of 17 and was run again with 20. Proof: evidence/quality/ip-fresh-4-local.json, evidence/quality/ip-fresh-5-local.json.
 - alibi-ip was rejected a third time (0 of 4) after the update that answered every point in the intent description. Our 20-input run passed 20 of 20, which shows our tests do not measure what the network grades. Proof: evidence/registrations/alibi-ip-rejection-3.json.
+- alibi-vat was never graded: the network marked it inconclusive after 24 hours with 0 questions asked, cause on the network side. Not counted as past the entry test. Proof: evidence/registrations/alibi-vat-verdict-1.json.
 
 ## Check the score yourself
 

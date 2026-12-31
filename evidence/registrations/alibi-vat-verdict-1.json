@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-vat-verdict-1",
+  "claim": "Network verdict on alibi-vat: inconclusive, 0 questions asked, the network could not validate it on its side within 24 hours; active and routable",
+  "command": "curl -s -m 30 https://devnode.telegraphprotocol.com/api/miners/7872/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T23:25:57.280Z",
+  "ms": 619,
+  "commit": "ce48920e0341cba2e7fd2509ef22db61610d72b4",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-vat-verdict-1.txt",
+  "sha256": "5a442315cdb77648f721f817d34cfce4b3ed71f71ca940504f0df1e63c3fa581"
+}
