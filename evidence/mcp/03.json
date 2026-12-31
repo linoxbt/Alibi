@@ -1,0 +1,12 @@
+{
+  "id": "mcp/03",
+  "claim": "Two more Telegraph MCP questions on 31 December: account before, two asks, account after",
+  "command": "node scripts/mcp-ask.mjs [[\"telegraph_account\",{}],[\"telegraph_ask\",{\"question\":\"What is the CVSS v3 base score of CVE-2021-44228, and is it on the CISA known exploited list?\",\"max_budget_usd\":0.26}],[\"telegraph_ask\",{\"question\":\"What is the weather forecast for Lagos, Nigeria for the next 24 hours?\",\"max_budget_usd\":0.26}],[\"telegraph_account\",{}]]",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:37:58.289Z",
+  "ms": 41711,
+  "commit": "2ca5d0325eb3c275454eaddd6ab9a69191cde2d0",
+  "dirty": true,
+  "raw": "evidence/raw/mcp/03.txt",
+  "sha256": "ca5d7a7e53dd93bcd725d1f25d043ff52fe15cf674683eee9607fa324474ee73"
+}
