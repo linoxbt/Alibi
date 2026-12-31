@@ -1,12 +1,12 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 14 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 31 December 2026.
+**Every "clear" needs an alibi.** 15 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 31 December 2026.
 
 ## Score
 
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
-| Miners past the network's entry test | 14 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
+| Miners past the network's entry test | 15 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
@@ -31,15 +31,15 @@
 | Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | 7849 | approved | 0 of 20 new inputs | not measured | 1170 | [proof](evidence/registrations/alibi-filings-approved.json) |
 | Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 7847 | approved | 0 of 20 new inputs | not measured | 2637 | [proof](evidence/registrations/alibi-registry-approved.json) |
 | Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | approved | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-approved.json) |
-| Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
+| Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | 7895 | registered, not tested yet | 0 of 20 new inputs | not measured | 818 | [proof](evidence/quality/triage-fresh-live-2.json) |
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
 | Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
-| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | update sent, waiting for the network | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-update-1.json) |
+| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | approved | 0 of 20 new inputs | not measured | 679 | [proof](evidence/registrations/alibi-uptime-approved.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/registrations/alibi-txrisk-rejection-2.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
-| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | update sent, waiting for the network | 0 of 20 new inputs | not measured | 190 | [proof](evidence/registrations/alibi-ip-update-1.json) |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | rejected | 0 of 20 new inputs | not measured | 3551 | [proof](evidence/registrations/alibi-transfer-rejection-1.json) |
+| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | rejected | 0 of 20 new inputs | not measured | 190 | [proof](evidence/registrations/alibi-ip-rejection-1.json) |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | update sent, waiting for the network | 0 of 20 new inputs | not measured | 2236 | [proof](evidence/quality/transfer-fresh-3-live.json) |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
 | Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
 
@@ -68,9 +68,9 @@
 - alibi-filings was rejected once: it answered 400 to periods it could not read. It now answers for the last 12 months and says so, and passed 2 of 3 graded answers on its second file. Proof: evidence/registrations/alibi-filings-approved.json.
 - The first rejections of alibi-tx, alibi-blocklists and alibi-filings on 30 December were read from the network but not saved with the recorder. The network has since replaced them with the second results, so no proof file exists for them.
 - The Phishing.Database download failed on the hosted miner from 10:36 UTC on 30 December. alibi-blocklists then got 2 of 20 right on its live run. A copy of the list from 11:42 UTC is now loaded when the download fails, and the next live run got 20 of 20. Proof: evidence/quality/blocklists-fresh-live-2.json and blocklists-fresh-live-3.json.
-- alibi-uptime was registered as miner 7848 but never tested: the network shows its intent as not_queued. Proof: evidence/registrations/alibi-uptime-not-queued.json.
+- alibi-uptime sat untested from its registration until 31 December, because the network refused its YAML for a missing intent_mapping block. After the fix it passed 3 of 4. Proof: evidence/registrations/alibi-uptime-not-queued.json, evidence/registrations/alibi-uptime-approved.json.
 - alibi-uptime got 19 of 20 right on its live run. Proof: evidence/quality/uptime-fresh-live.json.
-- alibi-triage is built but not registered. It needs an NVD API key set on the hosted service, which the human has not added yet.
+- alibi-triage was held back for an NVD API key, then registered on 31 December without one. Without a key NVD allows 5 calls in 30 seconds for triage and alibi-cve together; past that the miner answers from its last copy or CVE.org, or says it could not check. Proof: evidence/registrations/alibi-triage.json.
 - alibi-packages answers cannot_clear for code snippets and web addresses. It reviews published npm and PyPI versions only.
 - 5 of the 22 planned miners are not built yet.
 - alibi-hash was rejected on 30 December: it answered HTTP 400 to both of the network's questions, which counts as no answer. It turned down a hash written with a prefix such as sha256:, or with quotes or a file name. It now reads those, and a live run got 10 of 10 such inputs right. Proof: evidence/registrations/alibi-hash-rejection.json and evidence/quality/hash-fresh-live-2.json.
@@ -80,6 +80,9 @@
 - alibi-vat covers Finland and Norway only. The EU's VIES service, which the spec planned to use, forbids retransmitting its answers, so VAT numbers from the other 25 EU countries are answered cannot_clear. Proof: evidence/sources.json and evidence/quality/vat-fresh-live-2.json.
 - alibi-vat's first hosted run failed 3 of 20: the Finnish register answered HTTP 429 to a burst of calls. Records are now kept as long as its cache header allows and calls are spaced out; the second run got 20 of 20. Proof: evidence/quality/vat-fresh-live.json and evidence/quality/vat-fresh-live-2.json.
 - The network refused the YAML for alibi-transfer, alibi-ip and alibi-uptime: "intent_mapping is required". Their intents publish no answer fields, so the YAML builder left the block out. alibi-uptime sat untested for this reason since it was registered. Fixed and updated on 31 December. Proof: evidence/registrations/alibi-transfer-update-2.json.
+- alibi-transfer was rejected on its first real test: 0 of 4 graded answers. alibi-ip was rejected on its first real test: 1 of 4. Proof: evidence/registrations/alibi-transfer-rejection-1.json, evidence/registrations/alibi-ip-rejection-1.json.
+- A transfer run on 31 December scored 19 of 20 because the test itself picked a reverted transaction as a true claim; the miner answered that it moved nothing, which is right. Proof: evidence/quality/transfer-fresh-2-local.json.
+- The first hosted run after the transfer fix had a slowest reply of 9.0 seconds, over the 8 second limit. After keeping controls for 10 minutes the slowest was 2.3 seconds. Proof: evidence/quality/transfer-fresh-2-live.json, evidence/quality/transfer-fresh-3-live.json.
 
 ## Check the score yourself
 

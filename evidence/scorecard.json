@@ -3,7 +3,7 @@
   "rows": [
     {
       "measure": "Miners past the network's entry test",
-      "result": "14 of 22",
+      "result": "15 of 22",
       "target": "18 or more",
       "pass": false,
       "proof": "evidence/registrations/"
@@ -180,11 +180,11 @@
     },
     "alibi-uptime": {
       "id": 7848,
-      "state": "update sent, waiting for the network",
-      "false_clears": "not measured",
+      "state": "approved",
+      "false_clears": "0 of 20 new inputs",
       "p95_ms": 679,
-      "proof": "evidence/registrations/alibi-uptime-update-1.json",
-      "note": "the network refused its YAML for a missing intent_mapping block, so it was never tested; fixed on 31 December"
+      "proof": "evidence/registrations/alibi-uptime-approved.json",
+      "note": "3 of 4 graded questions passed, after its YAML was fixed on 31 December. Fresh run: 19 of 20, no up site called down"
     },
     "alibi-vat": {
       "id": 7872,
@@ -212,19 +212,27 @@
     },
     "alibi-transfer": {
       "id": 7888,
-      "state": "rejected",
+      "state": "update sent, waiting for the network",
       "false_clears": "0 of 20 new inputs",
-      "p95_ms": 3551,
-      "proof": "evidence/registrations/alibi-transfer-rejection-1.json",
-      "note": "tested once after the YAML fix: answered 4 of 4, 0 of 4 graded answers scored at least halfway, 3 needed"
+      "p95_ms": 2236,
+      "proof": "evidence/quality/transfer-fresh-3-live.json",
+      "note": "rejected once (0 of 4). Fixed on 31 December: other parameter names, chain found when none is named, sender checked. Hosted run: 20 of 20, slowest 2.3 s. Update: evidence/registrations/alibi-transfer-update-3.json"
     },
     "alibi-ip": {
       "id": 7890,
-      "state": "update sent, waiting for the network",
+      "state": "rejected",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 190,
-      "proof": "evidence/registrations/alibi-ip-update-1.json",
-      "note": "IPsum, Spamhaus DROP matched by range, Tor exit list; for IPv6 only DROP is read, and the answer says so. The first YAML was refused for a missing intent_mapping block; fixed on 31 December"
+      "proof": "evidence/registrations/alibi-ip-rejection-1.json",
+      "note": "tested once after the YAML fix: answered 4 of 4, 1 of 4 graded answers scored at least halfway, 3 needed. IPsum, Spamhaus DROP by range, Tor exit list"
+    },
+    "alibi-triage": {
+      "id": 7895,
+      "state": "registered, not tested yet",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 818,
+      "proof": "evidence/quality/triage-fresh-live-2.json",
+      "note": "registered at 11:54 UTC on 31 December. Hosted run: 18 of 20; both misses answered cannot_clear, none wrong. NVD is read without a key, so heavy use runs into its limit of 5 calls in 30 seconds"
     }
   },
   "misses": [
@@ -251,9 +259,9 @@
     "alibi-filings was rejected once: it answered 400 to periods it could not read. It now answers for the last 12 months and says so, and passed 2 of 3 graded answers on its second file. Proof: evidence/registrations/alibi-filings-approved.json.",
     "The first rejections of alibi-tx, alibi-blocklists and alibi-filings on 30 December were read from the network but not saved with the recorder. The network has since replaced them with the second results, so no proof file exists for them.",
     "The Phishing.Database download failed on the hosted miner from 10:36 UTC on 30 December. alibi-blocklists then got 2 of 20 right on its live run. A copy of the list from 11:42 UTC is now loaded when the download fails, and the next live run got 20 of 20. Proof: evidence/quality/blocklists-fresh-live-2.json and blocklists-fresh-live-3.json.",
-    "alibi-uptime was registered as miner 7848 but never tested: the network shows its intent as not_queued. Proof: evidence/registrations/alibi-uptime-not-queued.json.",
+    "alibi-uptime sat untested from its registration until 31 December, because the network refused its YAML for a missing intent_mapping block. After the fix it passed 3 of 4. Proof: evidence/registrations/alibi-uptime-not-queued.json, evidence/registrations/alibi-uptime-approved.json.",
     "alibi-uptime got 19 of 20 right on its live run. Proof: evidence/quality/uptime-fresh-live.json.",
-    "alibi-triage is built but not registered. It needs an NVD API key set on the hosted service, which the human has not added yet.",
+    "alibi-triage was held back for an NVD API key, then registered on 31 December without one. Without a key NVD allows 5 calls in 30 seconds for triage and alibi-cve together; past that the miner answers from its last copy or CVE.org, or says it could not check. Proof: evidence/registrations/alibi-triage.json.",
     "alibi-packages answers cannot_clear for code snippets and web addresses. It reviews published npm and PyPI versions only.",
     "5 of the 22 planned miners are not built yet.",
     "alibi-hash was rejected on 30 December: it answered HTTP 400 to both of the network's questions, which counts as no answer. It turned down a hash written with a prefix such as sha256:, or with quotes or a file name. It now reads those, and a live run got 10 of 10 such inputs right. Proof: evidence/registrations/alibi-hash-rejection.json and evidence/quality/hash-fresh-live-2.json.",
@@ -262,7 +270,10 @@
     "alibi-blocklists was rejected a third time on 30 December, after CERT Polska and DNS4EU were added: 1 of 5 graded answers again, although a live run of 20 new inputs got 20 of 20 right. Proof: evidence/registrations/alibi-blocklists-rejection-3.json and evidence/quality/blocklists-fresh-live-4.json.",
     "alibi-vat covers Finland and Norway only. The EU's VIES service, which the spec planned to use, forbids retransmitting its answers, so VAT numbers from the other 25 EU countries are answered cannot_clear. Proof: evidence/sources.json and evidence/quality/vat-fresh-live-2.json.",
     "alibi-vat's first hosted run failed 3 of 20: the Finnish register answered HTTP 429 to a burst of calls. Records are now kept as long as its cache header allows and calls are spaced out; the second run got 20 of 20. Proof: evidence/quality/vat-fresh-live.json and evidence/quality/vat-fresh-live-2.json.",
-    "The network refused the YAML for alibi-transfer, alibi-ip and alibi-uptime: \"intent_mapping is required\". Their intents publish no answer fields, so the YAML builder left the block out. alibi-uptime sat untested for this reason since it was registered. Fixed and updated on 31 December. Proof: evidence/registrations/alibi-transfer-update-2.json."
+    "The network refused the YAML for alibi-transfer, alibi-ip and alibi-uptime: \"intent_mapping is required\". Their intents publish no answer fields, so the YAML builder left the block out. alibi-uptime sat untested for this reason since it was registered. Fixed and updated on 31 December. Proof: evidence/registrations/alibi-transfer-update-2.json.",
+    "alibi-transfer was rejected on its first real test: 0 of 4 graded answers. alibi-ip was rejected on its first real test: 1 of 4. Proof: evidence/registrations/alibi-transfer-rejection-1.json, evidence/registrations/alibi-ip-rejection-1.json.",
+    "A transfer run on 31 December scored 19 of 20 because the test itself picked a reverted transaction as a true claim; the miner answered that it moved nothing, which is right. Proof: evidence/quality/transfer-fresh-2-local.json.",
+    "The first hosted run after the transfer fix had a slowest reply of 9.0 seconds, over the 8 second limit. After keeping controls for 10 minutes the slowest was 2.3 seconds. Proof: evidence/quality/transfer-fresh-2-live.json, evidence/quality/transfer-fresh-3-live.json."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",

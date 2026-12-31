@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-transfer-update-3",
+  "claim": "Update alibi-transfer (7888) after the 0 of 4 rejection: other parameter names, chain search, sender check",
+  "command": "node scripts/broadcast-signed.mjs alibi-transfer evidence/registrations/alibi-transfer-update-signed-2.json https://raw.githubusercontent.com/linoxbt/Alibi/12dcf2e76318f88a5b9fe513689caeb1cbf2fec2/yaml/alibi-transfer.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:13:04.206Z",
+  "ms": 13589,
+  "commit": "12dcf2e76318f88a5b9fe513689caeb1cbf2fec2",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-transfer-update-3.txt",
+  "sha256": "bd5db4a1a920f24205727f849e997b87ac2ff01c6a51cf51c8a9ee4da9124556"
+}
