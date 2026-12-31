@@ -1,12 +1,12 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 13 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
+**Every "clear" needs an alibi.** 14 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 31 December 2026.
 
 ## Score
 
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
-| Miners past the network's entry test | 11 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
+| Miners past the network's entry test | 14 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
@@ -30,16 +30,16 @@
 | Alibi Wallet Balance | `WALLET_BALANCE_CHECK_GENERAL` | 7801 | approved | 0 of 20 new inputs | not measured | 563 | [proof](evidence/registrations/alibi-balance-approved.json) |
 | Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | 7849 | approved | 0 of 20 new inputs | not measured | 1170 | [proof](evidence/registrations/alibi-filings-approved.json) |
 | Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 7847 | approved | 0 of 20 new inputs | not measured | 2637 | [proof](evidence/registrations/alibi-registry-approved.json) |
-| Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | rejected | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-rejection-2.json) |
+| Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | approved | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-approved.json) |
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
 | Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
-| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | not tested | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-not-queued.json) |
+| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | update sent, waiting for the network | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-update-1.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/registrations/alibi-txrisk-rejection-2.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
-| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | registered, not tested yet | 0 of 20 new inputs | not measured | 190 | [proof](evidence/quality/ip-fresh-live.json) |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | registered, not tested yet | 0 of 20 new inputs | not measured | 3551 | [proof](evidence/quality/transfer-fresh-live.json) |
+| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | update sent, waiting for the network | 0 of 20 new inputs | not measured | 190 | [proof](evidence/registrations/alibi-ip-update-1.json) |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | update sent, waiting for the network | 0 of 20 new inputs | not measured | 3551 | [proof](evidence/registrations/alibi-transfer-update-2.json) |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
 | Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
 
@@ -79,6 +79,7 @@
 - alibi-blocklists was rejected a third time on 30 December, after CERT Polska and DNS4EU were added: 1 of 5 graded answers again, although a live run of 20 new inputs got 20 of 20 right. Proof: evidence/registrations/alibi-blocklists-rejection-3.json and evidence/quality/blocklists-fresh-live-4.json.
 - alibi-vat covers Finland and Norway only. The EU's VIES service, which the spec planned to use, forbids retransmitting its answers, so VAT numbers from the other 25 EU countries are answered cannot_clear. Proof: evidence/sources.json and evidence/quality/vat-fresh-live-2.json.
 - alibi-vat's first hosted run failed 3 of 20: the Finnish register answered HTTP 429 to a burst of calls. Records are now kept as long as its cache header allows and calls are spaced out; the second run got 20 of 20. Proof: evidence/quality/vat-fresh-live.json and evidence/quality/vat-fresh-live-2.json.
+- The network refused the YAML for alibi-transfer, alibi-ip and alibi-uptime: "intent_mapping is required". Their intents publish no answer fields, so the YAML builder left the block out. alibi-uptime sat untested for this reason since it was registered. Fixed and updated on 31 December. Proof: evidence/registrations/alibi-transfer-update-2.json.
 
 ## Check the score yourself
 

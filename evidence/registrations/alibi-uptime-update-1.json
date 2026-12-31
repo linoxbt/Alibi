@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-uptime-update-1",
+  "claim": "Update alibi-uptime (7848) to the YAML with intent_mapping",
+  "command": "node scripts/broadcast-signed.mjs alibi-uptime evidence/registrations/alibi-uptime-update-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-uptime.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:03:06.103Z",
+  "ms": 13433,
+  "commit": "2e9dd4e278b37793fdf57692ede2b4894f8f886d",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-uptime-update-1.txt",
+  "sha256": "75f761292def591cc0c16ac5bc5ea44cadcb0cd79585b9967bcc549b201e021a"
+}

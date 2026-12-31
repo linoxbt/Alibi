@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-transfer-update-2",
+  "claim": "Update alibi-transfer (7888) to the YAML with intent_mapping",
+  "command": "node scripts/broadcast-signed.mjs alibi-transfer evidence/registrations/alibi-transfer-update-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-transfer.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:00:04.580Z",
+  "ms": 14889,
+  "commit": "2e9dd4e278b37793fdf57692ede2b4894f8f886d",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-transfer-update-2.txt",
+  "sha256": "4f9b2001b9dece826519f81d3ae4d7e9dba2d32bcc8eacc9a7522c31bf21974e"
+}

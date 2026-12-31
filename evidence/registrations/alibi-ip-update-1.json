@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip-update-1",
+  "claim": "Update alibi-ip (7890) to the YAML with intent_mapping",
+  "command": "node scripts/broadcast-signed.mjs alibi-ip evidence/registrations/alibi-ip-update-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-ip.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:01:44.864Z",
+  "ms": 8961,
+  "commit": "2e9dd4e278b37793fdf57692ede2b4894f8f886d",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-ip-update-1.txt",
+  "sha256": "9a6222af5f1fe9ed24fc329931a41b5ba37c95b3c2b579a8de4fc6f431a82d92"
+}

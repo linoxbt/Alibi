@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-tx-approved",
+  "claim": "The network approved alibi-tx: 4 of 5 graded questions, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7844/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T10:59:56.409Z",
+  "ms": 635,
+  "commit": "2e9dd4e278b37793fdf57692ede2b4894f8f886d",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-tx-approved.txt",
+  "sha256": "dac5dcb5d1f186a9d9d6143342fbdfce72849687106d0c881f8861913073059f"
+}
