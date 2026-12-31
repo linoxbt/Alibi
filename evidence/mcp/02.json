@@ -1,0 +1,12 @@
+{
+  "id": "mcp/02",
+  "claim": "First paid Telegraph MCP question: account before, one ask, account after",
+  "command": "node scripts/mcp-ask.mjs [[\"telegraph_account\",{}],[\"telegraph_ask\",{\"question\":\"What is the current price of bitcoin in US dollars?\",\"max_budget_usd\":0.26}],[\"telegraph_account\",{}]]",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:37:18.182Z",
+  "ms": 29013,
+  "commit": "2ca5d0325eb3c275454eaddd6ab9a69191cde2d0",
+  "dirty": false,
+  "raw": "evidence/raw/mcp/02.txt",
+  "sha256": "c52fcc4e7bf7e628279d9ab4ccd848ad8ec5ec110ffd9cfb6a70386c02e19950"
+}
