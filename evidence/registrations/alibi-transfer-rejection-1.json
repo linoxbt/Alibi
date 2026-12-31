@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-transfer-rejection-1",
+  "claim": "The network tested alibi-transfer and rejected it: 0 of 4 graded answers",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7888/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:15:31.105Z",
+  "ms": 941,
+  "commit": "428cabc81a811f4628d9fd221e435b3b9228ee8e",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-transfer-rejection-1.txt",
+  "sha256": "55d8dc18c58cf6f65e6750066c6c4b615f6358c968ddb7d65645b83a1d9f6ed7"
+}

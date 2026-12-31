@@ -212,11 +212,11 @@
     },
     "alibi-transfer": {
       "id": 7888,
-      "state": "update sent, waiting for the network",
+      "state": "rejected",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 3551,
-      "proof": "evidence/registrations/alibi-transfer-update-2.json",
-      "note": "reads Transfer logs and the token's own decimals; a false claim about a real transaction is answered with what it did move. The first YAML was refused for a missing intent_mapping block; fixed on 31 December"
+      "proof": "evidence/registrations/alibi-transfer-rejection-1.json",
+      "note": "tested once after the YAML fix: answered 4 of 4, 0 of 4 graded answers scored at least halfway, 3 needed"
     },
     "alibi-ip": {
       "id": 7890,
