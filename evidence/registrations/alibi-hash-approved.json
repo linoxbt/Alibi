@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-hash-approved",
+  "claim": "The network approved alibi-hash",
+  "command": "curl -s -m 30 https://devnode.telegraphprotocol.com/api/miners/7845/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:10:16.839Z",
+  "ms": 901,
+  "commit": "319baa50ae46b1db1d3c961fa7e92d788afcd1b7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-hash-approved.txt",
+  "sha256": "cff09634756ce97a1ee6230f21fb21023f423e87759538f16994521816a6b2ec"
+}

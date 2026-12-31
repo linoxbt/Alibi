@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-storm-approved",
+  "claim": "The network approved alibi-storm",
+  "command": "curl -s -m 30 https://devnode.telegraphprotocol.com/api/miners/7874/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:10:17.794Z",
+  "ms": 892,
+  "commit": "319baa50ae46b1db1d3c961fa7e92d788afcd1b7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-storm-approved.txt",
+  "sha256": "d4611f2a5a671e0622433061015a518f0434d72d9e410fbe62f8489cdb02d23a"
+}

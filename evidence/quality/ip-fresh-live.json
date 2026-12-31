@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-fresh-live",
+  "claim": "Checks 20 new addresses on the hosted miner: 8 listed, 8 public services, 4 odd",
+  "command": "npx tsx test/fresh-ip.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:06:25.955Z",
+  "ms": 3893,
+  "commit": "319baa50ae46b1db1d3c961fa7e92d788afcd1b7",
+  "dirty": false,
+  "raw": "evidence/raw/quality/ip-fresh-live.txt",
+  "sha256": "7312a35cd73d0394959b7b7a871123edb696808c92fba209e48a668927d198b1"
+}

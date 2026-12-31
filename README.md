@@ -1,6 +1,6 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 11 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
+**Every "clear" needs an alibi.** 13 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 30 December 2026.
 
 ## Score
 
@@ -33,15 +33,15 @@
 | Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | rejected | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-rejection-2.json) |
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
-| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | rejected | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-rejection.json) |
+| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
 | Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | not tested | not measured | not measured | 679 | [proof](evidence/registrations/alibi-uptime-not-queued.json) |
-| Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | registered, not tested yet | 0 of 20 new inputs | not measured | 395 | [proof](evidence/quality/txrisk-fresh-live.json) |
+| Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs | not measured | 395 | [proof](evidence/registrations/alibi-txrisk-rejection-1.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
-| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | not measured | not measured | not measured | not measured | not measured | - |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | not measured | built, not registered | 0 of 20 new inputs | not measured | 3551 | [proof](evidence/quality/transfer-fresh-live.json) |
+| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | not measured | built, not registered | 0 of 20 new inputs | not measured | 190 | [proof](evidence/quality/ip-fresh-live.json) |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | registered, not tested yet | 0 of 20 new inputs | not measured | 3551 | [proof](evidence/quality/transfer-fresh-live.json) |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
-| Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | registered, not tested yet | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/quality/storm-fresh-live.json) |
+| Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
 
 ## Points lost
 
