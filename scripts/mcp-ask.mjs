@@ -1,9 +1,10 @@
 // Talks to Telegraph MCP over stdio, as an MCP client would, and prints every reply in full.
 // Usage: node scripts/mcp-ask.mjs '<json list of [tool, args] calls>'
 // The API key is never read here: TELEGRAPH_API_KEY is a placeholder, and the network proxy puts the real key on each request.
+// NODE_USE_ENV_PROXY=1 makes Node's fetch go through that proxy; without it the placeholder reached the network and was refused (401).
 import { spawn } from "node:child_process";
 const VERSION = "2.4.5", calls = JSON.parse(process.argv[2] ?? "[]");
-const p = spawn("npx", ["-y", `@telegraphprotocol/telegraph-protocol-mcp@${VERSION}`], { env: { ...process.env, TELEGRAPH_API_KEY: "tgk_placeholder_set_by_the_proxy_0000" }, stdio: ["pipe", "pipe", "inherit"] });
+const p = spawn("npx", ["-y", `@telegraphprotocol/telegraph-protocol-mcp@${VERSION}`], { env: { ...process.env, NODE_USE_ENV_PROXY: "1", TELEGRAPH_API_KEY: "tgk_placeholder_set_by_the_proxy_0000" }, stdio: ["pipe", "pipe", "inherit"] });
 let buf = "", id = 0; const waiting = new Map();
 p.stdout.on("data", d => { buf += d; let i; while ((i = buf.indexOf("\n")) >= 0) { const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue;
   const m = JSON.parse(line); if (m.id != null && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } } });
