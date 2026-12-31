@@ -1,0 +1,25 @@
+
+[stderr]
+file:///home/user/Alibi/node_modules/viem/_esm/utils/abi/decodeFunctionData.js:19
+        throw new AbiFunctionSignatureNotFoundError(signature, {
+              ^
+
+AbiFunctionSignatureNotFoundError: Encoded function signature "0x095ea7b3" not found on ABI.
+Make sure you are using the correct ABI and that the function exists on it.
+You can look up the signature here: https://4byte.sourcify.dev/?q=0x095ea7b3.
+
+Docs: https://viem.sh/docs/contract/decodeFunctionData
+Version: viem@2.58.15
+    at decodeFunctionData (file:///home/user/Alibi/node_modules/viem/_esm/utils/abi/decodeFunctionData.js:19:15)
+    at file:///home/user/Alibi/scripts/broadcast-signed.mjs:20:25
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  details: undefined,
+  docsPath: '/docs/contract/decodeFunctionData',
+  metaMessages: undefined,
+  shortMessage: 'Encoded function signature "0x095ea7b3" not found on ABI.\n' +
+    'Make sure you are using the correct ABI and that the function exists on it.\n' +
+    'You can look up the signature here: https://4byte.sourcify.dev/?q=0x095ea7b3.',
+  version: '2.58.15'
+}
+
+Node.js v22.24.0

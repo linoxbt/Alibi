@@ -703,8 +703,14 @@
    {
     "name": "chain",
     "type": "string",
-    "required": true,
-    "description": "Chain name."
+    "required": false,
+    "description": "Chain name or chain id. When left out, the miner asks every covered mainnet for the hash."
+   },
+   {
+    "name": "from",
+    "type": "string",
+    "required": false,
+    "description": "Claimed sender."
    },
    {
     "name": "to",
@@ -716,18 +722,44 @@
     "name": "amount",
     "type": "string",
     "required": false,
-    "description": "Claimed amount in whole tokens."
+    "description": "Claimed amount in whole tokens, optionally with the token, such as 250 USDC."
+   },
+   {
+    "name": "token",
+    "type": "string",
+    "required": false,
+    "description": "Claimed token symbol or contract address, when not written in amount."
    }
   ],
   "out": {
    "tx_hash": "tx_hash",
    "chain": "chain",
    "verified": "verified",
+   "from": "from",
+   "to": "to",
+   "amount": "amount",
+   "token": "token",
    "tx_status": "tx_status",
    "block_number": "block_number",
    "transfers": "transfers"
   },
   "out_types": {
+   "from": {
+    "type": "string",
+    "description": "The sender of the transfer that matched, or of the main transfer when none matched"
+   },
+   "to": {
+    "type": "string",
+    "description": "The recipient of that transfer"
+   },
+   "amount": {
+    "type": "string",
+    "description": "The amount moved, in whole tokens, read with the token's own decimals"
+   },
+   "token": {
+    "type": "string",
+    "description": "The token symbol, or the chain's coin for a native transfer"
+   },
    "tx_hash": {
     "type": "string",
     "description": "The transaction hash checked"

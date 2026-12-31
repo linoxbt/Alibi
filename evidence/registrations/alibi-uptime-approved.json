@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-uptime-approved",
+  "claim": "The network approved alibi-uptime: 3 of 4 graded questions, 3 needed",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7848/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:54:18.803Z",
+  "ms": 788,
+  "commit": "d9f534cdcae99b36766a8d6f99b878d7a58291c7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-uptime-approved.txt",
+  "sha256": "3834d48c54e0f9d31f0339104ed89a14db1e4a6ba8c556b1daed9e6078658132"
+}
