@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip-rejection-2",
+  "claim": "The network tested alibi-ip after the update (YAML 2858f48) and rejected it: 0 of 4 graded answers",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7890/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:35:17.722Z",
+  "ms": 653,
+  "commit": "dc7561ebdf58404f951fa8f071541cb9b11d065a",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-ip-rejection-2.txt",
+  "sha256": "52b6d8c53f712d7534ea984c1187837a27b6e3314e1a9e30c44a70140f6d2646"
+}
