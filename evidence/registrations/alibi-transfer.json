@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-transfer",
+  "claim": "alibi-transfer registered on the Telegraph diamond",
+  "command": "node scripts/broadcast-signed.mjs alibi-transfer evidence/registrations/alibi-transfer-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/319baa50ae46b1db1d3c961fa7e92d788afcd1b7/yaml/alibi-transfer.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:09:55.623Z",
+  "ms": 13644,
+  "commit": "319baa50ae46b1db1d3c961fa7e92d788afcd1b7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-transfer.txt",
+  "sha256": "af919d1d2711d15b9eb17abdf3d2076f802c17b0380d48b31538b926c1556d6a"
+}

@@ -1,0 +1,1 @@
+{"registration_id":7874,"slug":"alibi-storm","activation_status":"active","mode":"enforce","intents":[{"intent_id":"STORM_ALERT_GENERAL","state":"approved","basis":"graded","asked":5,"answered":5,"graded":5,"passed":3,"reason":"passed 3 of 5 graded questions; needed 3","decided_at":"2026-12-30T21:55:18Z","attempts":1,"routable":true}]}

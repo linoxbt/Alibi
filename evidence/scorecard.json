@@ -157,11 +157,11 @@
     },
     "alibi-hash": {
       "id": 7845,
-      "state": "rejected",
+      "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 221,
-      "proof": "evidence/registrations/alibi-hash-rejection.json",
-      "note": "rejected once: answered HTTP 400 to both questions; fixed, update not yet signed"
+      "proof": "evidence/registrations/alibi-hash-approved.json",
+      "note": "rejected once for answering HTTP 400; approved after the fix, 2 of 2 graded questions passed"
     },
     "alibi-mail": {
       "id": 7850,
@@ -196,27 +196,35 @@
     },
     "alibi-txrisk": {
       "id": 7873,
-      "state": "registered, not tested yet",
+      "state": "rejected",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 395,
-      "proof": "evidence/quality/txrisk-fresh-live.json",
-      "note": "checks every party against OFAC's 521 crypto addresses; sanctions only, not stolen funds or scams"
+      "proof": "evidence/registrations/alibi-txrisk-rejection-1.json",
+      "note": "0 of 5 graded answers scored halfway to the known-good answer. It checks parties against OFAC's crypto addresses only, which the graders did not accept as a risk grade"
     },
     "alibi-storm": {
       "id": 7874,
-      "state": "registered, not tested yet",
+      "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2266,
-      "proof": "evidence/quality/storm-fresh-live.json",
-      "note": "official alerts are read for the US only; elsewhere the grade comes from MET Norway's forecast and says so"
+      "proof": "evidence/registrations/alibi-storm-approved.json",
+      "note": "3 of 5 graded questions passed. Official alerts are read for the US only; elsewhere the grade comes from MET Norway's forecast and says so"
     },
     "alibi-transfer": {
-      "id": null,
-      "state": "built, not registered",
+      "id": 7888,
+      "state": "registered, not tested yet",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 3551,
       "proof": "evidence/quality/transfer-fresh-live.json",
       "note": "reads Transfer logs and the token's own decimals; a false claim about a real transaction is answered with what it did move"
+    },
+    "alibi-ip": {
+      "id": null,
+      "state": "built, not registered",
+      "false_clears": "0 of 20 new inputs",
+      "p95_ms": 190,
+      "proof": "evidence/quality/ip-fresh-live.json",
+      "note": "IPsum, Spamhaus DROP matched by range, Tor exit list; for IPv6 only DROP is read, and the answer says so"
     }
   },
   "misses": [
