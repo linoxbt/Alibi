@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-transfer-update-4",
+  "claim": "Update alibi-transfer (7888), third try: status, fee, burn and confirmations in every answer",
+  "command": "node scripts/broadcast-signed.mjs alibi-transfer evidence/registrations/alibi-transfer-update-signed-3.json https://raw.githubusercontent.com/linoxbt/Alibi/84ad1609072d41d42b71919e2643704da07628a9/yaml/alibi-transfer.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:50:57.425Z",
+  "ms": 9633,
+  "commit": "84ad1609072d41d42b71919e2643704da07628a9",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-transfer-update-4.txt",
+  "sha256": "6469483689add8ccf06d665c3821c524aeefd76f9e66e9f009a5588f9aedc749"
+}

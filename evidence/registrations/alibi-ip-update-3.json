@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip-update-3",
+  "claim": "Update alibi-ip (7890), third try: risk score out of 100, botnet associations and brute-force history in every answer",
+  "command": "node scripts/broadcast-signed.mjs alibi-ip evidence/registrations/alibi-ip-update-signed-3.json https://raw.githubusercontent.com/linoxbt/Alibi/84ad1609072d41d42b71919e2643704da07628a9/yaml/alibi-ip.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:51:07.107Z",
+  "ms": 13136,
+  "commit": "84ad1609072d41d42b71919e2643704da07628a9",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-ip-update-3.txt",
+  "sha256": "97d094110a164870f21a9008d69b6f13bd579b8007f119c34855d676979aa098"
+}
