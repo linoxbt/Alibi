@@ -34,7 +34,7 @@ output_schema:
       type:
         - number
         - "null"
-      description: Risk from 0 to 1
+      description: Risk from 0 to 100
     malicious:
       type:
         - boolean
@@ -62,6 +62,12 @@ output_schema:
     attack_types:
       type: array
       description: Attacks reported to blocklist.de in the last 48 hours
+    botnet_associations:
+      type: array
+      description: "Botnet or criminal network links: Spamhaus DROP, blocklist.de bot reports"
+    brute_force_history:
+      type: array
+      description: Brute-force attacks reported to blocklist.de in the last 48 hours
     summary:
       type: string
       description: One plain sentence a person can act on
@@ -129,5 +135,9 @@ intent_mapping:
         path: country
       attack_types:
         path: attack_types
+      botnet_associations:
+        path: botnet_associations
+      brute_force_history:
+        path: brute_force_history
       summary:
         path: summary

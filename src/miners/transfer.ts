@@ -119,3 +119,32 @@ export async function findChain(hash: string, ms = 2000): Promise<{ chain: strin
     .then(t => { answered++; if (t?.hash?.toLowerCase() === hash) done(n); }, () => undefined).finally(() => { if (--left === 0) done(null); }); });
   return { chain, asked: names, answered };
 }
+
+/** The transaction's own facts, beside the transfers: status, block, confirmations, time, sender and target, and the fee.
+ *  The fee is gas used times the price actually paid per unit of gas, plus the L1 data fee on rollups that report one.
+ *  The burned part is the base fee times gas used, on chains that burn it (Ethereum and Polygon PoS). Read for context:
+ *  the verdict still comes from the transfers. Null when the node does not have the transaction. */
+export type Facts = { status: "succeeded" | "failed" | "pending"; block: number | null; confirmations: number | null; time: string | null;
+  sender: string | null; target: string | null; nonce: number | null; gas_used: string | null; gas_price_gwei: string | null; fee: string | null; burned: string | null; symbol: string };
+const BURNS = new Set(["ethereum", "polygon", "sepolia", "hoodi"]);
+export async function factsOf(chain: string, url: string, hash: string): Promise<Facts | null> {
+  const C = TX_CHAINS[chain];
+  if (C.kind === "bitcoin") {
+    const call = async <T>(method: string, params: unknown[]) => { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "1.0", id: 1, method, params }), signal: AbortSignal.timeout(5000) });
+      const d = await r.json() as { result?: T; error?: { code: number; message: string } | null }; if (d.error) { if (d.error.code === -5) return null; throw new Error(d.error.message); } return d.result as T; };
+    const t = await call<{ confirmations?: number; blocktime?: number; blockhash?: string; fee?: number } | null>("getrawtransaction", [hash, 2]); if (!t) return null;
+    const height = t.blockhash ? (await call<{ height: number }>("getblockheader", [t.blockhash]))?.height ?? null : null;
+    return { status: t.confirmations ? "succeeded" : "pending", block: height, confirmations: t.confirmations ?? 0, time: t.blocktime ? new Date(t.blocktime * 1000).toISOString() : null,
+      sender: null, target: null, nonce: null, gas_used: null, gas_price_gwei: null, fee: typeof t.fee === "number" ? t.fee.toFixed(8).replace(/\.?0+$/, "") : null, burned: null, symbol: "BTC" };
+  }
+  const t = await rpc<Record<string, string> | null>(url, "eth_getTransactionByHash", [hash]); if (!t) return null;
+  const base = { sender: t.from?.toLowerCase() ?? null, target: t.to?.toLowerCase() ?? null, nonce: t.nonce ? parseInt(t.nonce, 16) : null, symbol: C.symbol };
+  if (!t.blockNumber) return { status: "pending", block: null, confirmations: 0, time: null, gas_used: null, gas_price_gwei: null, fee: null, burned: null, ...base };
+  const [rc, b, head] = await Promise.all([rpc<Record<string, string> | null>(url, "eth_getTransactionReceipt", [hash]), rpc<Record<string, string> | null>(url, "eth_getBlockByNumber", [t.blockNumber, false]), rpc<string>(url, "eth_blockNumber", [])]);
+  const block = parseInt(t.blockNumber, 16), gas = rc?.gasUsed ? BigInt(rc.gasUsed) : null, price = rc?.effectiveGasPrice ? BigInt(rc.effectiveGasPrice) : t.gasPrice ? BigInt(t.gasPrice) : null;
+  const fee = gas !== null && price !== null ? gas * price + (rc?.l1Fee ? BigInt(rc.l1Fee) : 0n) : null, baseFee = b?.baseFeePerGas ? BigInt(b.baseFeePerGas) : null;
+  const trim = (s: string) => s.includes(".") ? s.replace(/\.?0+$/, "") : s;
+  return { status: !rc ? "pending" : rc.status === "0x0" ? "failed" : "succeeded", block, confirmations: Math.max(0, parseInt(head, 16) - block + 1), time: b?.timestamp ? new Date(parseInt(b.timestamp, 16) * 1000).toISOString() : null,
+    gas_used: gas?.toString() ?? null, gas_price_gwei: price !== null ? trim(formatUnits(price, 9)) : null, fee: fee !== null ? trim(formatUnits(fee, 18)) : null,
+    burned: gas !== null && baseFee !== null && BURNS.has(chain) ? trim(formatUnits(gas * baseFee, 18)) : null, ...base };
+}
