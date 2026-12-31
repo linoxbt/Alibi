@@ -196,11 +196,11 @@
     },
     "alibi-txrisk": {
       "id": 7873,
-      "state": "rejected",
-      "false_clears": "0 of 20 new inputs",
-      "p95_ms": 395,
-      "proof": "evidence/registrations/alibi-txrisk-rejection-1.json",
-      "note": "0 of 5 graded answers scored halfway to the known-good answer. It checks parties against OFAC's crypto addresses only, which the graders did not accept as a risk grade"
+      "state": "rejected, fix built, update not yet sent",
+      "false_clears": "0 of 20 new inputs graded LOW when risky; 19 of 20 right",
+      "p95_ms": 234,
+      "proof": "evidence/quality/txrisk-fresh-2-live.json",
+      "note": "rejected once (0 of 5) because written descriptions got no grade and a Tornado Cash address came back LOW. Now reads descriptions with 14 red-flag rules and flags Tornado Cash contracts. Missed 1 of 20: an impostor scam graded MEDIUM, not HIGH"
     },
     "alibi-storm": {
       "id": 7874,
