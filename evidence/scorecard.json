@@ -219,8 +219,8 @@
       "note": "reads Transfer logs and the token's own decimals; a false claim about a real transaction is answered with what it did move"
     },
     "alibi-ip": {
-      "id": null,
-      "state": "built, not registered",
+      "id": 7890,
+      "state": "registered, not tested yet",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 190,
       "proof": "evidence/quality/ip-fresh-live.json",
