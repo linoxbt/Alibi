@@ -481,7 +481,40 @@
     "description": "Host or URL to check."
    }
   ],
-  "out": null,
+  "out": {
+   "target": "target",
+   "url": "url",
+   "up": "up",
+   "reachable": "reachable",
+   "http_status": "http_status",
+   "response_ms": "response_ms"
+  },
+  "out_types": {
+   "target": {
+    "type": "string",
+    "description": "The host or URL asked about"
+   },
+   "url": {
+    "type": "string",
+    "description": "The address fetched"
+   },
+   "up": {
+    "type": "bool",
+    "description": "True when it answered with a working status"
+   },
+   "reachable": {
+    "type": "bool",
+    "description": "True when it answered at all, null when the check could not be trusted"
+   },
+   "http_status": {
+    "type": "integer",
+    "description": "The HTTP status it returned"
+   },
+   "response_ms": {
+    "type": "number",
+    "description": "Time to answer, milliseconds"
+   }
+  },
   "sources": "Direct HTTP request",
   "plants": "3 sites known to be up, at the same moment",
   "dud": "A random name under .invalid",
@@ -609,7 +642,40 @@
     "description": "IPv4 or IPv6 address."
    }
   ],
-  "out": null,
+  "out": {
+   "ip": "ip",
+   "reputation": "reputation",
+   "risk_score": "risk_score",
+   "malicious": "malicious",
+   "is_tor_exit": "is_tor_exit",
+   "listings": "listings"
+  },
+  "out_types": {
+   "ip": {
+    "type": "string",
+    "description": "The address checked"
+   },
+   "reputation": {
+    "type": "string",
+    "description": "malicious, suspicious or clean"
+   },
+   "risk_score": {
+    "type": "number",
+    "description": "Risk from 0 to 1"
+   },
+   "malicious": {
+    "type": "bool",
+    "description": "True when a strong list holds the address"
+   },
+   "is_tor_exit": {
+    "type": "bool",
+    "description": "True when the address is a Tor exit"
+   },
+   "listings": {
+    "type": "list",
+    "description": "Every list that holds the address, by name"
+   }
+  },
   "sources": "IPsum (150,327 addresses on 27 December); Spamhaus DROP; Tor exit list",
   "plants": "One address from each list, including one inside a DROP block",
   "dud": "8.8.8.8",
@@ -653,7 +719,40 @@
     "description": "Claimed amount in whole tokens."
    }
   ],
-  "out": null,
+  "out": {
+   "tx_hash": "tx_hash",
+   "chain": "chain",
+   "verified": "verified",
+   "tx_status": "tx_status",
+   "block_number": "block_number",
+   "transfers": "transfers"
+  },
+  "out_types": {
+   "tx_hash": {
+    "type": "string",
+    "description": "The transaction hash checked"
+   },
+   "chain": {
+    "type": "string",
+    "description": "The chain the transaction was read from"
+   },
+   "verified": {
+    "type": "bool",
+    "description": "True when the claimed transfer is in the transaction, false when it is not, null when it could not be checked"
+   },
+   "tx_status": {
+    "type": "string",
+    "description": "success or failed, as the chain recorded it"
+   },
+   "block_number": {
+    "type": "integer",
+    "description": "The block that holds the transaction"
+   },
+   "transfers": {
+    "type": "list",
+    "description": "Every token or coin movement found in the transaction"
+   }
+  },
   "sources": "The RPC nodes in section 6 of the spec",
   "plants": "3 real transfers read from recent and older blocks",
   "dud": "A real transfer with its amount changed must fail",
