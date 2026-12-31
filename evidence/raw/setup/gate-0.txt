@@ -1,0 +1,22 @@
+
+added 70 packages in 9s
+
+> alibi@0.1.0 types
+> tsc --noEmit
+
+
+> alibi@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/user/Alibi
+
+
+ Test Files  24 passed (24)
+      Tests  129 passed (129)
+   Start at  12:15:09
+   Duration  2.77s (tests 51%, import 28%, transform 19%, worker 2%)
+
+    Isolate  24 workers spawned · ~100ms startup each (spawn + environment, per file)
+             at least ~700ms faster with isolate: false — reuses workers across files instead of one per file
+
