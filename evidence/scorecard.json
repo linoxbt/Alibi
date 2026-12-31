@@ -220,11 +220,11 @@
     },
     "alibi-ip": {
       "id": 7890,
-      "state": "rejected",
+      "state": "update sent, waiting for the network",
       "false_clears": "0 of 20 new inputs",
-      "p95_ms": 190,
-      "proof": "evidence/registrations/alibi-ip-rejection-1.json",
-      "note": "tested once after the YAML fix: answered 4 of 4, 1 of 4 graded answers scored at least halfway, 3 needed. IPsum, Spamhaus DROP by range, Tor exit list"
+      "p95_ms": 305,
+      "proof": "evidence/quality/ip-fresh-3-live.json",
+      "note": "rejected once (1 of 4). Fixed on 31 December: each answer names the owner (AS number, name, country, from iptoasn.com), blocklist.de attack reports are read with the attack type, and an address inside a question is read. Hosted run: 20 of 20. Update: evidence/registrations/alibi-ip-update-2.json"
     },
     "alibi-triage": {
       "id": 7895,
@@ -273,7 +273,9 @@
     "The network refused the YAML for alibi-transfer, alibi-ip and alibi-uptime: \"intent_mapping is required\". Their intents publish no answer fields, so the YAML builder left the block out. alibi-uptime sat untested for this reason since it was registered. Fixed and updated on 31 December. Proof: evidence/registrations/alibi-transfer-update-2.json.",
     "alibi-transfer was rejected on its first real test: 0 of 4 graded answers. alibi-ip was rejected on its first real test: 1 of 4. Proof: evidence/registrations/alibi-transfer-rejection-1.json, evidence/registrations/alibi-ip-rejection-1.json.",
     "A transfer run on 31 December scored 19 of 20 because the test itself picked a reverted transaction as a true claim; the miner answered that it moved nothing, which is right. Proof: evidence/quality/transfer-fresh-2-local.json.",
-    "The first hosted run after the transfer fix had a slowest reply of 9.0 seconds, over the 8 second limit. After keeping controls for 10 minutes the slowest was 2.3 seconds. Proof: evidence/quality/transfer-fresh-2-live.json, evidence/quality/transfer-fresh-3-live.json."
+    "The first hosted run after the transfer fix had a slowest reply of 9.0 seconds, over the 8 second limit. After keeping controls for 10 minutes the slowest was 2.3 seconds. Proof: evidence/quality/transfer-fresh-2-live.json, evidence/quality/transfer-fresh-3-live.json.",
+    "Gate 0 is half done. The clean install, type check and tests pass (evidence/setup/gate-0.json). The Telegraph MCP question is not: Telegraph MCP 2.4.5 starts and lists its tools, but the backend answers 401, \"This API key is not recognised\". Proof: evidence/mcp/00-key-refused.json.",
+    "The first local run of the new ip inputs scored 19 of 20: the test sent no address because its Tor list download failed. The test now stops when a source list is empty; the rerun scored 20 of 20. Proof: evidence/quality/ip-fresh-2-local.json, evidence/quality/ip-fresh-3-local.json."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",

@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip-update-2",
+  "claim": "Update alibi-ip (7890) after the 1 of 4 rejection: owner named, blocklist.de read, address taken from a question",
+  "command": "node scripts/broadcast-signed.mjs alibi-ip evidence/registrations/alibi-ip-update-signed-2.json https://raw.githubusercontent.com/linoxbt/Alibi/2858f48bc599d60e327b7ebcfad73554b21dd66e/yaml/alibi-ip.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:04:27.426Z",
+  "ms": 17443,
+  "commit": "2858f48bc599d60e327b7ebcfad73554b21dd66e",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-ip-update-2.txt",
+  "sha256": "c93507f497b0dc9957d39ecca173095ac41e6881ecb7fc59cb0b49027f994cf2"
+}

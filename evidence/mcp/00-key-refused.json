@@ -1,0 +1,12 @@
+{
+  "id": "mcp/00-key-refused",
+  "claim": "Telegraph MCP 2.4.5 starts and lists its tools; the account call is refused with 401, key not recognised",
+  "command": "node scripts/mcp-ask.mjs [[\"tools/list\"],[\"telegraph_account\",{}]]",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:55:17.157Z",
+  "ms": 1812,
+  "commit": "5bc1d06682fe0bcb043b54ac57c12de6bf8f7a01",
+  "dirty": true,
+  "raw": "evidence/raw/mcp/00-key-refused.txt",
+  "sha256": "3d4c8dfb25ff658d12a1808e2df5c87c89acc36171b1fedadaef762b5bab5bb6"
+}
