@@ -54,6 +54,7 @@ export function sameAmount(claim: string, raw: string, decimals: number): boolea
  *  transfers with its amount changed, which must not match. */
 /** A token named in the claim matches by symbol (case ignored, "WETH" is not "ETH") or by contract address. */
 export const tokenIs = (t: string, v: Moved) => t.toLowerCase() === v.token || t.toUpperCase() === v.symbol.toUpperCase();
+const realKept = new Map<string, { at: number; claims: Promise<Claim[]> }>();
 export function transferCheck(chain: string, url: string): Check<Claim, Moved> {
   let head: Promise<number> | null = null; const headOf = () => head ??= (async () => {
     const id = parseInt(await rpc<string>(url, "eth_chainId", []), 16); if (id !== TX_CHAINS[chain].id) throw new Error(`the node at ${url} serves chain ${id}, not ${chain}`);
@@ -64,11 +65,14 @@ export function transferCheck(chain: string, url: string): Check<Claim, Moved> {
       for (let j = 0; j < 6 && txs.length; j++) { const t = txs.splice(Math.floor(r() * txs.length), 1)[0], m = await movedBy(chain, url, t.hash.toLowerCase()).catch(() => null);
         const x = m?.moved.find(v => BigInt(v.raw) > 0n); if (x) return { hash: t.hash.toLowerCase(), to: x.to, from: x.from, amount: x.amount }; } }
     return null; };
-  let plants: Promise<Claim[]> | null = null;
   return { source: `${url} (${chain})`, asOf: async () => `block ${await headOf()}`,
     async lookup(q) { const m = await movedBy(chain, url, q.hash); if (!m) return [];
       return m.moved.filter(v => (!q.to || v.to === q.to.toLowerCase()) && (!q.from || v.from === q.from.toLowerCase()) && (!q.amount || sameAmount(q.amount, v.raw, v.decimals)) && (!q.token || tokenIs(q.token, v))); },
-    plant(q, n, seed) { const r = rng(seed); return plants ??= Promise.all([0.0001, 0.05, 0.4].slice(0, n).map(s => real(s, r, q.hash))).then(xs => xs.filter((x): x is Claim => !!x).map(c => ({ hash: c.hash, ...(q.to ? { to: c.to } : {}), ...(q.from && c.from ? { from: c.from } : {}), ...(q.amount ? { amount: c.amount } : {}) }))); },
+    async plant(q, n, seed) { const r = rng(seed), k = `${chain}|${url}`, c = realKept.get(k);
+      // Real transfers read for the controls are kept for 10 minutes per chain and node, then read again. A read that found fewer than 3 is not kept.
+      const got = c && Date.now() - c.at < 600_000 ? c.claims : Promise.all([0.0001, 0.05, 0.4].map(s => real(s, r, q.hash))).then(xs => xs.filter((x): x is Claim => !!x));
+      if (got !== c?.claims) { realKept.set(k, { at: Date.now(), claims: got }); got.then(xs => { if (xs.length < 3) realKept.delete(k); }, () => realKept.delete(k)); }
+      return (await got).filter(x => x.hash !== q.hash).slice(0, n).map(c => ({ hash: c.hash, ...(q.to ? { to: c.to } : {}), ...(q.from && c.from ? { from: c.from } : {}), ...(q.amount ? { amount: c.amount } : {}) })); },
     async dud(q, seed) { return dudOf(q, seed, (await this.plant(q, 3, seed))[0], async h => (await movedBy(chain, url, h))?.moved.find(v => BigInt(v.raw) > 0n) ?? null, "0x"); } };
 }
 
@@ -105,12 +109,13 @@ export function btcTransferCheck(url: string): Check<Claim, Moved> {
     async dud(q, seed) { return dudOf(q, seed, (await this.plant(q, 3, seed))[0], async h => { const t = await call<Tx>("getrawtransaction", [h, true]); return t ? outs(t).find(v => BigInt(v.raw) > 0n) ?? null : null; }, ""); } };
 }
 
-/** Which covered chain holds this hash, when the question names none. Mainnets are asked at once, each through its first node;
- *  the first that has the transaction wins. Null when none of them has it or none answered. */
-export async function findChain(hash: string, ms = 3500): Promise<{ chain: string | null; asked: string[]; answered: number }> {
+/** Which covered chain holds this hash, when the question names none. Mainnets are asked at once, each through its first node.
+ *  The first that has the transaction wins. Null when none of them has it or none answered. */
+export async function findChain(hash: string, ms = 2000): Promise<{ chain: string | null; asked: string[]; answered: number }> {
   const names = Object.entries(TX_CHAINS).filter(([n, c]) => !c.kind && !/sepolia|hoodi|testnet|holesky|amoy|fuji|chapel/.test(n)).map(([n]) => n);
-  let answered = 0;
-  const found = await Promise.all(names.map(n => rpc<{ hash?: string } | null>(TX_CHAINS[n].rpc[0], "eth_getTransactionByHash", [hash], ms)
-    .then(t => { answered++; return t?.hash?.toLowerCase() === hash ? n : null; }, () => null)));
-  return { chain: found.find((x): x is string => !!x) ?? null, asked: names, answered };
+  let answered = 0, left = names.length;
+  // Stops at the first chain that has the transaction; otherwise waits for every answer, each at most `ms`.
+  const chain = await new Promise<string | null>(done => { for (const n of names) rpc<{ hash?: string } | null>(TX_CHAINS[n].rpc[0], "eth_getTransactionByHash", [hash], ms)
+    .then(t => { answered++; if (t?.hash?.toLowerCase() === hash) done(n); }, () => undefined).finally(() => { if (--left === 0) done(null); }); });
+  return { chain, asked: names, answered };
 }

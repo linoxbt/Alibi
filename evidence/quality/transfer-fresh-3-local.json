@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-3-local",
+  "claim": "20 new transfer claims after keeping controls for 10 minutes, run against a local server",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-transfer-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:05:13.970Z",
+  "ms": 13692,
+  "commit": "2e766533e62b561d02c0bb1eaa833caf9b2c9c03",
+  "dirty": true,
+  "raw": "evidence/raw/quality/transfer-fresh-3-local.txt",
+  "sha256": "7d9dda7e1b42a8d19d5f6cd8fa58d452f6fb0380a8cdcf4bf359e7077bb2cf0e"
+}

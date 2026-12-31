@@ -47,7 +47,7 @@ for (const c of cases) {
   const t = Date.now(), r = await fetch(`${BASE}/transfer?${new URLSearchParams(c.p)}`), b = await r.json() as Record<string, any>; ms.push(Date.now() - t);
   const ok = c.want === "bad" ? r.status === 400 : r.status === 200 && (c.want === "yes" ? b.verified === true : c.want === "no" ? b.verified === false : b.verified === null && b.status === "cannot_clear");
   if (c.want === "no" && b.verified === true) falseYes++; if (ok) right++;
-  console.log(`${ok ? "ok  " : "MISS"} HTTP ${r.status} ${String(b.status).padEnd(12)} verified=${String(b.verified).padEnd(5)} ${c.note.padEnd(38)} | ${String(b.summary).slice(0, 160)}`);
+  console.log(`${ok ? "ok  " : "MISS"} ${String(Date.now() - t).padStart(5)} ms HTTP ${r.status} ${String(b.status).padEnd(12)} verified=${String(b.verified).padEnd(5)} ${c.note.padEnd(38)} | ${String(b.summary).slice(0, 160)}`);
 }
 ms.sort((a, b) => a - b);
 console.log(`\n${right} of ${cases.length} right. False claims confirmed: ${falseYes}. Slowest reply ${ms.at(-1)} ms, 95th percentile ${ms[Math.ceil(ms.length * 0.95) - 1]} ms.`);

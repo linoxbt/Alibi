@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-2-live",
+  "claim": "20 new transfer claims after the 31 December fix, run against the hosted miner",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-transfer-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:59:03.968Z",
+  "ms": 50251,
+  "commit": "2e766533e62b561d02c0bb1eaa833caf9b2c9c03",
+  "dirty": false,
+  "raw": "evidence/raw/quality/transfer-fresh-2-live.txt",
+  "sha256": "17d363683a82502265440ab02b6b0ff17189f5b47fbcf677363d4183cdc9fdc4"
+}

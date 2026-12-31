@@ -440,6 +440,11 @@ app.get("/transfer", async c => {
     status: v!.status, summary, claimed, matched: v!.hits, transfers: all?.moved ?? v!.hits, tx_status: all?.status ?? (v!.hits.length ? "confirmed" : null), block_number: all?.block ?? null,
     chain_found_by_search: !!found, alibi: v!.alibi });
 });
+// The first question on a chain would otherwise wait for its controls to be read from old blocks. They are read ahead for the
+// main chains and read again every 9 minutes, so they never pass the 10 minutes they are kept for.
+if (process.env.NODE_ENV !== "test") { const warm = () => { for (const ch of ["ethereum", "base", "arbitrum", "optimism", "polygon", "bnb"]) { const C = TX_CHAINS[ch];
+  transferCheck(ch, (C.history ?? C.rpc)[0]).plant({ hash: "0x" + "0".repeat(64), to: "x", amount: "1" }, 3, Date.now()).catch(() => undefined); } };
+  setTimeout(warm, 5000).unref(); setInterval(warm, 540_000).unref(); }
 // IP reputation: IPsum, Spamhaus DROP (by range) and the Tor exit list, each named in the answer. DROP is downloaded once a day.
 if (process.env.NODE_ENV !== "test") { const go = () => refreshDrop().then(bad => bad.length && console.log("DROP kept:", bad.join("; "))); go(); setInterval(go, 24 * 3600_000).unref(); }
 const ipc = ipCheck();
