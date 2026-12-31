@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip",
+  "claim": "alibi-ip registered on the Telegraph diamond",
+  "command": "node scripts/broadcast-signed.mjs alibi-ip evidence/registrations/alibi-ip-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/d8f97dc255fcfbe9d6b3cd4edd6464e20f3b2045/yaml/alibi-ip.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:12:20.746Z",
+  "ms": 13120,
+  "commit": "d8f97dc255fcfbe9d6b3cd4edd6464e20f3b2045",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-ip.txt",
+  "sha256": "2eed9b2adaf5629b518b5d335df2749b9353204ceacf395198a9402c798b3fa5"
+}
