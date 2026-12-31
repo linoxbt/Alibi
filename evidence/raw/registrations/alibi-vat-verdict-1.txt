@@ -1,0 +1,1 @@
+{"registration_id":7872,"slug":"alibi-vat","activation_status":"active","mode":"enforce","intents":[{"intent_id":"VENDOR_VERIFY_GENERAL","state":"inconclusive","basis":"graded","asked":0,"answered":0,"graded":0,"passed":0,"reason":"could not be validated on our side within 24h0m0s (last cause: ours)","decided_at":"2026-12-31T22:12:59Z","attempts":1,"routable":true}]}
