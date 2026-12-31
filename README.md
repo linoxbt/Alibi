@@ -38,8 +38,8 @@
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/registrations/alibi-txrisk-rejection-2.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | registered, not tested yet | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
-| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | update sent, waiting for the network | 0 of 20 new inputs | not measured | 305 | [proof](evidence/quality/ip-fresh-3-live.json) |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | update sent, waiting for the network | 0 of 20 new inputs | not measured | 2236 | [proof](evidence/quality/transfer-fresh-3-live.json) |
+| Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | rejected twice, stopped | 0 of 20 new inputs | not measured | 305 | [proof](evidence/registrations/alibi-ip-rejection-2.json) |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | rejected twice, stopped | 0 of 20 new inputs | not measured | 2236 | [proof](evidence/registrations/alibi-transfer-rejection-2.json) |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
 | Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
 
@@ -85,6 +85,7 @@
 - The first hosted run after the transfer fix had a slowest reply of 9.0 seconds, over the 8 second limit. After keeping controls for 10 minutes the slowest was 2.3 seconds. Proof: evidence/quality/transfer-fresh-2-live.json, evidence/quality/transfer-fresh-3-live.json.
 - Gate 0 is half done. The clean install, type check and tests pass (evidence/setup/gate-0.json). The Telegraph MCP question is not: Telegraph MCP 2.4.5 starts and lists its tools, but the backend answers 401, "This API key is not recognised". Proof: evidence/mcp/00-key-refused.json.
 - The first local run of the new ip inputs scored 19 of 20: the test sent no address because its Tor list download failed. The test now stops when a source list is empty; the rerun scored 20 of 20. Proof: evidence/quality/ip-fresh-2-local.json, evidence/quality/ip-fresh-3-local.json.
+- alibi-ip and alibi-transfer each passed 20 of 20 of our own new inputs on the hosted miner, then failed the network's graded test a second time (0 of 4 each). Our tests do not predict the graders. Proof: evidence/registrations/alibi-ip-rejection-2.json, evidence/registrations/alibi-transfer-rejection-2.json.
 
 ## Check the score yourself
 
