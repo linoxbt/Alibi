@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-txrisk-update",
+  "claim": "alibi-txrisk updated on the Telegraph diamond with the description rules and Tornado Cash check",
+  "command": "node scripts/broadcast-signed.mjs alibi-txrisk evidence/registrations/alibi-txrisk-update-signed-1.json https://raw.githubusercontent.com/linoxbt/Alibi/cb1ef4501dac61667fc09a03648b062217a78e7e/yaml/alibi-txrisk.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:22:36.724Z",
+  "ms": 17265,
+  "commit": "cb1ef4501dac61667fc09a03648b062217a78e7e",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-txrisk-update.txt",
+  "sha256": "c0726634d962ba35dac542bfdef8c0d072ad6be0c51c052c59df76b49115962a"
+}
