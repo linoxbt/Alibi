@@ -1,5 +1,5 @@
 import { isIP } from "node:net";
-import { type Check, rng } from "../alibi.js"; import { lists } from "./threat.js";
+import { type Check, rng } from "../alibi.js"; import { lists } from "./threat.js"; import { attacks, describeAttacks } from "./ipinfo.js";
 
 /** Spamhaus DROP: networks run by or hijacked for criminals. They are ranges, so an address is matched by range, not by string.
  *  Spamhaus asks for at most one download a day; a failed download keeps the last good copy. */
@@ -47,12 +47,14 @@ export type IpListing = { source: string; detail: string; weight: "strong" | "we
  *  Tor exits are listed but are not abuse by themselves. Controls: an address from IPsum, one inside a DROP block, and a Tor exit
  *  (for IPv6, three addresses inside DROP's IPv6 blocks). The dud is a public resolver's address. */
 export function ipCheck(): Check<string, IpListing> {
-  return { source: "IPsum (stamparm), Spamhaus DROP, Tor Project exit list", asOf: async () => [lists.fetched.ipsum, drop.fetched, lists.fetched.tor].filter(Boolean).sort()[0] ?? null,
+  return { source: "IPsum (stamparm), Spamhaus DROP, blocklist.de, Tor Project exit list", asOf: async () => [lists.fetched.ipsum, drop.fetched, attacks.fetched, lists.fetched.tor].filter(Boolean).sort()[0] ?? null,
     async lookup(ip) {
-      if (!lists.ipsum.size || !drop.v4.length || !lists.tor.size) throw new Error(`a list is not loaded (${[!lists.ipsum.size && "IPsum", !drop.v4.length && "DROP", !lists.tor.size && "Tor"].filter(Boolean).join(", ")})`);
+      if (!lists.ipsum.size || !drop.v4.length || !lists.tor.size || !attacks.byIp.size) throw new Error(`a list is not loaded (${[!lists.ipsum.size && "IPsum", !drop.v4.length && "DROP", !lists.tor.size && "Tor", !attacks.byIp.size && "blocklist.de"].filter(Boolean).join(", ")})`);
       const out: IpListing[] = [], n = lists.ipsum.get(ip) ?? 0, d = inDrop(ip);
       if (d) out.push({ source: "Spamhaus DROP", detail: `inside ${d.cidr} (${d.sbl}), a network Spamhaus lists as run by or hijacked for criminals`, weight: "strong" });
       if (n) out.push({ source: "IPsum", detail: `on ${n} public blocklist${n === 1 ? "" : "s"}`, weight: n >= 3 ? "strong" : "weak" });
+      const seen = attacks.byIp.get(ip);
+      if (seen) out.push({ source: "blocklist.de", detail: `reported in the last 48 hours for ${describeAttacks(seen).join(", ")}`, weight: "strong" });
       if (lists.tor.has(ip)) out.push({ source: "Tor exit list", detail: "a Tor exit node, so traffic from it may come from anyone", weight: "weak" });
       return out; },
     async plant(ip, n, seed) { const r = rng(seed), v6 = isIP(ip) === 6, inside = (b: Block) => fromBig(b.lo + BigInt(Math.floor(r() * Number((b.hi - b.lo) > 1000000n ? 1000000n : b.hi - b.lo + 1n))), v6);

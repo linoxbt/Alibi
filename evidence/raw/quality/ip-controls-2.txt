@@ -1,0 +1,13 @@
+list problems: none
+IPsum 155054 addresses, DROP 1768 IPv4 and 91 IPv6 blocks, Tor 1341 exits, blocklist.de 26909 addresses
+ok   1.0.0.1                clear 3/3 dud_ignored=true controls 185.247.137.7, 198.244.44.188, 185.121.170.61
+ok   9.9.9.10               clear 3/3 dud_ignored=true controls 205.210.31.172, 167.31.164.178, 192.42.116.112
+ok   149.112.112.112        clear 3/3 dud_ignored=true controls 66.132.172.185, 206.130.180.104, 5.255.102.26
+ok   2606:4700:4700::1111   clear 3/3 dud_ignored=true controls 2001:678:6c4:0:0:0:b:3c49, 2a0d:c700:0:0:0:0:7:883c, 2a11:f082:0:0:0:0:0:7de2
+ok   2001:4860:4860::8844   clear 3/3 dud_ignored=true controls 2a12:a800:8:0:0:0:2:8b8a, 2a05:b0c7:6000:0:0:0:9:f83a, 2a13:df87:b600:0:0:0:2:2f1d
+ok   broken (IPsum empty): cannot_clear
+ok   broken (DROP empty): cannot_clear
+ok   broken (blocklist.de empty): cannot_clear
+ok   broken (lookup sees nothing): cannot_clear
+
+5 of 5 clean addresses cleared with 3 of 3 controls caught and the dud ignored; 4 of 4 broken lookups refused

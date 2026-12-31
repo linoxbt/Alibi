@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-controls-2",
+  "claim": "alibi-ip controls with blocklist.de added: clean addresses cleared with 3 of 3 controls caught, 4 broken lookups refused",
+  "command": "npx tsx test/run-ip.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:59:33.041Z",
+  "ms": 2877,
+  "commit": "5bc1d06682fe0bcb043b54ac57c12de6bf8f7a01",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-controls-2.txt",
+  "sha256": "9f9443ea8c7f8a3020027b37ff25406ac83eb18975a32908b0e9dd605e25e4df"
+}

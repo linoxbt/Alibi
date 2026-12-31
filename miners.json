@@ -633,13 +633,13 @@
    "model-economy",
    "autonomous-systems"
   ],
-  "does": "Checks an IP address against blocklists and network blocks, and names every list read.",
+  "does": "Checks an IP address against blocklists, network blocks and attack reports, names every list read, and says who runs the address.",
   "params": [
    {
     "name": "ip",
     "type": "string",
     "required": true,
-    "description": "IPv4 or IPv6 address."
+    "description": "IPv4 or IPv6 address. A question that contains one also works."
    }
   ],
   "out": {
@@ -648,7 +648,12 @@
    "risk_score": "risk_score",
    "malicious": "malicious",
    "is_tor_exit": "is_tor_exit",
-   "listings": "listings"
+   "listings": "listings",
+   "asn": "asn",
+   "as_name": "as_name",
+   "country": "country",
+   "attack_types": "attack_types",
+   "summary": "summary"
   },
   "out_types": {
    "ip": {
@@ -673,10 +678,30 @@
    },
    "listings": {
     "type": "list",
-    "description": "Every list that holds the address, by name"
+    "description": "Every list that holds the address, by name, with what it says"
+   },
+   "asn": {
+    "type": "number",
+    "description": "AS number of the network that announces the address"
+   },
+   "as_name": {
+    "type": "string",
+    "description": "Name of that network"
+   },
+   "country": {
+    "type": "string",
+    "description": "Country the network is registered in"
+   },
+   "attack_types": {
+    "type": "list",
+    "description": "Attacks reported to blocklist.de in the last 48 hours"
+   },
+   "summary": {
+    "type": "string",
+    "description": "One sentence a person can act on"
    }
   },
-  "sources": "IPsum (150,327 addresses on 27 December); Spamhaus DROP; Tor exit list",
+  "sources": "IPsum (150,327 addresses on 27 December); Spamhaus DROP; blocklist.de (26,909 addresses on 31 December); Tor exit list; iptoasn.com for the owner",
   "plants": "One address from each list, including one inside a DROP block",
   "dud": "8.8.8.8",
   "trap": "DROP holds ranges, not single addresses. Match by range. Spamhaus asks for at most one download a day and a credit line."
