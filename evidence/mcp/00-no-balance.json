@@ -1,0 +1,12 @@
+{
+  "id": "mcp/00-no-balance",
+  "claim": "Telegraph MCP 2.4.5 reads the Anjoman account with the saved key; the balance is 0, so one ask is tried to show the refusal",
+  "command": "node scripts/mcp-ask.mjs [[\"telegraph_account\",{}],[\"telegraph_ask\",{\"question\":\"What is the current price of bitcoin in US dollars?\",\"max_budget_usd\":0.05}]]",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:28:27.770Z",
+  "ms": 3204,
+  "commit": "814b1aacf0740b40201ec676472aca593a9ee96b",
+  "dirty": true,
+  "raw": "evidence/raw/mcp/00-no-balance.txt",
+  "sha256": "7f3e5fd456065915469d14fdd6f5b47dd138041c26176f61f6e6da6d97740834"
+}
