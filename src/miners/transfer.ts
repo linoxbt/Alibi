@@ -3,7 +3,7 @@ import { type Check, rng } from "../alibi.js"; import { rpc, TX_CHAINS } from ".
 
 const TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 /** A claim to check: this transaction moved `amount` (whole tokens, optional) to `to` (optional). */
-export type Claim = { hash: string; to?: string; amount?: string; token?: string };
+export type Claim = { hash: string; to?: string; from?: string; amount?: string; token?: string };
 export type Moved = { token: string; symbol: string; decimals: number; from: string; to: string; amount: string; raw: string; kind: "native" | "erc20" };
 
 const meta = new Map<string, Promise<{ symbol: string; decimals: number }>>();
@@ -62,13 +62,13 @@ export function transferCheck(chain: string, url: string): Check<Claim, Moved> {
     for (let k = 0; k < 4; k++) { const b = await rpc<{ transactions: { hash: string; to: string | null; value: string }[] } | null>(url, "eth_getBlockByNumber", ["0x" + Math.max(1, Math.floor(h * (1 - share) - 50 - r() * 500)).toString(16), true]).catch(() => null);
       const txs = (b?.transactions ?? []).filter(x => x.hash.toLowerCase() !== not && x.to);
       for (let j = 0; j < 6 && txs.length; j++) { const t = txs.splice(Math.floor(r() * txs.length), 1)[0], m = await movedBy(chain, url, t.hash.toLowerCase()).catch(() => null);
-        const x = m?.moved.find(v => BigInt(v.raw) > 0n); if (x) return { hash: t.hash.toLowerCase(), to: x.to, amount: x.amount }; } }
+        const x = m?.moved.find(v => BigInt(v.raw) > 0n); if (x) return { hash: t.hash.toLowerCase(), to: x.to, from: x.from, amount: x.amount }; } }
     return null; };
   let plants: Promise<Claim[]> | null = null;
   return { source: `${url} (${chain})`, asOf: async () => `block ${await headOf()}`,
     async lookup(q) { const m = await movedBy(chain, url, q.hash); if (!m) return [];
-      return m.moved.filter(v => (!q.to || v.to === q.to.toLowerCase()) && (!q.amount || sameAmount(q.amount, v.raw, v.decimals)) && (!q.token || tokenIs(q.token, v))); },
-    plant(q, n, seed) { const r = rng(seed); return plants ??= Promise.all([0.0001, 0.05, 0.4].slice(0, n).map(s => real(s, r, q.hash))).then(xs => xs.filter((x): x is Claim => !!x).map(c => ({ hash: c.hash, ...(q.to ? { to: c.to } : {}), ...(q.amount ? { amount: c.amount } : {}) }))); },
+      return m.moved.filter(v => (!q.to || v.to === q.to.toLowerCase()) && (!q.from || v.from === q.from.toLowerCase()) && (!q.amount || sameAmount(q.amount, v.raw, v.decimals)) && (!q.token || tokenIs(q.token, v))); },
+    plant(q, n, seed) { const r = rng(seed); return plants ??= Promise.all([0.0001, 0.05, 0.4].slice(0, n).map(s => real(s, r, q.hash))).then(xs => xs.filter((x): x is Claim => !!x).map(c => ({ hash: c.hash, ...(q.to ? { to: c.to } : {}), ...(q.from && c.from ? { from: c.from } : {}), ...(q.amount ? { amount: c.amount } : {}) }))); },
     async dud(q, seed) { return dudOf(q, seed, (await this.plant(q, 3, seed))[0], async h => (await movedBy(chain, url, h))?.moved.find(v => BigInt(v.raw) > 0n) ?? null, "0x"); } };
 }
 
@@ -76,11 +76,12 @@ export function transferCheck(chain: string, url: string): Check<Claim, Moved> {
  *  recipient, a real transaction claimed to pay a random address; with neither, a transaction hash nobody made. */
 async function dudOf(q: Claim, seed: number, p: Claim | undefined, first: (h: string) => Promise<Moved | null>, prefix: string): Promise<Claim> {
   const r = rng(seed ^ 0x51ed27), hex = (n: number) => Array.from({ length: n }, () => "0123456789abcdef"[Math.floor(r() * 16)]).join("");
-  if (!q.to && !q.amount) return { hash: prefix + hex(64) };
+  if (!q.to && !q.amount && !q.from) return { hash: prefix + hex(64) };
   if (!p) throw new Error("no real transfer could be read for the harmless control");
   const x = await first(p.hash); if (!x) throw new Error("the transfer picked for the harmless control could not be read again");
+  if (!q.amount && !q.to) return { hash: p.hash, from: prefix === "0x" ? "0x" + hex(40) : "" };
   if (!q.amount) return { hash: p.hash, to: prefix === "0x" ? "0x" + hex(40) : "bc1q" + hex(38) };
-  return { hash: p.hash, ...(q.to ? { to: x.to } : {}), amount: formatUnits(BigInt(x.raw) * 2n + 7n * 10n ** BigInt(Math.max(0, x.decimals - 2)), x.decimals) };
+  return { hash: p.hash, ...(q.to ? { to: x.to } : {}), ...(q.from && x.from ? { from: x.from } : {}), amount: formatUnits(BigInt(x.raw) * 2n + 7n * 10n ** BigInt(Math.max(0, x.decimals - 2)), x.decimals) };
 }
 
 /** Bitcoin: the claim is checked against the transaction's outputs. Controls are outputs of real transactions from blocks of three ages. */
@@ -102,4 +103,14 @@ export function btcTransferCheck(url: string): Check<Claim, Moved> {
         if (o && id !== q.hash) out.push({ hash: id, ...(q.to ? { to: o.to } : {}), ...(q.amount ? { amount: o.amount } : {}) }); }
       return out; })(); },
     async dud(q, seed) { return dudOf(q, seed, (await this.plant(q, 3, seed))[0], async h => { const t = await call<Tx>("getrawtransaction", [h, true]); return t ? outs(t).find(v => BigInt(v.raw) > 0n) ?? null : null; }, ""); } };
+}
+
+/** Which covered chain holds this hash, when the question names none. Mainnets are asked at once, each through its first node;
+ *  the first that has the transaction wins. Null when none of them has it or none answered. */
+export async function findChain(hash: string, ms = 3500): Promise<{ chain: string | null; asked: string[]; answered: number }> {
+  const names = Object.entries(TX_CHAINS).filter(([n, c]) => !c.kind && !/sepolia|hoodi|testnet|holesky|amoy|fuji|chapel/.test(n)).map(([n]) => n);
+  let answered = 0;
+  const found = await Promise.all(names.map(n => rpc<{ hash?: string } | null>(TX_CHAINS[n].rpc[0], "eth_getTransactionByHash", [hash], ms)
+    .then(t => { answered++; return t?.hash?.toLowerCase() === hash ? n : null; }, () => null)));
+  return { chain: found.find((x): x is string => !!x) ?? null, asked: names, answered };
 }

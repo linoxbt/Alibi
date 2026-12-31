@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-ip-rejection-1",
+  "claim": "The network tested alibi-ip and rejected it: 1 of 4 graded answers",
+  "command": "curl -s -m 20 https://devnode.telegraphprotocol.com/api/miners/7890/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:54:19.645Z",
+  "ms": 835,
+  "commit": "d9f534cdcae99b36766a8d6f99b878d7a58291c7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-ip-rejection-1.txt",
+  "sha256": "bb839a75a863a8b3ec00f74d5b16ba842ca9d9f6ab0f73b087593f70d83ff7b0"
+}

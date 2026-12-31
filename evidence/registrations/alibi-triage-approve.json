@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-triage-approve",
+  "claim": "Approve 1 test USDC for the alibi-triage bond",
+  "command": "node scripts/broadcast-signed.mjs alibi-triage evidence/registrations/alibi-triage-approve-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/d9f534cdcae99b36766a8d6f99b878d7a58291c7/yaml/alibi-triage.yaml",
+  "exit_code": 1,
+  "ran_at": "2026-12-31T11:25:12.114Z",
+  "ms": 881,
+  "commit": "d9f534cdcae99b36766a8d6f99b878d7a58291c7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-triage-approve.txt",
+  "sha256": "35191e865b1ec5b376ff8b0ffe2eb6dcddc658671cb68a3c503d2e0e90a9960b"
+}

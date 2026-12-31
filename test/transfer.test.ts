@@ -19,3 +19,16 @@ test("a broken node answers cannot_clear, never 'not paid'", async () => {
     expect((await withAlibi(transferCheck("ethereum", "https://node.invalid"), q)).status).toBe("cannot_clear"); }
   finally { vi.unstubAllGlobals(); }
 });
+test("a claimed sender must match, and the chain finder reports a hash no chain has", async () => {
+  const A = "0x" + "aa".repeat(20), B = "0x" + "bb".repeat(20), H = "0x" + "cd".repeat(32);
+  const fake = (async (_u: string, init: { body: string }) => { const { method, params } = JSON.parse(init.body);
+    const result = method === "eth_getTransactionByHash" ? (params[0] === H ? { hash: H, from: A, to: B, value: "0xde0b6b3a7640000", blockNumber: "0x10" } : null)
+      : method === "eth_getTransactionReceipt" ? { status: "0x1", logs: [] } : null;
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result })); }) as unknown as typeof fetch;
+  vi.stubGlobal("fetch", fake);
+  try { const { findChain } = await import("../src/miners/transfer.js"), chk = transferCheck("ethereum", "https://node.invalid");
+    expect(await chk.lookup({ hash: H, from: A, to: B, amount: "1" })).toHaveLength(1);
+    expect(await chk.lookup({ hash: H, from: B, to: B, amount: "1" })).toHaveLength(0);
+    expect((await findChain("0x" + "ef".repeat(32), 500)).chain).toBeNull(); }
+  finally { vi.unstubAllGlobals(); }
+});

@@ -13,20 +13,25 @@ input_schema:
   type: object
   required:
     - tx_hash
-    - chain
   properties:
     tx_hash:
       type: string
       description: Transaction hash.
     chain:
       type: string
-      description: Chain name.
+      description: Chain name or chain id. When left out, the miner asks every covered mainnet for the hash.
+    from:
+      type: string
+      description: Claimed sender.
     to:
       type: string
       description: Claimed recipient.
     amount:
       type: string
-      description: Claimed amount in whole tokens.
+      description: Claimed amount in whole tokens, optionally with the token, such as 250 USDC.
+    token:
+      type: string
+      description: Claimed token symbol or contract address, when not written in amount.
 output_schema:
   type: object
   required:
@@ -45,6 +50,18 @@ output_schema:
         - boolean
         - "null"
       description: True when the claimed transfer is in the transaction, false when it is not, null when it could not be checked
+    from:
+      type: string
+      description: The sender of the transfer that matched, or of the main transfer when none matched
+    to:
+      type: string
+      description: The recipient of that transfer
+    amount:
+      type: string
+      description: The amount moved, in whole tokens, read with the token's own decimals
+    token:
+      type: string
+      description: The token symbol, or the chain's coin for a native transfer
     tx_status:
       type: string
       description: success or failed, as the chain recorded it
@@ -89,12 +106,17 @@ endpoints:
             intents:
               - "*"
             description: Transaction hash.
+        optional:
           - name: chain
             type: string
             intents:
               - "*"
-            description: Chain name.
-        optional:
+            description: Chain name or chain id. When left out, the miner asks every covered mainnet for the hash.
+          - name: from
+            type: string
+            intents:
+              - "*"
+            description: Claimed sender.
           - name: to
             type: string
             intents:
@@ -104,7 +126,12 @@ endpoints:
             type: string
             intents:
               - "*"
-            description: Claimed amount in whole tokens.
+            description: Claimed amount in whole tokens, optionally with the token, such as 250 USDC.
+          - name: token
+            type: string
+            intents:
+              - "*"
+            description: Claimed token symbol or contract address, when not written in amount.
 semantics:
   signal_mapping:
     label_field: status
@@ -120,13 +147,19 @@ intent_mapping:
         how: Transaction hash.
       chain:
         from: chain
-        how: Chain name.
+        how: Chain name or chain id. When left out, the miner asks every covered mainnet for the hash.
+      from:
+        from: from
+        how: Claimed sender.
       to:
         from: to
         how: Claimed recipient.
       amount:
         from: amount
-        how: Claimed amount in whole tokens.
+        how: Claimed amount in whole tokens, optionally with the token, such as 250 USDC.
+      token:
+        from: token
+        how: Claimed token symbol or contract address, when not written in amount.
     output:
       tx_hash:
         path: tx_hash
@@ -134,6 +167,14 @@ intent_mapping:
         path: chain
       verified:
         path: verified
+      from:
+        path: from
+      to:
+        path: to
+      amount:
+        path: amount
+      token:
+        path: token
       tx_status:
         path: tx_status
       block_number:

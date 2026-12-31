@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-2-local",
+  "claim": "20 new transfer claims after the 31 December fix, run against a local server",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-transfer-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:57:06.725Z",
+  "ms": 26129,
+  "commit": "d9f534cdcae99b36766a8d6f99b878d7a58291c7",
+  "dirty": true,
+  "raw": "evidence/raw/quality/transfer-fresh-2-local.txt",
+  "sha256": "0bcac858a3b21e4652c71f873d3ab462799999d1b534aaad8a5b12bbcb7f4874"
+}

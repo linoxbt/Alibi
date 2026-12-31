@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-triage-approve-2",
+  "claim": "Broadcast the 1 test USDC approval for the alibi-triage bond (nonce 40)",
+  "command": "curl -s -m 30 -X POST https://ethereum-sepolia-rpc.publicnode.com -H content-type: application/json -d {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_sendRawTransaction\",\"params\":[\"0x02f8b383aa36a7288405f5e100843b9aca0083030d4094cc194e1a843b658526d0d5c431f670028582ae1780b844095ea7b300000000000000000000000072a70e949362670bf8bcead24efc5b8f950aa08b00000000000000000000000000000000000000000000000000000000000f4240c080a0e3ad245498a47ce7b4be4414675d23296ccbe76a410aed7564649be2171118b3a018348896d5abd25b30009b54df10807ff048643a69eb1dcf249a1f3ab984238f\"]}",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:53:22.495Z",
+  "ms": 137,
+  "commit": "d9f534cdcae99b36766a8d6f99b878d7a58291c7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-triage-approve-2.txt",
+  "sha256": "ed3afdf87e6579eed27150c30d3f148a7be75d83e39e9f6c2517aceec46177fa"
+}

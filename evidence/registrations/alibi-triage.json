@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-triage",
+  "claim": "Register alibi-triage (VULNERABILITY_TRIAGE_GENERAL)",
+  "command": "node scripts/broadcast-signed.mjs alibi-triage evidence/registrations/alibi-triage-signed.json https://raw.githubusercontent.com/linoxbt/Alibi/d9f534cdcae99b36766a8d6f99b878d7a58291c7/yaml/alibi-triage.yaml",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T11:53:51.525Z",
+  "ms": 14198,
+  "commit": "d9f534cdcae99b36766a8d6f99b878d7a58291c7",
+  "dirty": true,
+  "raw": "evidence/raw/registrations/alibi-triage.txt",
+  "sha256": "00bc435c7990f3bbad9f5209612a7335d1c57e78b4cfb5092d02c788f8227a77"
+}
