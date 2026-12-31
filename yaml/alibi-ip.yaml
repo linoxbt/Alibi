@@ -24,6 +24,30 @@ output_schema:
     - summary
     - alibi
   properties:
+    ip:
+      type: string
+      description: The address checked
+    reputation:
+      type: string
+      description: malicious, suspicious or clean
+    risk_score:
+      type:
+        - number
+        - "null"
+      description: Risk from 0 to 1
+    malicious:
+      type:
+        - boolean
+        - "null"
+      description: True when a strong list holds the address
+    is_tor_exit:
+      type:
+        - boolean
+        - "null"
+      description: True when the address is a Tor exit
+    listings:
+      type: array
+      description: Every list that holds the address, by name
     status:
       type: string
       enum:
@@ -63,3 +87,23 @@ semantics:
     reason_field: summary
   supported_intents:
     - THREAT_IP_REPUTATION_GENERAL
+intent_mapping:
+  THREAT_IP_REPUTATION_GENERAL:
+    endpoint: /ip
+    input:
+      ip:
+        from: ip
+        how: IPv4 or IPv6 address.
+    output:
+      ip:
+        path: ip
+      reputation:
+        path: reputation
+      risk_score:
+        path: risk_score
+      malicious:
+        path: malicious
+      is_tor_exit:
+        path: is_tor_exit
+      listings:
+        path: listings

@@ -17,6 +17,8 @@ for (const f of process.argv.slice(2)) {
   eps.forEach((x, i) => { only(x, EP, `endpoints.${i}`); for (const k of ["path", "external_path", "method", "description"]) if (!x[k]) e.push(`endpoints.${i}: ${k} is required`);
     for (const n of x.intents ?? []) if (!sup.includes(n)) e.push(`endpoints.${i}: ${n} is not in supported_intents`);
     for (const g of Object.values(x.params ?? {})) for (const p of [...(g?.required ?? []), ...(g?.optional ?? [])]) if (!p.name || !p.type || !p.intents) e.push(`endpoints.${i}: a param lacks name, type or intents`); });
+  // The node refused alibi-transfer, alibi-ip and alibi-uptime on 31 December: "intent_mapping is required".
+  if (!Object.keys(d.intent_mapping ?? {}).length) e.push("intent_mapping is required");
   for (const [n, m] of Object.entries(d.intent_mapping ?? {})) { if (!sup.includes(n)) e.push(`intent_mapping: ${n} is not in supported_intents`); if (m.endpoint && !eps.some(x => x.path === m.endpoint)) e.push(`intent_mapping: ${m.endpoint} is not a declared path`); }
   if (slugs.has(d.slug)) e.push("slug used twice"); slugs.add(d.slug); if (e.length) bad++;
   console.log(e.length ? "FAIL" : "ok  ", f, "0x" + createHash("sha256").update(raw).digest("hex").slice(0, 12) + "…", e.join("; "));

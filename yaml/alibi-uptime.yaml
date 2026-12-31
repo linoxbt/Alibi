@@ -24,6 +24,32 @@ output_schema:
     - summary
     - alibi
   properties:
+    target:
+      type: string
+      description: The host or URL asked about
+    url:
+      type: string
+      description: The address fetched
+    up:
+      type:
+        - boolean
+        - "null"
+      description: True when it answered with a working status
+    reachable:
+      type:
+        - boolean
+        - "null"
+      description: True when it answered at all, null when the check could not be trusted
+    http_status:
+      type:
+        - integer
+        - "null"
+      description: The HTTP status it returned
+    response_ms:
+      type:
+        - number
+        - "null"
+      description: Time to answer, milliseconds
     status:
       type: string
       enum:
@@ -63,3 +89,23 @@ semantics:
     reason_field: summary
   supported_intents:
     - SERVER_UPTIME_MONITOR_GENERAL
+intent_mapping:
+  SERVER_UPTIME_MONITOR_GENERAL:
+    endpoint: /uptime
+    input:
+      target:
+        from: target
+        how: Host or URL to check.
+    output:
+      target:
+        path: target
+      url:
+        path: url
+      up:
+        path: up
+      reachable:
+        path: reachable
+      http_status:
+        path: http_status
+      response_ms:
+        path: response_ms

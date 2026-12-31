@@ -34,6 +34,28 @@ output_schema:
     - summary
     - alibi
   properties:
+    tx_hash:
+      type: string
+      description: The transaction hash checked
+    chain:
+      type: string
+      description: The chain the transaction was read from
+    verified:
+      type:
+        - boolean
+        - "null"
+      description: True when the claimed transfer is in the transaction, false when it is not, null when it could not be checked
+    tx_status:
+      type: string
+      description: success or failed, as the chain recorded it
+    block_number:
+      type:
+        - integer
+        - "null"
+      description: The block that holds the transaction
+    transfers:
+      type: array
+      description: Every token or coin movement found in the transaction
     status:
       type: string
       enum:
@@ -89,3 +111,32 @@ semantics:
     reason_field: summary
   supported_intents:
     - CRYPTO_TRANSFER_VERIFY_GENERAL
+intent_mapping:
+  CRYPTO_TRANSFER_VERIFY_GENERAL:
+    endpoint: /transfer
+    input:
+      tx_hash:
+        from: tx_hash
+        how: Transaction hash.
+      chain:
+        from: chain
+        how: Chain name.
+      to:
+        from: to
+        how: Claimed recipient.
+      amount:
+        from: amount
+        how: Claimed amount in whole tokens.
+    output:
+      tx_hash:
+        path: tx_hash
+      chain:
+        path: chain
+      verified:
+        path: verified
+      tx_status:
+        path: tx_status
+      block_number:
+        path: block_number
+      transfers:
+        path: transfers
