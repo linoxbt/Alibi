@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-fresh-4-local",
+  "claim": "20 new ip inputs after the summary answers risk score, botnet associations and brute-force history, run locally",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-ip-3.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:47:39.157Z",
+  "ms": 1832,
+  "commit": "8a871787e1d8a17270eed7030d9e96e6267e6371",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-fresh-4-local.txt",
+  "sha256": "336d0112b3eab78f5db156d9fa21b9e6bc461e8a2d18ec4e00c7d30f8aec0e32"
+}

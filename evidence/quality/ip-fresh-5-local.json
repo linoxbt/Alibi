@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-fresh-5-local",
+  "claim": "20 new ip inputs, all 20 this time, run locally",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-ip-3.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:47:49.853Z",
+  "ms": 1650,
+  "commit": "8a871787e1d8a17270eed7030d9e96e6267e6371",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-fresh-5-local.txt",
+  "sha256": "f68be6a0397f7af3715de7dd3f23c37e0160b6910c34ef30672eb07e0e83da3c"
+}

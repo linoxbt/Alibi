@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { withAlibi } from "../src/alibi.js";
-import { sameAmount, tokenIs, transferCheck } from "../src/miners/transfer.js";
+import { factsOf, sameAmount, tokenIs, transferCheck } from "../src/miners/transfer.js";
 
 test("amounts match at the precision they were written in, and whole numbers must be exact", () => {
   expect(sameAmount("250", "250000000", 6)).toBe(true); expect(sameAmount("250.00", "250000000", 6)).toBe(true);
@@ -31,4 +31,19 @@ test("a claimed sender must match, and the chain finder reports a hash no chain 
     expect(await chk.lookup({ hash: H, from: B, to: B, amount: "1" })).toHaveLength(0);
     expect((await findChain("0x" + "ef".repeat(32), 500)).chain).toBeNull(); }
   finally { vi.unstubAllGlobals(); }
+});
+test("the facts give status, confirmations, the fee paid and the burned base fee, and a failed one says failed", async () => {
+  const H = "0x" + "ab".repeat(32);
+  const node = (status: string) => vi.fn(async (_u: unknown, init?: { body?: string }) => { const { method } = JSON.parse(init!.body!); const result = ({
+    eth_getTransactionByHash: { hash: H, from: "0xAAAA000000000000000000000000000000000001", to: "0xbbbb000000000000000000000000000000000002", nonce: "0x7", blockNumber: "0x64", gasPrice: "0x1" },
+    eth_getTransactionReceipt: { status, gasUsed: "0x5208", effectiveGasPrice: "0x4a817c800" },
+    eth_getBlockByNumber: { timestamp: "0x6553f100", baseFeePerGas: "0x3b9aca00" },
+    eth_blockNumber: "0x6d" } as Record<string, unknown>)[method]; return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result })); });
+  vi.stubGlobal("fetch", node("0x1"));
+  const f = await factsOf("ethereum", "http://node", H);
+  expect(f).toMatchObject({ status: "succeeded", block: 100, confirmations: 10, sender: "0xaaaa000000000000000000000000000000000001", nonce: 7, gas_used: "21000", gas_price_gwei: "20", fee: "0.00042", burned: "0.000021", symbol: "ETH" });
+  expect(f?.time).toBe("2023-11-14T22:13:20.000Z");
+  vi.stubGlobal("fetch", node("0x0")); expect((await factsOf("ethereum", "http://node", H))?.status).toBe("failed");
+  vi.stubGlobal("fetch", node("0x1")); expect((await factsOf("base", "http://node", H))?.burned).toBeNull();
+  vi.unstubAllGlobals();
 });

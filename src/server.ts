@@ -1,5 +1,5 @@
 import { combine, loadMixers, ORDINARY, readText, RULES, type RuleHit, textCheck } from "./miners/txrisk.js"; import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { type Context, Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js"; import { inDrop, ipCheck, refreshDrop } from "./miners/ip.js"; import { attacks, describeAttacks, ipFrom, owners, ownerOf, refreshAttacks, refreshOwners } from "./miners/ipinfo.js"; import { btcTransferCheck, findChain, type Claim, type Moved, movedBy, transferCheck } from "./miners/transfer.js"; import { alertCheck, alertScore, type FQ, forecastCheck, forecastScore, geocode, levelOf as stormLevel, metSteps, nwsGrid, type Step } from "./miners/storm.js"; import { chainHint, levelOf, loadListed, type Listed, partsOf, type Resolved, resolveBtc, resolveEvm, txriskCheck } from "./miners/txrisk.js";
+import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js"; import { inDrop, ipCheck, refreshDrop } from "./miners/ip.js"; import { attacks, describeAttacks, ipFrom, owners, ownerOf, refreshAttacks, refreshOwners } from "./miners/ipinfo.js"; import { btcTransferCheck, factsOf, findChain, type Claim, type Moved, movedBy, transferCheck } from "./miners/transfer.js"; import { alertCheck, alertScore, type FQ, forecastCheck, forecastScore, geocode, levelOf as stormLevel, metSteps, nwsGrid, type Step } from "./miners/storm.js"; import { chainHint, levelOf, loadListed, type Listed, partsOf, type Resolved, resolveBtc, resolveEvm, txriskCheck } from "./miners/txrisk.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>, LISTED: Listed[] = [];
@@ -403,11 +403,19 @@ app.get("/storm", async c => {
 const maxOf = (s: Step[], k: "gust_kmh" | "wind_kmh") => { const xs = s.map(x => x[k]).filter((x): x is number => x != null); return xs.length ? Math.max(...xs) : null; };
 const sumOf = (s: Step[]) => { const xs = s.filter(x => x.precip_mm != null); return xs.length ? xs.reduce((a, x) => a + x.precip_mm!, 0) : null; };
 // Transfer proof: does this transaction move the claimed amount to the claimed recipient? The Transfer logs are read, not the value field alone.
-app.get("/transfer", async c => {
-  // The intent publishes no parameter names, so the names agents commonly use are all read.
-  const pick = (...ks: string[]) => { for (const k of ks) { const v = c.req.query(k)?.trim(); if (v) return v; } return undefined; };
-  const raw = z.string().trim().min(1, "tx_hash is missing").max(200).parse(pick("tx_hash", "hash", "txid", "tx_id", "transaction_hash", "transaction", "tx") ?? "");
-  const chainGiven = pick("chain", "network", "blockchain", "chain_id", "chainId");
+/** A transaction hash and a chain written inside a plain question, for agents that send the question itself. */
+function txFromText(text: string | undefined): { hash?: string; chain?: string } {
+  if (!text) return {}; const h = text.match(/\b0x[0-9a-fA-F]{64}\b/)?.[0] ?? text.match(/\b[0-9a-fA-F]{64}\b/)?.[0], low = ` ${text.toLowerCase()} `;
+  const names = Object.entries(TX_CHAINS).flatMap(([k, c]) => [k, ...c.aliases].map(n => [n, k] as const)).filter(([n]) => n.length > 2 && !/^\d+$/.test(n)).sort((a, b) => b[0].length - a[0].length);
+  const chain = names.find(([n]) => new RegExp(`[^a-z0-9]${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^a-z0-9]`).test(low))?.[1];
+  return { hash: h, chain };
+}
+const transferAnswer = async (c: Context, get: (k: string) => string | undefined) => {
+  // The intent publishes no parameter names, so the names agents commonly use are all read, and a plain question is read too.
+  const pick = (...ks: string[]) => { for (const k of ks) { const v = get(k)?.trim(); if (v) return v; } return undefined; };
+  const text = pick("question", "text", "query", "q", "prompt", "input", "message"), fromText = txFromText(text);
+  const raw = z.string().trim().min(1, "tx_hash is missing").max(200).parse(pick("tx_hash", "hash", "txid", "tx_id", "transaction_hash", "transaction", "tx", "txHash", "transactionHash") ?? fromText.hash ?? "");
+  const chainGiven = pick("chain", "network", "blockchain", "chain_id", "chainId") ?? fromText.chain;
   const toIn = pick("to", "recipient", "to_address", "receiver", "destination", "payee"), fromIn = pick("from", "sender", "from_address", "payer");
   const amtRaw = pick("amount", "value", "expected_amount", "claimed_amount"), tokIn = pick("token", "asset", "currency", "symbol", "token_address", "contract");
   const amtIn = amtRaw && tokIn && !/[A-Za-z]/.test(amtRaw.replace(/^\$/, "")) ? `${amtRaw} ${tokIn}` : amtRaw;
@@ -427,19 +435,31 @@ app.get("/transfer", async c => {
   let v: Verdict<Moved> | null = null, node = "";
   for (const n of C.history ?? C.rpc) { node = n; v = await withAlibi(btc ? btcTransferCheck(n) : transferCheck(chain, n), q); if (v.status !== "cannot_clear") break; }
   if (v!.status === "cannot_clear") return none(`The claim could not be checked. ${v!.why}`, { alibi: v!.alibi });
-  const all = btc ? null : await movedBy(chain, node, hash).catch(() => null), say = (m: Moved) => `${m.amount} ${m.symbol} ${m.from ? `from ${m.from} ` : ""}to ${m.to}`;
+  const [all, f] = await Promise.all([btc ? null : movedBy(chain, node, hash).catch(() => null), factsOf(chain, node, hash).catch(() => null)]);
+  const say = (m: Moved) => `${m.amount} ${m.symbol} ${m.from ? `from ${m.from} ` : ""}to ${m.to}`, num = (n: number) => n.toLocaleString("en-US");
+  const factLine = !f ? "" : ` Status: ${f.status === "succeeded" ? "succeeded" : f.status === "failed" ? "failed (reverted)" : "pending, not yet in a block"}${f.block !== null ? ` in block ${num(f.block)}` : ""}${f.time ? ` at ${f.time.replace(".000Z", " UTC").replace("T", " ")}` : ""}${f.confirmations !== null && f.block !== null ? `, ${num(f.confirmations)} confirmation${f.confirmations === 1 ? "" : "s"}` : ""}.`
+    + (f.sender ? ` Sent by ${f.sender}${f.target ? ` to ${f.target}` : " to create a contract"}${f.nonce !== null ? ` (nonce ${f.nonce})` : ""}.` : "")
+    + (f.fee !== null ? ` Fee paid: ${f.fee} ${f.symbol}${f.gas_used ? ` (${num(Number(f.gas_used))} gas at ${f.gas_price_gwei} gwei)` : ""}${f.burned !== null ? `, of which ${f.burned} ${f.symbol} was burned as the base fee` : ""}.` : "");
+  const claimless = !q.to && !q.from && !q.amount;
   const want = `${q.amount ? `${q.amount} ${q.token ?? ""}`.trim() : "a transfer"}${q.from ? ` from ${q.from}` : ""}${q.to ? ` to ${q.to}` : ""}`;
   const where = found ? `${chain} (found by asking ${found.asked.length} chains, since none was named)` : chain;
-  const summary = v!.status === "found" ? `Verified: ${hash} on ${where} moved ${v!.hits.map(say).join("; ")}${all?.block ? ` in block ${all.block}` : ""}.${btc && fromIn ? " The sender was not checked: Bitcoin outputs do not name one." : ""}`
+  const summary = claimless && f ? `${hash} on ${where}: ${f.status === "succeeded" ? "the transaction exists and succeeded" : f.status === "failed" ? "the transaction exists but failed, so it moved nothing" : "the transaction is pending"}.${factLine}${all?.moved.length || (btc && v!.hits.length) ? ` It moved ${(all?.moved.length ? all.moved : v!.hits).slice(0, 6).map(say).join("; ")}.` : " It moved no coins or tokens."}`
+    : v!.status === "found" ? `Verified: ${hash} on ${where} moved ${v!.hits.map(say).join("; ")}.${factLine}${btc && fromIn ? " The sender was not checked: Bitcoin outputs do not name one." : ""}`
     : found && !found.chain ? `Not verified: no transaction ${hash} was found on any of the ${found.asked.length} chains asked (${found.answered} answered). ${v!.why.replace(/^Not found\. /, "")}`
     : all === null && !btc ? `Not verified: no transaction ${hash} exists on ${chain}. ${v!.why.replace(/^Not found\. /, "")}`
-    : all?.status === "reverted" ? `Not verified: ${hash} on ${chain} reverted, so it moved nothing. Do not treat it as paid.`
-    : `Not verified: ${hash} on ${where} does not move ${want}.${all?.moved.length ? ` What it did move: ${all.moved.slice(0, 6).map(say).join("; ")}.` : ""} ${v!.why.replace(/^Not found\. /, "")}`;
+    : all?.status === "reverted" ? `Not verified: ${hash} on ${chain} reverted, so it moved nothing. Do not treat it as paid.${factLine}`
+    : `Not verified: ${hash} on ${where} does not move ${want}.${all?.moved.length ? ` What it did move: ${all.moved.slice(0, 6).map(say).join("; ")}.` : ""}${factLine} ${v!.why.replace(/^Not found\. /, "")}`;
   const main = v!.hits[0] ?? all?.moved[0] ?? null;
-  return c.json({ tx_hash: hash, chain, verified: v!.status === "found", from: main?.from || null, to: main?.to ?? null, amount: main?.amount ?? null, token: main?.symbol ?? null,
-    status: v!.status, summary, claimed, matched: v!.hits, transfers: all?.moved ?? v!.hits, tx_status: all?.status ?? (v!.hits.length ? "confirmed" : null), block_number: all?.block ?? null,
+  const verified = claimless && f ? f.status === "succeeded" : v!.status === "found";
+  return c.json({ tx_hash: hash, chain, verified, from: main?.from || f?.sender || null, to: main?.to ?? f?.target ?? null, amount: main?.amount ?? null, token: main?.symbol ?? null,
+    status: claimless && f ? "found" : v!.status, summary, claimed, matched: v!.hits, transfers: all?.moved ?? v!.hits,
+    tx_status: f?.status ?? (all?.status === "reverted" ? "failed" : all?.status === "confirmed" ? "succeeded" : all?.status ?? null), block_number: f?.block ?? all?.block ?? null,
+    confirmations: f?.confirmations ?? null, block_time: f?.time ?? null, sender: f?.sender ?? null, recipient: f?.target ?? null, nonce: f?.nonce ?? null,
+    gas_used: f?.gas_used ?? null, gas_price_gwei: f?.gas_price_gwei ?? null, fee: f?.fee ?? null, fee_token: f ? f.symbol : null, burned_fee: f?.burned ?? null,
     chain_found_by_search: !!found, alibi: v!.alibi });
-});
+};
+app.get("/transfer", c => transferAnswer(c, k => c.req.query(k)));
+app.post("/transfer", async c => { const b = ((await c.req.json().catch(() => ({}))) ?? {}) as Record<string, unknown>; return transferAnswer(c, k => { const v = b[k] ?? c.req.query(k); return typeof v === "string" ? v : v == null ? undefined : String(v); }); });
 // The first question on a chain would otherwise wait for its controls to be read from old blocks. They are read ahead for the
 // main chains and read again every 9 minutes, so they never pass the 10 minutes they are kept for.
 if (process.env.NODE_ENV !== "test") { const warm = () => { for (const ch of ["ethereum", "base", "arbitrum", "optimism", "polygon", "bnb"]) { const C = TX_CHAINS[ch];
@@ -469,13 +489,19 @@ async function ipAnswer(c: Context, get: (k: string) => string | undefined) {
   if (v.status === "cannot_clear") return none(`Could not check ${ip}: ${v.why} ${who}`, { alibi: v.alibi });
   const strong = v.hits.filter(h => h.weight === "strong"), tor = v.hits.some(h => h.source === "Tor exit list"), d = inDrop(ip), n = THREAT.ipsum.get(ip) ?? 0, seen = attacks.byIp.get(ip) ?? [];
   const reputation = strong.length ? "malicious" : v.hits.length ? "suspicious" : "clean";
-  const score = d ? 0.95 : strong.length >= 2 ? 0.9 : strong.length ? 0.85 : n ? 0.5 : tor ? 0.4 : 0.05;
+  const score = d ? 95 : strong.length >= 2 ? 90 : strong.length ? 85 : n ? 50 : tor ? 40 : 5, level = score >= 80 ? "high" : score >= 40 ? "medium" : "low";
   const v6 = isIP(ip) === 6, lead = v6 ? read.slice(1, 2) : read;
+  const BRUTE = new Set(["ssh", "imap", "ftp", "sip", "bruteforcelogin", "mail", "apache", "strongips"]), brute = seen.filter(k => BRUTE.has(k));
+  const botnet = [d && `inside ${d.cidr}, a network Spamhaus DROP lists as run by or hijacked for criminals (${d.sbl})`, seen.includes("bots") && "reported to blocklist.de in the last 48 hours as a spam bot"].filter(Boolean) as string[];
+  const parts = [`Risk score: ${score} out of 100 (${level}).`,
+    `Botnet associations: ${botnet.length ? botnet.join("; ") : v6 ? "none in Spamhaus DROP" : "none in Spamhaus DROP or blocklist.de's bot list"}.`,
+    `Brute-force history: ${brute.length ? `reported to blocklist.de in the last 48 hours for ${describeAttacks(brute).join(", ")}` : v6 ? "not checked: blocklist.de holds IPv4 addresses only" : "no reports to blocklist.de in the last 48 hours"}.`,
+    n ? `IPsum: on ${n} public blocklist${n === 1 ? "" : "s"}.` : "", tor ? "It is a Tor exit node, so its traffic may come from anyone." : ""].filter(Boolean).join(" ");
   const summary = v.status === "found"
-    ? `${ip} is ${reputation} (risk ${score} of 1). ${v.hits.map(h => `${h.source}: ${h.detail}`).join("; ")}. ${who} ${reputation === "malicious" ? "Block it, or at least challenge and log its traffic." : "Treat it with care: a Tor exit or a single report is not proof of abuse by whoever uses it now."}`
-    : `${ip} looks clean (risk ${score} of 1): it is on none of the ${lead.length} lists read (${lead.join("; ")}). ${who} ${v6 ? "IPsum, blocklist.de and the Tor list hold IPv4 addresses only, so for IPv6 only DROP was read. " : ""}Clean means no public report of abuse, not proof that the address is safe. ${v.why}`;
-  return c.json({ ip, reputation, risk_score: score, malicious: reputation === "malicious", is_tor_exit: tor, listings: v.hits.map(h => `${h.source}: ${h.detail}`), ...ctx,
-    attack_types: seen.length ? describeAttacks(seen) : [], in_drop: d ? d.cidr : null, ipsum_count: n, details: v.hits, lists_checked: read, status: v.status, summary, alibi: v.alibi });
+    ? `${ip} is ${reputation}. ${parts} ${who} ${reputation === "malicious" ? "Block it, or at least challenge and log its traffic." : "Treat it with care: a Tor exit or a single report is not proof of abuse by whoever uses it now."}`
+    : `${ip} looks clean: it is on none of the ${lead.length} lists read (${lead.join("; ")}). ${parts} ${who} ${v6 ? "IPsum, blocklist.de and the Tor list hold IPv4 addresses only, so for IPv6 only DROP was read. " : ""}Clean means no public report of abuse, not proof that the address is safe. ${v.why}`;
+  return c.json({ ip, reputation, risk_score: score, risk_level: level, malicious: reputation === "malicious", is_tor_exit: tor, listings: v.hits.map(h => `${h.source}: ${h.detail}`), ...ctx,
+    botnet_associations: botnet, brute_force_history: brute.length ? describeAttacks(brute) : [], attack_types: seen.length ? describeAttacks(seen) : [], in_drop: d ? d.cidr : null, ipsum_count: n, details: v.hits, lists_checked: read, status: v.status, summary, alibi: v.alibi });
 }
 app.get("/ip", c => ipAnswer(c, k => c.req.query(k)));
 app.post("/ip", async c => { const b = ((await c.req.json().catch(() => ({}))) ?? {}) as Record<string, unknown>; return ipAnswer(c, k => { const v = b[k] ?? c.req.query(k); return typeof v === "string" ? v : v == null ? undefined : String(v); }); });

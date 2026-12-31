@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-4-local",
+  "claim": "20 new transfer inputs after adding status, fee, burn and confirmations, run locally",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-transfer-3.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:47:05.728Z",
+  "ms": 15792,
+  "commit": "8a871787e1d8a17270eed7030d9e96e6267e6371",
+  "dirty": true,
+  "raw": "evidence/raw/quality/transfer-fresh-4-local.txt",
+  "sha256": "91d0a425bc21998b0e3511fecaee97f0c69ac6cc6a52e415f11584f442198635"
+}

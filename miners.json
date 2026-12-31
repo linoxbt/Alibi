@@ -653,6 +653,8 @@
    "as_name": "as_name",
    "country": "country",
    "attack_types": "attack_types",
+   "botnet_associations": "botnet_associations",
+   "brute_force_history": "brute_force_history",
    "summary": "summary"
   },
   "out_types": {
@@ -666,7 +668,7 @@
    },
    "risk_score": {
     "type": "number",
-    "description": "Risk from 0 to 1"
+    "description": "Risk from 0 to 100"
    },
    "malicious": {
     "type": "bool",
@@ -696,6 +698,14 @@
     "type": "list",
     "description": "Attacks reported to blocklist.de in the last 48 hours"
    },
+   "botnet_associations": {
+    "type": "list",
+    "description": "Botnet or criminal network links: Spamhaus DROP, blocklist.de bot reports"
+   },
+   "brute_force_history": {
+    "type": "list",
+    "description": "Brute-force attacks reported to blocklist.de in the last 48 hours"
+   },
    "summary": {
     "type": "string",
     "description": "One sentence a person can act on"
@@ -717,7 +727,7 @@
    "web3-defi",
    "stablecoin"
   ],
-  "does": "Verifies that a claimed token transfer happened: right token, amount, sender and recipient.",
+  "does": "Verifies a transaction on chain: status, fee paid and burned, sender and recipient, confirmations, and that any claimed transfer happened with the right token, amount, sender and recipient.",
   "params": [
    {
     "name": "tx_hash",
@@ -754,6 +764,12 @@
     "type": "string",
     "required": false,
     "description": "Claimed token symbol or contract address, when not written in amount."
+   },
+   {
+    "name": "question",
+    "type": "string",
+    "required": false,
+    "description": "A plain question that contains the transaction hash, and the chain if known."
    }
   ],
   "out": {
@@ -766,7 +782,14 @@
    "token": "token",
    "tx_status": "tx_status",
    "block_number": "block_number",
-   "transfers": "transfers"
+   "transfers": "transfers",
+   "confirmations": "confirmations",
+   "fee": "fee",
+   "burned_fee": "burned_fee",
+   "gas_used": "gas_used",
+   "sender": "sender",
+   "recipient": "recipient",
+   "summary": "summary"
   },
   "out_types": {
    "from": {
@@ -799,7 +822,7 @@
    },
    "tx_status": {
     "type": "string",
-    "description": "success or failed, as the chain recorded it"
+    "description": "succeeded, failed or pending, as the chain recorded it"
    },
    "block_number": {
     "type": "integer",
@@ -808,6 +831,34 @@
    "transfers": {
     "type": "list",
     "description": "Every token or coin movement found in the transaction"
+   },
+   "confirmations": {
+    "type": "integer",
+    "description": "Blocks on top of the transaction's block, counting its own"
+   },
+   "fee": {
+    "type": "string",
+    "description": "Fee paid, in the chain's own coin: gas used times the price paid per gas"
+   },
+   "burned_fee": {
+    "type": "string",
+    "description": "Part of the fee burned as the base fee, on chains that burn it"
+   },
+   "gas_used": {
+    "type": "string",
+    "description": "Gas the transaction used"
+   },
+   "sender": {
+    "type": "string",
+    "description": "Address that signed and sent the transaction"
+   },
+   "recipient": {
+    "type": "string",
+    "description": "Address the transaction was sent to: a wallet or a contract"
+   },
+   "summary": {
+    "type": "string",
+    "description": "One plain answer covering status, fee, addresses and confirmations"
    }
   },
   "sources": "The RPC nodes in section 6 of the spec",
