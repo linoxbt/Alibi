@@ -1,0 +1,12 @@
+{
+  "id": "quality/ip-fresh-2-local",
+  "claim": "20 new ip inputs after adding owners and blocklist.de: 8 listed, 8 root servers, 4 odd, run locally",
+  "command": "env BASE=http://localhost:8799 npx tsx test/fresh-ip-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:00:19.015Z",
+  "ms": 8433,
+  "commit": "5bc1d06682fe0bcb043b54ac57c12de6bf8f7a01",
+  "dirty": true,
+  "raw": "evidence/raw/quality/ip-fresh-2-local.txt",
+  "sha256": "4e99adae3c35145d050b3d72187313a8ef39a7cbd6e8165f4d6fff536c125182"
+}

@@ -589,5 +589,31 @@
     "limits": "read once to write the 14 red-flag rules in src/miners/txrisk.ts; no text is copied and nothing is fetched at answer time",
     "credit": "Financial Action Task Force; US Financial Crimes Enforcement Network",
     "note": "The rules name these documents as the reason for each flag. FinCEN documents are US government work. The FATF report is cited, not reproduced."
+  },
+  {
+    "source": "iptoasn.com IP to ASN tables (IPv4 and IPv6)",
+    "url": "https://iptoasn.com/data/ip2asn-v4.tsv.gz",
+    "used_by": [
+      "alibi-ip"
+    ],
+    "terms_checked": "2026-12-31",
+    "terms_url": "https://iptoasn.com/",
+    "allows_paid_use": true,
+    "limits": "none stated; downloaded every 6 hours",
+    "credit": "IPtoASN, Frank Denis",
+    "note": "The site states the data is licensed under the Public Domain Dedication and License (PDDL 1.0). Used only to name an address's owner, AS number and country; it never decides the verdict."
+  },
+  {
+    "source": "blocklist.de attack lists (ssh, mail, apache, imap, ftp, sip, bots, strongips, bruteforcelogin)",
+    "url": "https://lists.blocklist.de/lists/ssh.txt",
+    "used_by": [
+      "alibi-ip"
+    ],
+    "terms_checked": "2026-12-31",
+    "terms_url": "https://www.blocklist.de/en/export.html",
+    "allows_paid_use": true,
+    "limits": "lists are rebuilt every 30 minutes; we download every 6 hours",
+    "credit": "www.blocklist.de",
+    "note": "A free, voluntary service that publishes addresses reported for attacks in the last 48 hours, one list per service, for download. Its terms page covers accounts only and sets no limit on the lists. RIPEstat was checked the same day and not used: its terms forbid paid services without written permission."
   }
 ]

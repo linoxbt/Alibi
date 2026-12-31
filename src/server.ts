@@ -1,5 +1,5 @@
-import { combine, loadMixers, ORDINARY, readText, RULES, type RuleHit, textCheck } from "./miners/txrisk.js"; import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
-import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js"; import { inDrop, ipCheck, refreshDrop } from "./miners/ip.js"; import { btcTransferCheck, findChain, type Claim, type Moved, movedBy, transferCheck } from "./miners/transfer.js"; import { alertCheck, alertScore, type FQ, forecastCheck, forecastScore, geocode, levelOf as stormLevel, metSteps, nwsGrid, type Step } from "./miners/storm.js"; import { chainHint, levelOf, loadListed, type Listed, partsOf, type Resolved, resolveBtc, resolveEvm, txriskCheck } from "./miners/txrisk.js";
+import { combine, loadMixers, ORDINARY, readText, RULES, type RuleHit, textCheck } from "./miners/txrisk.js"; import { readFileSync } from "node:fs"; import { isIP } from "node:net"; import { execFile } from "node:child_process"; import { oldest, staleLists, type Meta } from "./lists.js"; import { type Context, Hono } from "hono"; import { serve } from "@hono/node-server"; import { z } from "zod";
+import { withAlibi, type Verdict } from "./alibi.js"; import { countryOf, nameMatches, parseVat, vatCheck } from "./miners/vat.js"; import { loadAll, LISTS, sanctionsCheck } from "./miners/sanctions.js"; import { dnsCheck, hostOf, KNOWN } from "./miners/dns.js"; import { btcCheck, TX_CHAINS, txChainOf, txCheck, txHashFor, type TxHit } from "./miners/tx.js"; import { cveCheck, cveId, POOL } from "./miners/cve.js"; import { assetOf, balanceCheck, chainOf, connect, resolveAddress } from "./miners/balance.js"; import { CHAINS } from "./miners/balance-chains.js"; import { keyWords, MADE_UP as PAPER_MADE_UP, papersCheck, POOL as PAPER_POOL, searchText } from "./miners/papers.js"; import { target, tlsCheck } from "./miners/tls.js"; import { indicatorCheck, kindOf, lists as THREAT, refresh as refreshThreat } from "./miners/threat.js"; import { isPrivate, urlCheck, urlOf } from "./miners/urlscan.js"; import { hashCheck, hashForm, hashIn } from "./miners/hash.js"; import { uptimeCheck } from "./miners/uptime.js"; import { type Eco, findVersion, packagesCheck, parseTarget, registry, worst } from "./miners/packages.js"; import { askOf, dmarcPolicy, doh, MAIL_TYPES, mailCheck, type MailHit, type MailQ, RCODE } from "./miners/mail.js"; import { filingsCheck, periodOrDefault } from "./miners/filings.js"; import { registerOf, registryCheck, whereOf } from "./miners/registry.js"; import { blocklistCheck, ipUrlCheck, blp, cert, FRESH_DAYS, isStale, refreshBlp, refreshCert } from "./miners/blocklists.js"; import { KNOWN_HARMLESS } from "./known-harmless.js"; import { inDrop, ipCheck, refreshDrop } from "./miners/ip.js"; import { attacks, describeAttacks, ipFrom, owners, ownerOf, refreshAttacks, refreshOwners } from "./miners/ipinfo.js"; import { btcTransferCheck, findChain, type Claim, type Moved, movedBy, transferCheck } from "./miners/transfer.js"; import { alertCheck, alertScore, type FQ, forecastCheck, forecastScore, geocode, levelOf as stormLevel, metSteps, nwsGrid, type Step } from "./miners/storm.js"; import { chainHint, levelOf, loadListed, type Listed, partsOf, type Resolved, resolveBtc, resolveEvm, txriskCheck } from "./miners/txrisk.js";
 const app = new Hono(), FILES = [...LISTS.map(([f]) => f), "alt.csv"], LIST_NAMES = LISTS.map(([, n]) => n);
 // Lists are held in memory. They load at start and refresh once a day; a failed download or parse keeps the last good copy.
 let META: Meta = {}, list: ReturnType<typeof sanctionsCheck>, LISTED: Listed[] = [];
@@ -445,23 +445,39 @@ app.get("/transfer", async c => {
 if (process.env.NODE_ENV !== "test") { const warm = () => { for (const ch of ["ethereum", "base", "arbitrum", "optimism", "polygon", "bnb"]) { const C = TX_CHAINS[ch];
   transferCheck(ch, (C.history ?? C.rpc)[0]).plant({ hash: "0x" + "0".repeat(64), to: "x", amount: "1" }, 3, Date.now()).catch(() => undefined); } };
   setTimeout(warm, 5000).unref(); setInterval(warm, 540_000).unref(); }
-// IP reputation: IPsum, Spamhaus DROP (by range) and the Tor exit list, each named in the answer. DROP is downloaded once a day.
-if (process.env.NODE_ENV !== "test") { const go = () => refreshDrop().then(bad => bad.length && console.log("DROP kept:", bad.join("; "))); go(); setInterval(go, 24 * 3600_000).unref(); }
+// IP reputation: IPsum, Spamhaus DROP (by range), blocklist.de (attacks in the last 48 hours) and the Tor exit list, each named in the answer.
+// Owner, AS number and country come from iptoasn.com, as context only. DROP is downloaded once a day; the others every 6 hours.
+if (process.env.NODE_ENV !== "test") {
+  const go = () => refreshDrop().then(bad => bad.length && console.log("DROP kept:", bad.join("; "))); go(); setInterval(go, 24 * 3600_000).unref();
+  const six = () => Promise.all([refreshOwners(), refreshAttacks()]).then(r => { const bad = r.flat(); if (bad.length) console.log("ip lists kept:", bad.join("; ")); });
+  six(); setInterval(six, 6 * 3600_000).unref();
+}
 const ipc = ipCheck();
-app.get("/ip", async c => {
-  const raw = z.string().trim().min(1, "ip is missing").max(100).parse(c.req.query("ip") ?? c.req.query("address")), ip = raw.replace(/^\[|\]$/g, "").toLowerCase();
-  if (!isIP(ip)) throw new Error(`${raw} is not an IPv4 or IPv6 address`);
-  const read = ["IPsum (count of public blocklists)", "Spamhaus DROP (matched by range)", "Tor Project exit list"];
-  const none = (why: string, extra: Record<string, unknown> = {}) => c.json({ ip, reputation: null, risk_score: null, malicious: null, listings: null, lists_checked: read, status: "cannot_clear", summary: why, ...extra });
-  if (isPrivate(ip)) return none(`${ip} is a private or reserved address. Public blocklists do not cover it, so its reputation cannot be judged from them.`);
+const IP_KEYS = ["ip", "address", "ip_address", "ipAddress", "ipaddress", "ip_addr", "addr", "host", "target", "indicator", "query", "q", "value", "input", "question", "text", "prompt"];
+async function ipAnswer(c: Context, get: (k: string) => string | undefined) {
+  const { ip, raw } = ipFrom(IP_KEYS.map(get));
+  if (!raw) throw new Error("ip is missing");
+  if (!ip) throw new Error(`${raw.slice(0, 100)} holds no IPv4 or IPv6 address`);
+  const read = ["IPsum (count of public blocklists)", "Spamhaus DROP (matched by range)", "blocklist.de (attacks reported in the last 48 hours)", "Tor Project exit list"];
+  const o = ownerOf(ip), routed = o && o.asn !== 0;
+  const who = !owners.fetched ? "Its owner could not be looked up: the iptoasn table is not loaded." : !o || !routed ? "No network announces this address on the internet right now (iptoasn shows it as not routed)."
+    : `It belongs to AS${o.asn} ${o.name}${o.country ? `, registered in ${o.country}` : ""}, range ${o.range}.`;
+  const ctx = { asn: routed ? o!.asn : null, as_name: routed ? o!.name : null, country: routed ? o!.country : null, network: o ? o.range : null };
+  const none = (why: string, extra: Record<string, unknown> = {}) => c.json({ ip, reputation: null, risk_score: null, malicious: null, is_tor_exit: null, listings: null, ...ctx, lists_checked: read, status: "cannot_clear", summary: why, ...extra });
+  if (isPrivate(ip)) return none(`${ip} is a private or reserved address, used inside local networks. Public blocklists do not cover it, so its reputation cannot be judged from them.`);
   const v = await withAlibi(ipc, ip);
-  if (v.status === "cannot_clear") return none(`The lists could not be trusted for this answer. ${v.why}`, { alibi: v.alibi });
-  const strong = v.hits.filter(h => h.weight === "strong"), tor = v.hits.some(h => h.source === "Tor exit list"), d = inDrop(ip);
-  const reputation = strong.length ? "malicious" : v.hits.length ? "suspicious" : "clean", score = d ? 0.95 : strong.length ? 0.85 : v.hits.some(h => h.source === "IPsum") ? 0.5 : tor ? 0.4 : 0.05;
-  const summary = v.status === "found" ? `${ip} is ${reputation}: ${v.hits.map(h => `${h.source}, ${h.detail}`).join("; ")}.${reputation === "malicious" ? " Block it." : " Treat it with care; this is not proof of abuse."}`
-    : `${ip} is on none of the lists read (${(isIP(ip) === 6 ? read.slice(1, 2) : read).join("; ")}). ${isIP(ip) === 6 ? "IPsum and the Tor list hold IPv4 addresses only, so for IPv6 only DROP was read. " : ""}${v.why} A clean result means no public report, not that the address is safe.`;
-  return c.json({ ip, reputation, risk_score: score, malicious: reputation === "malicious", listings: v.hits, is_tor_exit: tor, in_drop: d ? d.cidr : null, ipsum_count: THREAT.ipsum.get(ip) ?? 0,
-    lists_checked: read, status: v.status, summary, alibi: v.alibi });
-});
+  if (v.status === "cannot_clear") return none(`Could not check ${ip}: ${v.why} ${who}`, { alibi: v.alibi });
+  const strong = v.hits.filter(h => h.weight === "strong"), tor = v.hits.some(h => h.source === "Tor exit list"), d = inDrop(ip), n = THREAT.ipsum.get(ip) ?? 0, seen = attacks.byIp.get(ip) ?? [];
+  const reputation = strong.length ? "malicious" : v.hits.length ? "suspicious" : "clean";
+  const score = d ? 0.95 : strong.length >= 2 ? 0.9 : strong.length ? 0.85 : n ? 0.5 : tor ? 0.4 : 0.05;
+  const v6 = isIP(ip) === 6, lead = v6 ? read.slice(1, 2) : read;
+  const summary = v.status === "found"
+    ? `${ip} is ${reputation} (risk ${score} of 1). ${v.hits.map(h => `${h.source}: ${h.detail}`).join("; ")}. ${who} ${reputation === "malicious" ? "Block it, or at least challenge and log its traffic." : "Treat it with care: a Tor exit or a single report is not proof of abuse by whoever uses it now."}`
+    : `${ip} looks clean (risk ${score} of 1): it is on none of the ${lead.length} lists read (${lead.join("; ")}). ${who} ${v6 ? "IPsum, blocklist.de and the Tor list hold IPv4 addresses only, so for IPv6 only DROP was read. " : ""}Clean means no public report of abuse, not proof that the address is safe. ${v.why}`;
+  return c.json({ ip, reputation, risk_score: score, malicious: reputation === "malicious", is_tor_exit: tor, listings: v.hits.map(h => `${h.source}: ${h.detail}`), ...ctx,
+    attack_types: seen.length ? describeAttacks(seen) : [], in_drop: d ? d.cidr : null, ipsum_count: n, details: v.hits, lists_checked: read, status: v.status, summary, alibi: v.alibi });
+}
+app.get("/ip", c => ipAnswer(c, k => c.req.query(k)));
+app.post("/ip", async c => { const b = ((await c.req.json().catch(() => ({}))) ?? {}) as Record<string, unknown>; return ipAnswer(c, k => { const v = b[k] ?? c.req.query(k); return typeof v === "string" ? v : v == null ? undefined : String(v); }); });
 app.onError((e, c) => c.json({ status: "bad_request", summary: e instanceof z.ZodError ? e.issues[0].message : e.message }, 400));
 serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 8787) });
