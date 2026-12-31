@@ -563,5 +563,31 @@
     "limits": "an absolute maximum of 1 request per second; results cached for a day",
     "credit": "Data (c) OpenStreetMap contributors, ODbL 1.0",
     "note": "The policy allows use 'directly triggered by the end-user' and warns that 'Commercial applications should keep that in mind' because access may be withdrawn. It forbids bulk geocoding, which this miner does not do. The spec planned the GeoNames cities15000 file, which holds only places of 15,000 people or more; Nominatim also finds counties, regions and small towns."
+  },
+  {
+    "source": "OFAC recent actions of 8 August and 8 November 2022 (Tornado Cash)",
+    "url": "https://ofac.treasury.gov/recent-actions/20221108",
+    "used_by": [
+      "alibi-txrisk"
+    ],
+    "terms_checked": "2026-12-31",
+    "terms_url": "https://www.usa.gov/government-copyright",
+    "allows_paid_use": true,
+    "limits": "copied once by scripts/fetch-mixers.mjs into snapshots/tornado-cash-ofac-2022.json; not fetched at answer time",
+    "credit": "US Department of the Treasury, Office of Foreign Assets Control",
+    "note": "US government work, not under copyright. Only the 91 addresses inside the TORNADO CASH entries are kept. OFAC removed Tornado Cash from the SDN list on 21 March 2025, so a match is reported as mixer exposure, not as a sanctions match."
+  },
+  {
+    "source": "FATF, Virtual Assets Red Flag Indicators of Money Laundering and Terrorist Financing (September 2020); FinCEN advisories",
+    "url": "https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html",
+    "used_by": [
+      "alibi-txrisk"
+    ],
+    "terms_checked": "2026-12-31",
+    "terms_url": "https://www.fatf-gafi.org/en/home/legal.html",
+    "allows_paid_use": null,
+    "limits": "read once to write the 14 red-flag rules in src/miners/txrisk.ts; no text is copied and nothing is fetched at answer time",
+    "credit": "Financial Action Task Force; US Financial Crimes Enforcement Network",
+    "note": "The rules name these documents as the reason for each flag. FinCEN documents are US government work. The FATF report is cited, not reproduced."
   }
 ]

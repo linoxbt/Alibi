@@ -1,0 +1,12 @@
+ok   Paid the water bill for the office.              clear 3/3 dud_ignored=true
+ok   Transfer to my savings account at the same bank. clear 3/3 dud_ignored=true
+ok   School fees for the spring term.                 clear 3/3 dud_ignored=true
+ok   Bought groceries at the market on Saturday.      clear 3/3 dud_ignored=true
+ok   Paid a plumber for fixing the kitchen sink.      clear 3/3 dud_ignored=true
+ok   Membership dues for the tennis club.             clear 3/3 dud_ignored=true
+ok   Sent money to my sister for her birthday.        clear 3/3 dud_ignored=true
+ok   Paid for a train ticket to Leeds.                clear 3/3 dud_ignored=true
+ok   broken (reader finds nothing): cannot_clear
+ok   broken (reader throws): cannot_clear
+
+14 rules. 8 of 8 ordinary descriptions cleared with 3 of 3 planted red flags caught and the dud ignored; 2 of 2 broken readers refused

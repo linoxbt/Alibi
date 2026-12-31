@@ -1,0 +1,12 @@
+{
+  "id": "quality/txrisk-fresh-2-local",
+  "claim": "Grades 20 new risk inputs on a local server after the fix: 8 risky, 8 ordinary, 4 odd",
+  "command": "npx tsx test/fresh-txrisk-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:19:07.380Z",
+  "ms": 528,
+  "commit": "cc2383962232c06b4476280b779f250670a6c142",
+  "dirty": true,
+  "raw": "evidence/raw/quality/txrisk-fresh-2-local.txt",
+  "sha256": "76e56275b0c6e6adb4abba7e05cfa08e6dedb52ffb9d428ef5ce121b69439351"
+}
