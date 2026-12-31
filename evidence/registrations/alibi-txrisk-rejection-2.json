@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-txrisk-rejection-2",
+  "claim": "The network rejected alibi-txrisk again after the update: 1 of 5 graded answers scored halfway",
+  "command": "curl -s -m 30 https://devnode.telegraphprotocol.com/api/miners/7873/validation",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T08:35:40.700Z",
+  "ms": 645,
+  "commit": "aa93207b03169e5fff9c788901011fceafdfdd10",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-txrisk-rejection-2.txt",
+  "sha256": "c68f092d67ce99248d52d41e7af808421eebf911e07e407a9ae79ec4e62de5d0"
+}
