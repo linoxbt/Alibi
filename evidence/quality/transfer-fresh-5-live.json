@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-5-live",
+  "claim": "20 new transfer inputs against the hosted miner, third try",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-transfer-3.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T13:51:23.632Z",
+  "ms": 20180,
+  "commit": "84ad1609072d41d42b71919e2643704da07628a9",
+  "dirty": true,
+  "raw": "evidence/raw/quality/transfer-fresh-5-live.txt",
+  "sha256": "4a1ecfffe13e357243b2d64b76feaff4b69e360b4d57a6f00171ea12607959b8"
+}
