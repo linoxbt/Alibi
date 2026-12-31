@@ -1,0 +1,12 @@
+{
+  "id": "setup/gate-0",
+  "claim": "Gate 0: a clean install, the type check and every test pass",
+  "command": "sh -c npm ci --no-audit --no-fund && npm run types && npm test",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:14:59.811Z",
+  "ms": 12515,
+  "commit": "6882f4225b1648fd7781b4d0343b18c8a0d023c1",
+  "dirty": false,
+  "raw": "evidence/raw/setup/gate-0.txt",
+  "sha256": "0bc644264b5cf9c11fa2aa520ebf804e00cdfbaa6eb0bd87a153b5f4719d08c5"
+}
