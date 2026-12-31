@@ -2,12 +2,12 @@
   "slug": "alibi-transfer",
   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
   "registration_id": "7888",
-  "tx": "0xb3ec92069c001d12559e73620a4babb2d0101ebfe33ea5ee528f601365b9f46b",
-  "block": 12448667,
-  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/2e9dd4e278b37793fdf57692ede2b4894f8f886d/yaml/alibi-transfer.yaml",
-  "yaml_sha256": "0xee8d8a6c33c3c0ad0c72f67ba20f08c3826852860e26a0479af47ea12ebc5e92",
+  "tx": "0x36b0513785d72d305080c248cfd74ca0d18ebb2bc3d6a343de4e5f5b7d266bb3",
+  "block": 12448991,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/12dcf2e76318f88a5b9fe513689caeb1cbf2fec2/yaml/alibi-transfer.yaml",
+  "yaml_sha256": "0x9cac67eefbccf681dca1a9a650ed5b425d80b891ebc0372e0300ba55faed27db",
   "network": "Ethereum Sepolia",
   "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
   "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
-  "sent_at": "2026-12-31T11:00:15.570Z"
+  "sent_at": "2026-12-31T12:13:13.908Z"
 }

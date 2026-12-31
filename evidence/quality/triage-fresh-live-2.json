@@ -1,0 +1,12 @@
+{
+  "id": "quality/triage-fresh-live-2",
+  "claim": "20 triage inputs rerun against the hosted miner on 31 December, before the network's first test",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-triage.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:10:24.110Z",
+  "ms": 152008,
+  "commit": "12dcf2e76318f88a5b9fe513689caeb1cbf2fec2",
+  "dirty": true,
+  "raw": "evidence/raw/quality/triage-fresh-live-2.txt",
+  "sha256": "60db7fed0b7157618c136c53bbb7414739c2bd587a5396b4a34929b532323cd3"
+}

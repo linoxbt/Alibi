@@ -1,0 +1,12 @@
+{
+  "id": "quality/transfer-fresh-3-live",
+  "claim": "20 new transfer claims after keeping controls for 10 minutes, run against the hosted miner",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app npx tsx test/fresh-transfer-2.ts",
+  "exit_code": 0,
+  "ran_at": "2026-12-31T12:08:54.801Z",
+  "ms": 21682,
+  "commit": "12dcf2e76318f88a5b9fe513689caeb1cbf2fec2",
+  "dirty": false,
+  "raw": "evidence/raw/quality/transfer-fresh-3-live.txt",
+  "sha256": "ab973b92585f30cfddc471e6ec31b839c7f78d50fc54fbb73248fcd2cc00dcc7"
+}
