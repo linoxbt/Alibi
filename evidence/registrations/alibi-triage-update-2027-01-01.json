@@ -1,0 +1,13 @@
+{
+  "slug": "alibi-triage",
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "registration_id": "7895",
+  "tx": "0xf6a899d3c99309db17622aa60816c8687488e2dfb825e959b8ab362fd8d53fe1",
+  "block": 12455816,
+  "yaml_url": "https://raw.githubusercontent.com/linoxbt/Alibi/16e4ad373c9421feca64b84b8a14606ee7191b43/yaml/alibi-triage.yaml",
+  "yaml_sha256": "0x1013246e66d2a47a5f88d5e1064b74e40a369c4f16a937b8cbc0f9cdfdff0ffd",
+  "network": "Ethereum Sepolia",
+  "signed_by": "0x4842b371cf0f44f772333a528de5c51d6e947ccd",
+  "signed_in": "the owner's wallet, then sent by scripts/broadcast-signed.mjs",
+  "sent_at": "2027-01-01T14:00:13.336Z"
+}
