@@ -1,12 +1,8 @@
 {
   "slug": "alibi-sanctions",
   "registration_id": 7579,
-  "status": 404,
-  "id": null,
-  "error": {
-    "message": "No Anjoman account signs in with 0xf51b18cb63abb6b95b48f98f4b28c417b559de61. Sign in to Anjoman with that wallet once, or name another account.",
-    "error": "Not Found",
-    "statusCode": 404
-  },
-  "sent_at": "2027-01-01T11:36:44.825Z"
+  "status": 201,
+  "id": "e4bd73e1-aa7d-40c2-a570-9eeaec1069f2",
+  "error": null,
+  "sent_at": "2027-01-01T11:46:51.331Z"
 }
