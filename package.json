@@ -14,7 +14,8 @@
     "evidence": "node scripts/evidence.mjs verify",
     "readme": "node scripts/evidence.mjs readme",
     "start": "tsx src/server.ts",
-    "lists": "node scripts/fetch-lists.mjs"
+    "lists": "node scripts/fetch-lists.mjs",
+    "verify": "node scripts/evidence.mjs verify"
   },
   "keywords": [],
   "author": "",
