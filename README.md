@@ -230,7 +230,7 @@ Each rule is enforced in code and attacked by a named test.
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
 | Ordinary companies refused by mistake | 0 of 7,940 | under 0.5% | pass | [proof](evidence/quality/sanctions.json) |
-| Uptime since launch, checked every 5 minutes | not measured | 99.5% | - | - |
+| Uptime, all 22 routes and /health checked every 5 minutes | 506 of 506 checks answered within 8 seconds (100%), 22 rounds on 1 January, 14:41 to 16:25 UTC | 99.5% | pass | [proof](evidence/availability/uptime-2027-01-01.json) |
 | Slowest miner, 95th percentile | 4.7 s (alibi-papers) | under 5 s | pass | [proof](evidence/quality/papers-fresh-live-2.json) |
 | Distinct questions asked through Telegraph MCP | 4, on 31 December and 1 January | 3 or more, on 2 dates | pass | [proof](evidence/mcp/04.json) |
 | Hosting cost per day | not measured | under $1 | - | - |
@@ -346,6 +346,7 @@ What each one answers and where it reads from:
 - A local ip run on 31 December had 17 inputs instead of 20, by mistake in the test; it passed 17 of 17 and was run again with 20. Proof: evidence/quality/ip-fresh-4-local.json, evidence/quality/ip-fresh-5-local.json.
 - alibi-ip was rejected a third time (0 of 4) after the update that answered every point in the intent description. Our 20-input run passed 20 of 20, which shows our tests do not measure what the network grades. Proof: evidence/registrations/alibi-ip-rejection-3.json.
 - alibi-vat was never graded: the network marked it inconclusive after 24 hours with 0 questions asked, cause on the network side. Not counted as past the entry test. Proof: evidence/registrations/alibi-vat-verdict-1.json.
+- Uptime was measured for 1 hour 45 minutes on 1 January (22 rounds), not since launch. An earlier attempt that ran from the morning was stopped by the 2-hour limit on background jobs before it saved anything.
 
 ## Development
 

@@ -1,0 +1,12 @@
+{
+  "id": "availability/uptime-2027-01-01",
+  "claim": "Every route and /health asked every 5 minutes on 1 January, 14:41 to 16:30 UTC",
+  "command": "node scripts/uptime-watch.mjs 2027-01-01T16:30:00Z",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T14:40:20.451Z",
+  "ms": 6317168,
+  "commit": "6bf42164d75cd1b68f6cb5e347761d10714b5190",
+  "dirty": false,
+  "raw": "evidence/raw/availability/uptime-2027-01-01.txt",
+  "sha256": "af7a00ae9e439dbdfea45488e1e251a16e9adf0096ca00d7db1dbc2efde7583c"
+}

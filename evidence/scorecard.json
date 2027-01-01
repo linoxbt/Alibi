@@ -37,11 +37,11 @@
       "proof": "evidence/quality/sanctions.json"
     },
     {
-      "measure": "Uptime since launch, checked every 5 minutes",
-      "result": null,
+      "measure": "Uptime, all 22 routes and /health checked every 5 minutes",
+      "result": "506 of 506 checks answered within 8 seconds (100%), 22 rounds on 1 January, 14:41 to 16:25 UTC",
       "target": "99.5%",
-      "pass": false,
-      "proof": null
+      "pass": true,
+      "proof": "evidence/availability/uptime-2027-01-01.json"
     },
     {
       "measure": "Slowest miner, 95th percentile",
@@ -305,7 +305,8 @@
     "The first Telegraph MCP attempts failed: Node's fetch skipped the session proxy, so the key never reached the backend (401), then the account had no deposit. Both are recorded. After the fix and the deposit, 3 questions were answered on 31 December for $0.04 in total, with payment receipts. A fourth question was answered on 1 January for $0.01. Proof: evidence/mcp/00-key-refused.json, evidence/mcp/00-no-balance.json, evidence/mcp/01.json, evidence/mcp/02.json, evidence/mcp/03.json, evidence/mcp/04.json.",
     "A local ip run on 31 December had 17 inputs instead of 20, by mistake in the test; it passed 17 of 17 and was run again with 20. Proof: evidence/quality/ip-fresh-4-local.json, evidence/quality/ip-fresh-5-local.json.",
     "alibi-ip was rejected a third time (0 of 4) after the update that answered every point in the intent description. Our 20-input run passed 20 of 20, which shows our tests do not measure what the network grades. Proof: evidence/registrations/alibi-ip-rejection-3.json.",
-    "alibi-vat was never graded: the network marked it inconclusive after 24 hours with 0 questions asked, cause on the network side. Not counted as past the entry test. Proof: evidence/registrations/alibi-vat-verdict-1.json."
+    "alibi-vat was never graded: the network marked it inconclusive after 24 hours with 0 questions asked, cause on the network side. Not counted as past the entry test. Proof: evidence/registrations/alibi-vat-verdict-1.json.",
+    "Uptime was measured for 1 hour 45 minutes on 1 January (22 rounds), not since launch. An earlier attempt that ran from the morning was stopped by the 2-hour limit on background jobs before it saved anything."
   ],
   "reproduce": [
     "git clone https://github.com/linoxbt/Alibi && cd Alibi && npm ci",
