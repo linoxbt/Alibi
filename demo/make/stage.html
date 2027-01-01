@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Alibi demo stage</title>
+<style>
+@font-face { font-family: "Familjen"; font-weight: 400; src: url("font/familjen-grotesk-latin-400-normal.woff2"); }
+@font-face { font-family: "Familjen"; font-weight: 500; src: url("font/familjen-grotesk-latin-500-normal.woff2"); }
+@font-face { font-family: "Familjen"; font-weight: 600; src: url("font/familjen-grotesk-latin-600-normal.woff2"); }
+@font-face { font-family: "Familjen"; font-weight: 700; src: url("font/familjen-grotesk-latin-700-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("font/inter-latin-400-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("font/inter-latin-500-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("font/inter-latin-600-normal.woff2"); }
+@font-face { font-family: "Mono"; font-weight: 400; src: url("font/jetbrains-mono-latin-400-normal.woff2"); }
+@font-face { font-family: "Mono"; font-weight: 500; src: url("font/jetbrains-mono-latin-500-normal.woff2"); }
+:root { --ink: #17142A; --ink2: #0D0B19; --vio: #5B2EE6; --vioL: #8C6BFF; --paper: #F3F2F8; --mute: #A9A4C4; --clear: #1FB487; --cannot: #F0A020; --found: #FF5A4E; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink2); }
+body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.abs { position: absolute; }
+.scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform, filter; }
+.disp { font-family: "Familjen", sans-serif; letter-spacing: -.02em; }
+.mono { font-family: "Mono", monospace; }
+.center { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+/* background */
+#bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, #211C3D 0%, #15122A 45%, #0B0917 100%); }
+#grid { position: absolute; inset: -200px; background-image: linear-gradient(rgba(140,107,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(140,107,255,.10) 1px, transparent 1px); background-size: 80px 80px; }
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); }
+#noise { position: absolute; inset: 0; opacity: .05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+#wipe { position: absolute; top: 0; bottom: 0; width: 60px; background: linear-gradient(90deg, transparent, rgba(140,107,255,.9), transparent); filter: blur(8px); opacity: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; mix-blend-mode: overlay; }
+/* captions */
+#cap { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); max-width: 1400px; text-align: center; font: 500 30px/1.35 "Inter"; color: #fff; padding: 10px 26px; border-radius: 14px; background: rgba(10,8,22,.62); backdrop-filter: blur(6px); opacity: 0; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+/* common pieces */
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; font: 600 20px/1 "Inter"; letter-spacing: .06em; text-transform: uppercase; background: rgba(140,107,255,.16); color: #C9B8FF; border: 1px solid rgba(140,107,255,.35); }
+.card { background: #fff; color: var(--ink); border-radius: 26px; box-shadow: 0 40px 120px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.25); }
+.glass { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 26px; backdrop-filter: blur(10px); }
+.win { position: absolute; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 60px 160px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+.win .bar { height: 54px; background: #F4F3F9; border-bottom: 1px solid #E4E2EE; display: flex; align-items: center; gap: 10px; padding: 0 22px; }
+.win .bar i { width: 14px; height: 14px; border-radius: 50%; background: #DAD7E6; display: block; }
+.win .bar i:nth-child(1) { background: #FF6A5F; } .win .bar i:nth-child(2) { background: #FDBC2E; } .win .bar i:nth-child(3) { background: #29C840; }
+.win .url { margin-left: 22px; flex: 1; max-width: 760px; height: 34px; border-radius: 10px; background: #fff; border: 1px solid #E4E2EE; display: flex; align-items: center; padding: 0 16px; gap: 10px; font: 500 18px "Inter"; color: #3B3752; }
+.win .url b { color: var(--clear); font-weight: 600; }
+.win .view { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; overflow: hidden; background: #fff; }
+.win .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.win .cam img { position: absolute; left: 0; top: 0; display: block; }
+.hl { position: absolute; border: 4px solid var(--vio); border-radius: 16px; box-shadow: 0 0 0 9999px rgba(23,20,42,0), 0 0 40px rgba(91,46,230,.55); opacity: 0; }
+.cursor { position: absolute; width: 34px; height: 34px; opacity: 0; z-index: 5; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+.ripple { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 3px solid var(--vio); opacity: 0; }
+/* hook */
+.chatwin { width: 1220px; padding: 34px 38px 40px; }
+.chat-top { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 30px; font: 500 22px "Inter"; color: var(--mute); }
+.avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #8C6BFF, #5B2EE6); display: grid; place-items: center; font: 700 20px "Familjen"; color: #fff; }
+.bub { font: 500 42px/1.35 "Inter"; padding: 26px 36px; border-radius: 28px; max-width: 80%; }
+.bub.q { margin-left: auto; background: rgba(255,255,255,.1); border-radius: 28px 28px 8px 28px; }
+.bub.a { background: var(--vio); border-radius: 28px 28px 28px 8px; margin-top: 26px; display: inline-flex; align-items: center; gap: 14px; }
+.bub.a .dot { width: 14px; height: 14px; border-radius: 50%; background: #7CF2C8; box-shadow: 0 0 16px #7CF2C8; }
+.typing { display: inline-flex; gap: 8px; padding: 24px 30px; margin-top: 26px; background: rgba(255,255,255,.08); border-radius: 28px 28px 28px 8px; }
+.typing i { width: 12px; height: 12px; border-radius: 50%; background: #C9B8FF; display: block; }
+.big-q { font: 600 96px/1.05 "Familjen"; letter-spacing: -.035em; text-align: center; width: 1600px; }
+/* title */
+#logo { width: 760px; }
+.tag { font: 500 44px "Familjen"; color: #D9D2FF; letter-spacing: -.01em; }
+/* problem */
+.money { font: 700 250px/1 "Familjen"; letter-spacing: -.05em; background: linear-gradient(180deg, #fff 30%, #B6A4FF); -webkit-background-clip: text; color: transparent; white-space: nowrap; }
+.sub { font: 500 38px/1.3 "Inter"; color: var(--mute); }
+.namecard { width: 660px; padding: 34px 40px 40px; }
+.namecard .lab { font: 600 20px "Inter"; letter-spacing: .08em; text-transform: uppercase; color: #6C6790; }
+.namecard .nm { font: 500 84px/1.1 "Mono"; margin-top: 18px; color: var(--ink); letter-spacing: -.02em; }
+.stamp { font: 800 118px/1 "Familjen"; color: var(--found); border: 12px solid var(--found); border-radius: 26px; padding: 18px 44px 10px; letter-spacing: .02em; transform-origin: center; mix-blend-mode: normal; background: rgba(255,90,78,.06); }
+.neq { font: 600 46px "Inter"; color: var(--found); }
+/* idea */
+.twentytwo { font: 700 360px/.9 "Familjen"; letter-spacing: -.06em; color: #fff; }
+.pills { width: 1560px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.pill { padding: 14px 26px; border-radius: 999px; font: 500 28px "Inter"; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); display: inline-flex; align-items: center; gap: 12px; }
+.pill i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.rule-line { font: 600 92px/1.08 "Familjen"; letter-spacing: -.035em; text-align: center; width: 1700px; }
+.rule-line em { font-style: normal; position: relative; color: #C9B8FF; }
+.uline { position: absolute; left: 0; bottom: -6px; height: 10px; border-radius: 6px; background: var(--vio); transform-origin: 0 50%; }
+/* rule diagram */
+.dcard { position: absolute; width: 300px; height: 150px; border-radius: 22px; padding: 22px 24px; font: 500 24px/1.3 "Inter"; }
+.dcard .k { font: 600 16px "Inter"; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; display: inline-block; padding: 5px 12px; border-radius: 999px; }
+.dcard .v { font: 500 24px/1.3 "Mono"; }
+.dcard.p { background: #fff; color: var(--ink); } .dcard.p .k { background: #EFE9FF; color: var(--vio); }
+.dcard.h { background: rgba(255,255,255,.06); border: 3px dashed rgba(255,255,255,.35); color: #fff; } .dcard.h .k { background: rgba(255,255,255,.12); color: #fff; }
+.dcard.y { background: var(--vio); color: #fff; } .dcard.y .k { background: rgba(255,255,255,.2); color: #fff; }
+.dcard .mask { position: absolute; inset: 0; border-radius: 22px; background: #3A3558; display: grid; place-items: center; font: 600 64px "Familjen"; color: #8E88B3; opacity: 0; }
+.lookup { position: absolute; width: 420px; height: 420px; border-radius: 40px; border: 2px solid rgba(140,107,255,.6); background: radial-gradient(circle at 50% 40%, rgba(91,46,230,.35), rgba(20,16,40,.9)); display: grid; place-items: center; text-align: center; box-shadow: 0 0 80px rgba(91,46,230,.35), inset 0 0 60px rgba(140,107,255,.2); }
+.lookup .fn { font: 500 44px "Mono"; color: #fff; }
+.lookup .cap2 { font: 500 22px "Inter"; color: var(--mute); margin-top: 12px; }
+.res { position: absolute; width: 420px; height: 78px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font: 500 26px "Inter"; }
+.res b { font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.ok { color: #4BE0A8; } .bad { color: var(--found); } .warn { color: var(--cannot); }
+.badge { position: absolute; padding: 20px 40px; border-radius: 999px; font: 700 52px "Familjen"; letter-spacing: .01em; display: inline-flex; align-items: center; gap: 18px; white-space: nowrap; }
+.badge i { width: 22px; height: 22px; border-radius: 50%; background: currentColor; display: block; }
+.badge.clear { background: rgba(31,180,135,.16); color: #5BE3B5; border: 2px solid rgba(31,180,135,.6); }
+.badge.cannot { background: rgba(240,160,32,.14); color: #FFC35A; border: 2px solid rgba(240,160,32,.6); }
+.why { position: absolute; font: 500 28px/1.4 "Inter"; color: #E8E3FF; width: 760px; }
+.codeline { font: 500 46px/1.5 "Mono"; }
+.strike { position: absolute; left: -10px; right: -10px; top: 52%; height: 6px; background: var(--found); border-radius: 4px; transform-origin: 0 50%; }
+/* app, screens */
+.floatchip { position: absolute; padding: 14px 24px; border-radius: 16px; background: #fff; color: var(--ink); font: 600 26px "Inter"; box-shadow: 0 20px 60px rgba(0,0,0,.45); white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; }
+.floatchip i { width: 12px; height: 12px; border-radius: 50%; background: var(--vio); display: block; }
+.callout { position: absolute; padding: 26px 32px; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+.callout .lab { font: 600 18px "Inter"; letter-spacing: .08em; text-transform: uppercase; color: #6C6790; }
+.callout .nm { font: 500 44px "Mono"; margin-top: 10px; }
+.caption2 { position: absolute; font: 600 54px/1.15 "Familjen"; letter-spacing: -.02em; }
+.caption2 small { display: block; font: 500 28px/1.4 "Inter"; color: var(--mute); letter-spacing: 0; margin-top: 12px; }
+/* reply */
+.code { position: absolute; padding: 36px 44px; border-radius: 26px; background: #0F0D1E; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 120px rgba(0,0,0,.5); font: 400 27px/1.55 "Mono"; color: #E6E3F5; white-space: pre; }
+.code .ln { display: block; position: relative; }
+.code .k { color: #B59DFF; } .code .s { color: #7EE2B8; } .code .n { color: #FFC27A; } .code .b { color: #FF9AA2; } .code .p { color: #8E88B3; }
+.band { position: absolute; left: 20px; right: 20px; border-radius: 10px; background: rgba(140,107,255,.16); border-left: 5px solid var(--vioL); opacity: 0; }
+.note { position: absolute; font: 600 32px/1.25 "Familjen"; color: #fff; display: flex; align-items: center; gap: 16px; }
+.note::before { content: ""; width: 60px; height: 3px; background: var(--vioL); border-radius: 2px; }
+/* proof */
+.stat { position: absolute; width: 800px; height: 300px; padding: 40px 48px; }
+.stat .num { font: 700 120px/1 "Familjen"; letter-spacing: -.045em; }
+.stat .num small { font-size: 56px; color: var(--mute); letter-spacing: -.02em; }
+.stat .what { font: 500 30px/1.35 "Inter"; color: #E8E3FF; margin-top: 16px; }
+.stat .file { font: 400 20px "Mono"; color: #8E88B3; margin-top: 14px; }
+.tree { position: absolute; width: 760px; height: 640px; overflow: hidden; padding: 30px 36px; font: 400 23px/1.75 "Mono"; color: #CFC9EC; }
+.tree .d { color: #B59DFF; }
+.lost { position: absolute; width: 860px; padding: 34px 40px; }
+.lost h3 { font: 600 40px "Familjen"; margin-bottom: 20px; }
+.lost li { list-style: none; font: 500 25px/1.4 "Inter"; color: #E8E3FF; padding: 12px 0 12px 34px; border-top: 1px solid rgba(255,255,255,.1); position: relative; }
+.lost li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--found); }
+.lost li.fix::before { background: var(--cannot); }
+/* close */
+.url2 { position: absolute; padding: 18px 34px; border-radius: 999px; font: 500 32px "Inter"; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); white-space: nowrap; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="grid"></div>
+  <div class="orb" id="o1" style="width:1000px;height:1000px;background:#5B2EE6;opacity:.2"></div>
+  <div class="orb" id="o2" style="width:700px;height:700px;background:#2F7BFF;opacity:.09"></div>
+  <div class="orb" id="o3" style="width:600px;height:600px;background:#B04BFF;opacity:.08"></div>
+
+  <!-- HOOK -->
+  <section class="scene" id="s-hook">
+    <div class="abs center" id="hook-chat">
+      <div class="glass chatwin">
+        <div class="chat-top"><div class="avatar">AI</div>Agent, asking a screening service</div>
+        <div class="bub q" id="hook-q"><span id="hook-qt"></span><span id="hook-caret" style="display:inline-block;width:3px;height:36px;background:#C9B8FF;vertical-align:-6px;margin-left:4px"></span></div>
+        <div class="typing" id="hook-typing"><i></i><i></i><i></i></div>
+        <div><div class="bub a" id="hook-a"><span class="dot"></span>No match. Clear.</div></div>
+      </div>
+    </div>
+    <div class="abs center big-q disp" id="hook-b1">Did the check actually look?</div>
+    <div class="abs center big-q disp" id="hook-b2" style="color:#C9B8FF">Would it have found the name?</div>
+  </section>
+
+  <!-- TITLE -->
+  <section class="scene" id="s-title">
+    <div class="abs" id="logo-wrap" style="left:580px;top:330px;width:760px;height:292px">LOGO</div>
+    <div class="abs tag" id="title-tag" style="left:0;right:0;top:680px;text-align:center">Checks that prove they could find it.</div>
+    <div class="abs" id="title-shine" style="left:0;top:300px;width:220px;height:360px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-18deg);opacity:0"></div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="scene" id="s-problem">
+    <div class="abs" id="pb-chip" style="left:160px;top:130px"><span class="chip">A real case, 2019</span></div>
+    <div class="abs money" id="pb-money" style="left:150px;top:230px">$0</div>
+    <div class="abs sub" id="pb-sub" style="left:160px;top:520px;width:1500px">paid by Apple to the US Treasury's sanctions office, OFAC</div>
+    <div class="abs sub" id="pb-sub2" style="left:160px;top:590px;width:1500px;color:#fff">Its screening tool had cleared a company on the sanctions list.</div>
+    <div class="abs card namecard" id="pb-a" style="left:190px;top:330px"><div class="lab">The sanctions list</div><div class="nm">SIS d.o.o.</div></div>
+    <div class="abs card namecard" id="pb-b" style="left:1070px;top:330px"><div class="lab">Apple's records</div><div class="nm">SIS DOO</div></div>
+    <div class="abs neq" id="pb-neq" style="left:0;right:0;top:570px;text-align:center">compared as text: no match</div>
+    <svg class="abs" id="pb-link" style="left:850px;top:390px" width="220" height="120"><path id="pb-linkp" d="M10 60 H210" stroke="#FF5A4E" stroke-width="6" stroke-dasharray="14 12" fill="none"/></svg>
+    <div class="abs stamp" id="pb-stamp" style="left:50%;top:675px">CLEARED</div>
+    <div class="abs disp" id="pb-end" style="left:0;right:0;top:400px;text-align:center;font:600 86px/1.1 Familjen;letter-spacing:-.03em">The check could not have found it.<div style="font:500 44px Inter;color:#A9A4C4;margin-top:26px;letter-spacing:0">And nobody knew.</div></div>
+    <div class="abs" id="pb-src" style="left:160px;bottom:178px;font:500 20px Inter;color:#6C6790">Source: OFAC settlement with Apple Inc., November 2019</div>
+  </section>
+
+  <!-- IDEA -->
+  <section class="scene" id="s-idea">
+    <div class="abs" id="id-head" style="left:0;right:0;top:170px;text-align:center">
+      <div class="twentytwo" id="id-num">0</div>
+      <div class="sub" style="color:#fff;font-size:44px;margin-top:14px">public checks for AI agents</div>
+      <div class="sub" style="margin-top:10px">on the Telegraph network</div>
+    </div>
+    <div class="abs pills" id="id-pills" style="left:180px;top:380px"></div>
+    <div class="abs center" id="id-one" style="font:600 64px Familjen;color:#C9B8FF;letter-spacing:-.02em;top:360px">Every one keeps one rule.</div>
+    <div class="abs center rule-line" id="id-rule" style="top:560px">Before it says nothing was found, it <em id="id-em">proves<span class="uline" id="id-ul" style="right:0"></span></em> it could have found something.</div>
+  </section>
+
+  <!-- RULE -->
+  <section class="scene" id="s-rule">
+    <div class="abs" id="ru-title" style="left:120px;top:90px"><span class="chip">How a check earns a clear</span></div>
+    <div class="dcard p" id="ru-A"><span class="k">Planted</span><div class="v">Exhibit A<br><span style="color:#6C6790">known to exist</span></div><div class="mask">?</div></div>
+    <div class="dcard p" id="ru-B"><span class="k">Planted</span><div class="v">Exhibit B<br><span style="color:#6C6790">known to exist</span></div><div class="mask">?</div></div>
+    <div class="dcard p" id="ru-C"><span class="k">Planted</span><div class="v">Exhibit C<br><span style="color:#6C6790">known to exist</span></div><div class="mask">?</div></div>
+    <div class="dcard h" id="ru-D"><span class="k">Harmless</span><div class="v">Exhibit D<br><span style="color:#A9A4C4">must not match</span></div><div class="mask">?</div></div>
+    <div class="dcard y" id="ru-Y"><span class="k">Your question</span><div class="v">Acme Trading Ltd</div><div class="mask">?</div></div>
+    <div class="lookup" id="ru-L"><div><div class="fn">lookup( )</div><div class="cap2">one function, one path</div><div class="cap2" id="ru-Lq" style="color:#C9B8FF">shuffled, all look the same</div></div></div>
+    <div class="res" id="ru-rA"><span>Exhibit A</span><b class="ok" id="ru-rAv">Caught</b></div>
+    <div class="res" id="ru-rB"><span>Exhibit B</span><b class="ok" id="ru-rBv">Caught</b></div>
+    <div class="res" id="ru-rC"><span>Exhibit C</span><b class="ok">Caught</b></div>
+    <div class="res" id="ru-rD"><span>Exhibit D</span><b class="ok">Left alone</b></div>
+    <div class="badge clear" id="ru-clear"><i></i>Clear</div>
+    <div class="badge cannot" id="ru-cannot"><i></i>Cannot clear</div>
+    <div class="why" id="ru-why">Planted entry B came back empty, so an empty answer for your question cannot be trusted. The reply says so.</div>
+    <div class="abs" id="ru-code" style="left:0;right:0;top:330px;text-align:center">
+      <div class="codeline" id="ru-c1" style="display:inline-block;position:relative;color:#FF9AA2">"matched": false<span class="strike" id="ru-strike"></span></div>
+      <div class="codeline" id="ru-c2" style="margin-top:30px"><span style="color:#B59DFF">"matched"</span>: <span style="color:#FF9AA2">null</span></div>
+      <div class="codeline" id="ru-c3"><span style="color:#B59DFF">"status"</span>: <span style="color:#7EE2B8">"cannot_clear"</span></div>
+      <div class="codeline" id="ru-c4" style="font-size:34px;color:#A9A4C4;margin-top:20px;font-family:Inter">"I could not check" never becomes false or 0.</div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section class="scene" id="s-app">
+    <div class="win" id="app-win" style="left:210px;top:96px;width:1500px;height:937px">
+      <div class="bar"><i></i><i></i><i></i><div class="url"><b>&#128274;</b><span id="app-url"></span></div></div>
+      <div class="view"><div class="cam" id="app-cam">
+        <img id="app-i1" src="shots/landing.png" width="1500" height="937.5">
+        <img id="app-i2" src="shots/menu.png" width="1500" height="937.5">
+        <img id="app-i3" src="shots/acme-form.png" width="1500" height="937.5">
+        <div class="hl" id="app-hl"></div>
+      </div>
+      <svg class="cursor" id="app-cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#17142A" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="ripple" id="app-rip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANCTIONS -->
+  <section class="scene" id="s-sanctions">
+    <div class="win" id="sa-win" style="left:210px;top:96px;width:1500px;height:937px">
+      <div class="bar"><i></i><i></i><i></i><div class="url"><b>&#128274;</b><span>alibi.linoxbt.tech/#/check/alibi-sanctions</span></div></div>
+      <div class="view"><div class="cam" id="sa-cam">
+        <img id="sa-i1" src="shots/acme-form.png" width="1500" height="937.5">
+        <img id="sa-i2" src="shots/acme-verdict.png" width="1500" height="937.5">
+        <img id="sa-i3" src="shots/karner-form.png" width="1500" height="937.5">
+        <img id="sa-i4" src="shots/karner-verdict.png" width="1500" height="937.5">
+        <div class="hl" id="sa-hl"></div><div class="hl" id="sa-hl2"></div><div class="hl" id="sa-hl3"></div><div class="hl" id="sa-hl4"></div><div class="hl" id="sa-hl5"></div>
+      </div>
+      <svg class="cursor" id="sa-cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#17142A" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="ripple" id="sa-rip"></div>
+      </div>
+    </div>
+    <div id="sa-lists"></div>
+    <div class="callout" id="sa-c1" style="left:1040px;top:250px"><div class="lab">On the US OFAC list</div><div class="nm">KARNER D.O.O. LJUBLJANA</div></div>
+    <div class="callout" id="sa-c2" style="left:1040px;top:450px"><div class="lab">What was typed</div><div class="nm">Karner doo Ljubljana</div></div>
+    <div class="badge clear" id="sa-c3" style="left:1040px;top:660px;font-size:40px"><i></i>Found, dots or no dots</div>
+  </section>
+
+  <!-- MORE -->
+  <section class="scene" id="s-more">
+    <div class="abs" id="mo-title" style="left:0;right:0;top:64px;text-align:center"><span class="chip">The same rule in every check</span></div>
+    <div class="win" id="mo-w1" style="width:1120px;height:700px"><div class="bar"><i></i><i></i><i></i><div class="url"><span>DNS Record</span></div></div><div class="view"><div class="cam" id="mo-c1"><img src="shots/dns-verdict.png" width="1120" height="700"></div></div></div>
+    <div class="win" id="mo-w2" style="width:1120px;height:700px"><div class="bar"><i></i><i></i><i></i><div class="url"><span>CVE Score</span></div></div><div class="view"><div class="cam" id="mo-c2"><img src="shots/cve-verdict.png" width="1120" height="700"></div></div></div>
+    <div class="win" id="mo-w3" style="width:1120px;height:700px"><div class="bar"><i></i><i></i><i></i><div class="url"><span>Storm Alert</span></div></div><div class="view"><div class="cam" id="mo-c3"><img src="shots/storm-verdict.png" width="1120" height="700"></div></div></div>
+    <div class="caption2" id="mo-t1" style="left:120px;top:880px">github.com has 1 MX record<small>Cloudflare DNS, Google DNS as fallback. 3 of 3 controls caught.</small></div>
+    <div class="caption2" id="mo-t2" style="left:120px;top:880px">CVE-2024-3094 scores 10.0 of 10<small>NVD did not answer, so the check read CVE.org, its second source.</small></div>
+    <div class="caption2" id="mo-t3" style="left:120px;top:880px">No storm alert for Miami<small>After catching 3 of 3 zones that do have a National Weather Service alert.</small></div>
+  </section>
+
+  <!-- REPLY -->
+  <section class="scene" id="s-reply">
+    <div class="code" id="re-code" style="left:150px;top:90px;width:980px"></div>
+    <div class="note" id="re-n1">The intent's own fields</div>
+    <div class="note" id="re-n2">found, clear or cannot_clear</div>
+    <div class="note" id="re-n3">One plain sentence</div>
+    <div class="note" id="re-n4">The alibi: source, date, controls, seed, time</div>
+    <div class="abs center" id="re-end" style="text-align:center;width:1500px">
+      <div style="font:600 96px/1.05 Familjen;letter-spacing:-.035em">No AI model writes any of it.</div>
+      <div style="font:500 44px Inter;color:#A9A4C4;margin-top:28px">Every answer comes from a public source, and code.</div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="scene" id="s-proof">
+    <div class="abs" id="pr-title" style="left:0;right:0;top:64px;text-align:center"><span class="chip">Measured, with a proof file each</span></div>
+    <div class="glass stat" id="pr-1" style="left:130px;top:170px"><div class="num"><span id="pr-n1">0</span> <small>of 22</small></div><div class="what">checks approved by the Telegraph network, all filed as entries</div><div class="file">evidence/registrations/</div></div>
+    <div class="glass stat" id="pr-2" style="left:990px;top:170px"><div class="num"><span id="pr-n2">0</span> <small>of 320 right</small></div><div class="what">on a live rerun: <span class="ok">0 wrong answers</span>, 5 refusals</div><div class="file">evidence/quality/live-all-2027-01-01-after-fix.json</div></div>
+    <div class="glass stat" id="pr-3" style="left:130px;top:530px"><div class="num"><span id="pr-n3">0</span> <small>of 506</small></div><div class="what">uptime checks answered within 8 seconds</div><div class="file">evidence/availability/uptime-2027-01-01.json</div></div>
+    <div class="glass stat" id="pr-4" style="left:990px;top:530px"><div class="num"><span id="pr-n4">0</span> <small>tests</small></div><div class="what">run on every commit, with types and a banned-words check</div><div class="file">npm test</div></div>
+    <div class="glass tree" id="pr-tree" style="left:130px;top:200px"><div id="pr-treein"></div></div>
+    <div class="glass lost" id="pr-lost" style="left:940px;top:200px"><h3>Points lost, in the README</h3><ul>
+      <li>Mail Security, IP Reputation and Blocklist Count: rejected by the network</li>
+      <li>VAT Check and Vulnerability Triage: live, not graded yet</li>
+      <li class="fix">CVE Score refused 2 of 20 on the rerun, when NVD rate-limited it</li>
+      <li class="fix">Paper Finder cleared a question written as a sentence. Fixed, then rerun</li>
+      <li class="fix">Uptime Check called gnu.org down once. Fixed, then rerun</li>
+    </ul></div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="scene" id="s-close">
+    <div class="abs" id="close-logo" style="left:660px;top:300px;width:600px;height:230px">LOGO2</div>
+    <div class="abs tag" id="close-line" style="left:0;right:0;top:230px;text-align:center;font-size:52px;color:#fff">When Alibi says clear, it shows you why.</div>
+    <div class="abs tag" id="close-tag" style="left:0;right:0;top:600px;text-align:center">Checks that prove they could find it.</div>
+    <div class="url2" id="close-u1" style="left:560px;top:730px">alibi.linoxbt.tech</div>
+    <div class="url2" id="close-u2" style="left:990px;top:730px">github.com/linoxbt/Alibi</div>
+    <div class="abs" id="close-small" style="left:0;right:0;top:850px;text-align:center;font:500 24px Inter;color:#6C6790">22 checks on the Telegraph network. 16 approved. No AI model in the answer path.</div>
+  </section>
+
+  <div id="noise"></div><div id="vignette"></div><div id="wipe"></div><div id="flash"></div>
+  <div id="cap"></div>
+  <div id="fade"></div>
+</div>
+<script src="data.js"></script>
+<script src="stage.js"></script>
+</body></html>

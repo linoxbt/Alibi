@@ -254,7 +254,7 @@ scripts/              list download, YAML builder, evidence recorder, register a
 test/                 unit tests and the 20-input runs used for each miner
 evidence/             every proof: quality runs, registrations, MCP records, submission receipts
 yaml/                 the miner files registered on Telegraph
-demo/                 the demo video
+demo/                 the demo video, and in demo/make the files that build it
 docs/                 build spec, page notes, demo notes
 ```
 
@@ -289,7 +289,7 @@ docs/                 build spec, page notes, demo notes
 | Miner and intent pairs with quality, availability and serving terms | One answer file per miner in [evidence/submission/](evidence/submission/) |
 | A real request through Telegraph MCP, with its receipt | 4 questions, with the account balance before and after ([mcp/04](evidence/raw/mcp/04.txt)) |
 | Evidence at a fixed commit | Every link in the entries points at one commit |
-| A demo | [demo/alibi-demo.mp4](demo/alibi-demo.mp4), recorded from the live service ([notes](docs/demo.md)) |
+| A demo | [demo/alibi-demo.mp4](demo/alibi-demo.mp4), 3 minutes 56 seconds with a narrator, showing screens from the live service ([notes](docs/demo.md)) |
 | Entries filed by the registering wallet | {{LIVE}} of {{LIVE}} accepted ([receipts](evidence/submission/receipts/)) |
 
 ## Check the score yourself

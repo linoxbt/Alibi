@@ -1,0 +1,327 @@
+{
+ "total": 235.816,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 2.2,
+   "lines": [
+    {
+     "text": "An AI agent asks a simple question.",
+     "start": 2.2,
+     "end": 4.676
+    },
+    {
+     "text": "Is this company on a sanctions list?",
+     "start": 5.056,
+     "end": 6.984
+    },
+    {
+     "text": "The answer comes back. No match. Clear.",
+     "start": 7.364,
+     "end": 9.538
+    },
+    {
+     "text": "But the agent cannot see one thing.",
+     "start": 9.918,
+     "end": 11.617
+    },
+    {
+     "text": "Did the check actually look? Would it have found the name, if the name was there?",
+     "start": 11.997,
+     "end": 15.754
+    }
+   ],
+   "end": 16.454
+  },
+  {
+   "id": "title",
+   "start": 16.454,
+   "lines": [
+    {
+     "text": "This is Alibi.",
+     "start": 16.454,
+     "end": 17.445
+    }
+   ],
+   "end": 21.045
+  },
+  {
+   "id": "problem",
+   "start": 21.045,
+   "lines": [
+    {
+     "text": "In 2019, Apple paid the US Treasury four hundred and sixty six thousand, nine hundred and twelve dollars.",
+     "start": 21.045,
+     "end": 28.622
+    },
+    {
+     "text": "Its screening tool had cleared a company that was on the sanctions list.",
+     "start": 29.002,
+     "end": 32.746
+    },
+    {
+     "text": "The list wrote the name as S I S, D dot O dot O.",
+     "start": 33.126,
+     "end": 36.31
+    },
+    {
+     "text": "Apple's records wrote S I S, D O O.",
+     "start": 36.69,
+     "end": 39.253
+    },
+    {
+     "text": "The tool compared the two, saw no match, and said clear.",
+     "start": 39.633,
+     "end": 42.527
+    },
+    {
+     "text": "The list was fine. The check could not have found the name, and nobody knew.",
+     "start": 42.907,
+     "end": 46.8
+    }
+   ],
+   "end": 47.9
+  },
+  {
+   "id": "idea",
+   "start": 47.9,
+   "lines": [
+    {
+     "text": "Alibi is twenty two public checks for AI agents, on the Telegraph network.",
+     "start": 47.9,
+     "end": 52.836
+    },
+    {
+     "text": "Sanctions lists. Company registries. D N S and T L S. Vulnerability scores. Wallet balances. Storm alerts.",
+     "start": 53.216,
+     "end": 61.287
+    },
+    {
+     "text": "Every one of them keeps one rule.",
+     "start": 61.667,
+     "end": 63.318
+    },
+    {
+     "text": "Before it says nothing was found, it proves, in the same run, that it could have found something.",
+     "start": 63.698,
+     "end": 68.445
+    }
+   ],
+   "end": 69.445
+  },
+  {
+   "id": "rule",
+   "start": 69.445,
+   "lines": [
+    {
+     "text": "Here is how it works.",
+     "start": 69.445,
+     "end": 70.642
+    },
+    {
+     "text": "With every question, the check picks three entries that it knows are in the source. These are the planted controls.",
+     "start": 71.022,
+     "end": 77.388
+    },
+    {
+     "text": "It adds one harmless entry, that should never match.",
+     "start": 77.768,
+     "end": 80.744
+    },
+    {
+     "text": "All four go into the same lookup as your question. One function, one path, in a shuffled order.",
+     "start": 81.124,
+     "end": 86.948
+    },
+    {
+     "text": "The lookup cannot tell which one is yours.",
+     "start": 87.328,
+     "end": 89.363
+    },
+    {
+     "text": "If all three planted entries are found, and the harmless one is left alone, the check may say clear.",
+     "start": 89.743,
+     "end": 95.453
+    },
+    {
+     "text": "If any control is missed, it will not say clear. It says cannot clear, and tells you why.",
+     "start": 95.833,
+     "end": 100.787
+    },
+    {
+     "text": "It never turns, I could not check, into false.",
+     "start": 101.167,
+     "end": 103.728
+    }
+   ],
+   "end": 104.928
+  },
+  {
+   "id": "app",
+   "start": 104.928,
+   "lines": [
+    {
+     "text": "You can run every check yourself, at alibi dot lino x b t dot tech.",
+     "start": 104.928,
+     "end": 109.726
+    },
+    {
+     "text": "The menu holds all twenty two checks, in five groups.",
+     "start": 110.106,
+     "end": 113.183
+    },
+    {
+     "text": "Each one opens on its own page, with its route, its intent, and the network's verdict.",
+     "start": 113.563,
+     "end": 118.798
+    }
+   ],
+   "end": 119.698
+  },
+  {
+   "id": "sanctions",
+   "start": 119.698,
+   "lines": [
+    {
+     "text": "Let's screen Acme Trading Limited.",
+     "start": 119.698,
+     "end": 121.515
+    },
+    {
+     "text": "Five lists are searched, from the US, the U N, the U K and the E U.",
+     "start": 121.895,
+     "end": 126.04
+    },
+    {
+     "text": "The answer is clear. And right below it sits the alibi.",
+     "start": 126.42,
+     "end": 129.469
+    },
+    {
+     "text": "Three planted entries. Three of three caught. The harmless entry, left alone.",
+     "start": 129.849,
+     "end": 134.359
+    },
+    {
+     "text": "Now a name that is on the list, typed without its dots.",
+     "start": 134.739,
+     "end": 137.795
+    },
+    {
+     "text": "Karner D O O, Ljubljana.",
+     "start": 138.175,
+     "end": 139.851
+    },
+    {
+     "text": "Found, on the US list. The same mistake that cost Apple, caught.",
+     "start": 140.231,
+     "end": 144.004
+    }
+   ],
+   "end": 145.004
+  },
+  {
+   "id": "more",
+   "start": 145.004,
+   "lines": [
+    {
+     "text": "The same rule runs in every check.",
+     "start": 145.004,
+     "end": 147.024
+    },
+    {
+     "text": "A D N S lookup for github dot com finds its mail record, with three of three controls caught.",
+     "start": 147.404,
+     "end": 153.358
+    },
+    {
+     "text": "A C V E score comes back as ten out of ten. When the national database does not answer, the check reads its second source.",
+     "start": 153.738,
+     "end": 161.54
+    },
+    {
+     "text": "A storm check for Miami finds no active alert, after catching three zones that do have one.",
+     "start": 161.92,
+     "end": 167.768
+    }
+   ],
+   "end": 168.768
+  },
+  {
+   "id": "reply",
+   "start": 168.768,
+   "lines": [
+    {
+     "text": "Every answer has the same shape.",
+     "start": 168.768,
+     "end": 170.543
+    },
+    {
+     "text": "The intent's own fields. A status: found, clear, or cannot clear. And one plain sentence a person can act on.",
+     "start": 170.923,
+     "end": 178.15
+    },
+    {
+     "text": "Then the alibi: the source and its date, the controls planted and caught, the seed, and the time taken.",
+     "start": 178.53,
+     "end": 184.416
+    },
+    {
+     "text": "No AI model writes any of it. Every answer comes from a public source, and code.",
+     "start": 184.796,
+     "end": 189.924
+    }
+   ],
+   "end": 190.924
+  },
+  {
+   "id": "proof",
+   "start": 190.924,
+   "lines": [
+    {
+     "text": "Sixteen of the twenty two checks have passed the Telegraph network's own test, and all sixteen are filed as entries.",
+     "start": 190.924,
+     "end": 197.938
+    },
+    {
+     "text": "On a live rerun of three hundred and twenty questions, they gave three hundred and fifteen right answers, zero wrong ones, and five refusals where a source would not answer.",
+     "start": 198.318,
+     "end": 208.605
+    },
+    {
+     "text": "Five hundred and six of five hundred and six uptime checks answered in time.",
+     "start": 208.985,
+     "end": 213.638
+    },
+    {
+     "text": "One hundred and forty two tests run on every commit.",
+     "start": 214.018,
+     "end": 217.126
+    },
+    {
+     "text": "And every number you have heard has a proof file in the repository. Including the points we lost.",
+     "start": 217.506,
+     "end": 223.089
+    }
+   ],
+   "end": 224.389
+  },
+  {
+   "id": "close",
+   "start": 224.389,
+   "lines": [
+    {
+     "text": "When Alibi says clear, it shows you why you can believe it.",
+     "start": 224.389,
+     "end": 227.626
+    },
+    {
+     "text": "Alibi. Checks that prove they could find it.",
+     "start": 228.006,
+     "end": 230.316
+    }
+   ],
+   "end": 235.816
+  }
+ ]
+}

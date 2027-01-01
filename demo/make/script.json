@@ -1,0 +1,117 @@
+[
+ {
+  "id": "hook",
+  "gap": 0.7,
+  "lines": [
+   "An AI agent asks a simple question.",
+   "Is this company on a sanctions list?",
+   "The answer comes back. No match. Clear.",
+   "But the agent cannot see one thing.",
+   "Did the check actually look? Would it have found the name, if the name was there?"
+  ]
+ },
+ {
+  "id": "title",
+  "gap": 3.6,
+  "lines": [
+   "This is Alibi."
+  ]
+ },
+ {
+  "id": "problem",
+  "gap": 1.1,
+  "lines": [
+   "In 2019, Apple paid the US Treasury four hundred and sixty six thousand, nine hundred and twelve dollars.",
+   "Its screening tool had cleared a company that was on the sanctions list.",
+   "The list wrote the name as S I S, D dot O dot O.",
+   "Apple's records wrote S I S, D O O.",
+   "The tool compared the two, saw no match, and said clear.",
+   "The list was fine. The check could not have found the name, and nobody knew."
+  ]
+ },
+ {
+  "id": "idea",
+  "gap": 1.0,
+  "lines": [
+   "Alibi is twenty two public checks for AI agents, on the Telegraph network.",
+   "Sanctions lists. Company registries. D N S and T L S. Vulnerability scores. Wallet balances. Storm alerts.",
+   "Every one of them keeps one rule.",
+   "Before it says nothing was found, it proves, in the same run, that it could have found something."
+  ]
+ },
+ {
+  "id": "rule",
+  "gap": 1.2,
+  "lines": [
+   "Here is how it works.",
+   "With every question, the check picks three entries that it knows are in the source. These are the planted controls.",
+   "It adds one harmless entry, that should never match.",
+   "All four go into the same lookup as your question. One function, one path, in a shuffled order.",
+   "The lookup cannot tell which one is yours.",
+   "If all three planted entries are found, and the harmless one is left alone, the check may say clear.",
+   "If any control is missed, it will not say clear. It says cannot clear, and tells you why.",
+   "It never turns, I could not check, into false."
+  ]
+ },
+ {
+  "id": "app",
+  "gap": 0.9,
+  "lines": [
+   "You can run every check yourself, at alibi dot lino x b t dot tech.",
+   "The menu holds all twenty two checks, in five groups.",
+   "Each one opens on its own page, with its route, its intent, and the network's verdict."
+  ]
+ },
+ {
+  "id": "sanctions",
+  "gap": 1.0,
+  "lines": [
+   "Let's screen Acme Trading Limited.",
+   "Five lists are searched, from the US, the U N, the U K and the E U.",
+   "The answer is clear. And right below it sits the alibi.",
+   "Three planted entries. Three of three caught. The harmless entry, left alone.",
+   "Now a name that is on the list, typed without its dots.",
+   "Karner D O O, Ljubljana.",
+   "Found, on the US list. The same mistake that cost Apple, caught."
+  ]
+ },
+ {
+  "id": "more",
+  "gap": 1.0,
+  "lines": [
+   "The same rule runs in every check.",
+   "A D N S lookup for github dot com finds its mail record, with three of three controls caught.",
+   "A C V E score comes back as ten out of ten. When the national database does not answer, the check reads its second source.",
+   "A storm check for Miami finds no active alert, after catching three zones that do have one."
+  ]
+ },
+ {
+  "id": "reply",
+  "gap": 1.0,
+  "lines": [
+   "Every answer has the same shape.",
+   "The intent's own fields. A status: found, clear, or cannot clear. And one plain sentence a person can act on.",
+   "Then the alibi: the source and its date, the controls planted and caught, the seed, and the time taken.",
+   "No AI model writes any of it. Every answer comes from a public source, and code."
+  ]
+ },
+ {
+  "id": "proof",
+  "gap": 1.3,
+  "lines": [
+   "Sixteen of the twenty two checks have passed the Telegraph network's own test, and all sixteen are filed as entries.",
+   "On a live rerun of three hundred and twenty questions, they gave three hundred and fifteen right answers, zero wrong ones, and five refusals where a source would not answer.",
+   "Five hundred and six of five hundred and six uptime checks answered in time.",
+   "One hundred and forty two tests run on every commit.",
+   "And every number you have heard has a proof file in the repository. Including the points we lost."
+  ]
+ },
+ {
+  "id": "close",
+  "gap": 5.5,
+  "lines": [
+   "When Alibi says clear, it shows you why you can believe it.",
+   "Alibi. Checks that prove they could find it."
+  ]
+ }
+]
