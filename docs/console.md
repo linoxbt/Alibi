@@ -9,16 +9,18 @@ The service's root address, `https://alibi-sanctions-production.up.railway.app/`
 - Shows the answer's `status` and `summary`, then the proof for that answer: the 3 entries planted in the same run, whether they were caught, whether the harmless entry was ignored, and the source, its date, the seed and the lookup time.
 - Shows every other field of the answer, the raw JSON, and the same call as a `curl` line.
 
-## How an answer is laid out
+## How the page is laid out
 
-Each answer is drawn as a case record, because that is what an alibi is: a claim shown next to the evidence for it.
+The owner chose the layout of the NEVERHACK site (Site of the Day on Awwwards, 3 June 2025) as the model. The page takes its structure, not its name, artwork or code: a bar with the network's live count, a nav with pill buttons, a large headline with a short lede, and on the right a box that asks a real question. Here that box sends the name typed into it to `GET /sanctions` and shows the answer and its proof. Below that are one card per group of checks, a card that states the rule, and the console.
 
-- A tab names the check and the time of the run, and the first line repeats what was asked.
-- The verdict is a stamp: Found, Clear or Cannot clear. It lands after the exhibits are on the page, in the order the check works: controls first, verdict second.
-- The 3 planted entries are Exhibits A to C, each marked Caught or Missed. The harmless entry is Exhibit D, drawn with a dashed edge and marked Left alone. Its value is not shown, because the reply does not list it.
-- Under the exhibits: the source, the source's date, the seed and the lookup time.
+Each answer in the console shows:
 
-The layout borrows two ideas from pages listed on Awwwards. People's Audit (Devoco Studio, nominee, June 2026) presents a budget as an open case where every figure cites a source. Alethia (++hellohello, Site of the Day, 5 August 2026) labels each measurement as verified where it appears. No code, type or image was taken from either. The page still loads no outside fonts, scripts or images, and the motion is switched off when the browser asks for reduced motion.
+- the check and the time of the run, then what was asked;
+- the verdict as a pill: Found, Clear or Cannot clear, then the summary;
+- the 3 planted entries as Exhibits A to C, each marked Caught or Missed, and the harmless entry as Exhibit D, marked Left alone. Its value is not shown, because the reply does not list it;
+- the source, the source's date, the seed and the lookup time.
+
+The page loads no outside fonts, scripts or images. The colored shapes on the cards are CSS gradients. Motion is switched off when the browser asks for reduced motion.
 
 ## Routes it adds
 
@@ -38,4 +40,4 @@ Neither route changes how any check answers. The code is in `src/console.ts`.
 ## Proof
 
 - `test/console.test.ts`: the page is served as HTML, `/catalog` lists all 22 checks without plants, duds or traps, and an unreachable network is reported as unreachable.
-- `test/run-console.cjs` opens the page in a browser and runs every check with its example: `evidence/quality/console-local-2.json` and `evidence/quality/console-live.json`, and after the case-record layout, `evidence/quality/console-live-2.json`.
+- `test/run-console.cjs` opens the page in a browser and runs every check with its example: `evidence/quality/console-local-2.json` and `evidence/quality/console-live.json`, `evidence/quality/console-live-2.json`, and after the current layout, `evidence/quality/console-live-3.json`.
