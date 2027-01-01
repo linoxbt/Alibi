@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibi: checks that prove they could have found it</title>
+<meta name="description" content="22 public checks for AI agents on the Telegraph network. Each says clear only after it catches 3 planted positives and ignores 1 harmless control in the same run.">
+<style>
+:root {
+  --paper: #F2F4F6; --sheet: #FFFFFF; --ink: #17223B; --ink-2: #4A5670; --ink-3: #6E7890; --rule: #CBD3DD; --rule-2: #E3E8EE;
+  --found: #A8321F; --found-bg: #FBEDEA; --clear: #0E7466; --clear-bg: #E6F4F1; --cannot: #9A5B00; --cannot-bg: #FBF1E1; --select: #DDE5F2;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; }
+a { color: var(--ink); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+button { font: inherit; cursor: pointer; }
+code, pre { font-family: var(--code); font-size: .85rem; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; padding: 32px 40px 28px; border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.mark { font: 700 2.6rem/1 var(--serif); letter-spacing: -.01em; margin: 0 0 10px; }
+.lede { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: 1.02rem; }
+.tally { display: flex; gap: 28px; margin: 0; }
+.tally div { min-width: 5.5em; }
+.tally dt { color: var(--ink-3); font-size: .82rem; }
+.tally dd { margin: 0; font: 700 1.9rem/1.1 var(--serif); }
+.tally .note { grid-column: 1 / -1; }
+
+.frame { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: calc(100vh - 140px); }
+nav.rail { border-right: 1px solid var(--rule); padding: 20px 0 40px; background: var(--paper); }
+.rail h2 { font: 600 .82rem/1.3 var(--sans); color: var(--ink-3); margin: 22px 24px 6px; }
+.rail h2:first-child { margin-top: 4px; }
+.rail ul { list-style: none; margin: 0; padding: 0; }
+.rail a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 24px; text-decoration: none; border-left: 3px solid transparent; }
+.rail a:hover { background: var(--rule-2); }
+.rail a[aria-current="true"] { background: var(--select); border-left-color: var(--ink); font-weight: 600; }
+.rail .st { font-size: .78rem; font-weight: 400; color: var(--ink-3); white-space: nowrap; }
+.st.ok { color: var(--clear); } .st.bad { color: var(--found); } .st.warn { color: var(--cannot); }
+.picker { display: none; }
+
+main { padding: 32px 48px 64px; max-width: 1040px; min-width: 0; }
+.head h1 { font: 700 2rem/1.15 var(--serif); margin: 0 0 8px; }
+.does { margin: 0 0 14px; max-width: 66ch; font: 1.08rem/1.55 var(--serif); color: var(--ink-2); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 6px; font-size: .88rem; }
+.facts dt { color: var(--ink-3); }
+.facts dd { margin: 0; }
+.facts div { display: flex; gap: 8px; }
+.verdict-note { font-size: .85rem; color: var(--ink-3); margin: 6px 0 0; max-width: 80ch; }
+
+form { margin: 28px 0 0; padding: 22px 24px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+label .opt { font-weight: 400; color: var(--ink-3); }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; }
+input:focus, select:focus { border-color: var(--ink); background: var(--sheet); }
+.hint { margin: 4px 0 0; font-size: .8rem; color: var(--ink-3); }
+details.more { margin-top: 16px; }
+details.more summary { cursor: pointer; font-size: .9rem; color: var(--ink-2); }
+details.more .fields { margin-top: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+.run { background: var(--ink); color: #fff; border: 0; border-radius: 4px; padding: 10px 20px; font-weight: 600; }
+.run[disabled] { opacity: .6; cursor: progress; }
+.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 9px 16px; }
+.ghost:hover { border-color: var(--ink); }
+.wait { color: var(--ink-3); font-size: .9rem; }
+
+.result { margin-top: 32px; }
+.empty { border-top: 1px solid var(--rule); padding-top: 22px; max-width: 70ch; color: var(--ink-2); }
+.empty h2 { font: 700 1.2rem/1.3 var(--serif); color: var(--ink); margin: 0 0 8px; }
+.empty p { margin: 0 0 10px; }
+
+.verdict { border-left: 6px solid var(--ink-3); padding: 4px 0 4px 22px; }
+.verdict.found { border-color: var(--ink); } .verdict.clear { border-color: var(--clear); } .verdict.cannot_clear { border-color: var(--cannot); } .verdict.bad_request { border-color: var(--ink-3); }
+.word { font: 700 2.4rem/1.05 var(--serif); margin: 0 0 8px; }
+.found .word { color: var(--ink); } .clear .word { color: var(--clear); } .cannot_clear .word { color: var(--cannot); } .bad_request .word { color: var(--ink-2); }
+.summary { margin: 0; max-width: 70ch; font: 1.12rem/1.55 var(--serif); }
+.timing { margin: 10px 0 0; font-size: .85rem; color: var(--ink-3); }
+
+.evidence { margin-top: 30px; }
+.evidence h2, .answer h2 { font: 700 1.15rem/1.3 var(--serif); margin: 0 0 4px; }
+.evidence > p { margin: 0 0 14px; color: var(--ink-2); max-width: 72ch; font-size: .95rem; }
+.tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tag { position: relative; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px 12px 22px; overflow: hidden; }
+.tag::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--rule); }
+.tag.hit::before { background: var(--clear); } .tag.miss::before { background: var(--found); } .tag.unknown::before { background: var(--cannot); }
+.tag .kind { font-size: .8rem; color: var(--ink-3); margin: 0 0 4px; }
+.tag .what { font-family: var(--code); font-size: .82rem; word-break: break-word; margin: 0 0 10px; }
+.tag .got { font-weight: 600; font-size: .9rem; margin: 0; }
+.tag.hit .got { color: var(--clear); } .tag.miss .got { color: var(--found); } .tag.unknown .got { color: var(--cannot); }
+.tag.harmless { background: var(--paper); border-style: dashed; }
+.tag.harmless .what { font-family: var(--sans); font-size: .85rem; color: var(--ink-2); }
+.run-facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 14px 0 0; font-size: .85rem; }
+.run-facts dt { color: var(--ink-3); } .run-facts dd { margin: 0; overflow-wrap: anywhere; } .run-facts div { display: flex; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tags.stamp .tag { animation: stamp .32s ease-out both; }
+  .tags.stamp .tag:nth-child(2) { animation-delay: .09s; } .tags.stamp .tag:nth-child(3) { animation-delay: .18s; } .tags.stamp .tag:nth-child(4) { animation-delay: .3s; }
+  @keyframes stamp { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+}
+
+.answer { margin-top: 34px; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule-2); }
+th { width: 30%; font-weight: 600; color: var(--ink-2); font-family: var(--code); font-size: .8rem; padding-top: 10px; }
+td { overflow-wrap: anywhere; }
+td ul { margin: 0; padding-left: 18px; }
+td code { white-space: pre-wrap; font-size: .8rem; }
+td .null { color: var(--ink-3); font-style: italic; }
+details.raw { margin-top: 22px; }
+details.raw summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+pre { background: var(--ink); color: #E8ECF3; padding: 16px 18px; border-radius: 6px; overflow: auto; max-height: 460px; line-height: 1.45; margin: 10px 0 0; }
+.call { display: flex; gap: 10px; align-items: stretch; margin-top: 10px; }
+.call pre { flex: 1; margin: 0; white-space: pre-wrap; word-break: break-all; }
+.copied { font-size: .85rem; color: var(--clear); align-self: center; }
+
+footer { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding: 18px 40px 28px; font-size: .85rem; color: var(--ink-3); background: var(--sheet); }
+footer p { margin: 0 0 4px; max-width: 90ch; }
+
+@media (max-width: 860px) {
+  .top { grid-template-columns: 1fr; padding: 24px 20px; }
+  .tally { flex-wrap: wrap; gap: 18px; }
+  .frame { grid-template-columns: 1fr; }
+  nav.rail { display: none; }
+  .picker { display: block; margin: 0 0 22px; }
+  main { padding: 20px 20px 48px; }
+  form { padding: 18px 16px; }
+  .word { font-size: 2rem; }
+  footer { padding: 18px 20px 28px; }
+  th, td { display: block; width: auto; padding: 0; border: 0; }
+  th { padding-top: 12px; }
+  tr { display: block; border-bottom: 1px solid var(--rule-2); padding-bottom: 8px; }
+  .facts div { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="mark">Alibi</p>
+    <p class="lede">22 public checks for AI agents on the Telegraph network. Before a check says clear, it proves it could have found something: in the same run it must catch 3 planted entries that are known to exist, and ignore 1 harmless one.</p>
+  </div>
+  <dl class="tally" id="tally" aria-live="polite">
+    <div><dt>Approved by the network</dt><dd id="n-approved">-</dd></div>
+    <div><dt>Waiting for a test</dt><dd id="n-waiting">-</dd></div>
+    <div><dt>Rejected or not graded</dt><dd id="n-other">-</dd></div>
+  </dl>
+</header>
+
+<div class="frame">
+  <nav class="rail" id="rail" aria-label="Checks"></nav>
+  <main>
+    <div class="picker"><label for="pick">Check</label><select id="pick"></select></div>
+    <section class="head" id="head" aria-live="polite"><h1>Loading the checks</h1></section>
+    <form id="form" hidden novalidate>
+      <div class="fields" id="req"></div>
+      <details class="more" id="more" hidden><summary>More fields</summary><div class="fields" id="opt"></div></details>
+      <div class="actions">
+        <button class="run" id="run" type="submit">Run check</button>
+        <button class="ghost" id="example" type="button">Fill an example</button>
+        <span class="wait" id="wait" role="status"></span>
+      </div>
+    </form>
+    <section class="result" id="result" aria-live="polite"></section>
+  </main>
+  <footer>
+    <p>Each answer comes from a public source and code. No AI model writes any answer. Every check here is the same route an agent calls through Telegraph, so what you see is what an agent gets.</p>
+    <p>Source code, tests and proofs: <a href="https://github.com/linoxbt/Alibi">github.com/linoxbt/Alibi</a>. The README there is the scorecard, including every point lost.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const GROUPS = [
+  ["People and companies", ["alibi-sanctions", "alibi-registry", "alibi-vat", "alibi-filings"]],
+  ["Domains and the web", ["alibi-dns", "alibi-mail", "alibi-tls", "alibi-uptime", "alibi-url-live", "alibi-blocklists"]],
+  ["Threats and software", ["alibi-ip", "alibi-indicator", "alibi-hash", "alibi-cve", "alibi-triage", "alibi-packages"]],
+  ["Crypto", ["alibi-balance", "alibi-tx", "alibi-transfer", "alibi-txrisk"]],
+  ["Research and weather", ["alibi-papers", "alibi-storm"]],
+];
+// Example inputs for the "Fill an example" button. They are ordinary public values and play no part in how a check answers.
+const EXAMPLES = {
+  "alibi-sanctions": { name: "Acme Trading Ltd" },
+  "alibi-registry": { company: "Equinor ASA", jurisdiction: "Norway" },
+  "alibi-vat": { vendor: "Nokia Oyj", vat_number: "FI01120389" },
+  "alibi-filings": { entity: "Boeing", period: "last 12 months" },
+  "alibi-dns": { name: "github.com", record_type: "MX" },
+  "alibi-mail": { domain: "proton.me", record_type: "DMARC" },
+  "alibi-tls": { host: "github.com" },
+  "alibi-uptime": { target: "https://www.debian.org" },
+  "alibi-url-live": { url: "https://www.python.org" },
+  "alibi-blocklists": { url: "https://www.mozilla.org" },
+  "alibi-ip": { ip: "9.9.9.9" },
+  "alibi-indicator": { indicator: "1.1.1.1" },
+  "alibi-hash": { indicator: "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f" },
+  "alibi-cve": { cve_id: "CVE-2024-3094" },
+  "alibi-triage": { cve_id: "CVE-2023-4863" },
+  "alibi-packages": { target: "npm:lodash@4.17.15" },
+  "alibi-balance": { address: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", chain: "ethereum" },
+  "alibi-tx": { tx_hash: "0x80a10b8155245b2f931c635625f0bb13d5c0518511b78e10a59c64896416fbd1", chain: "base" },
+  "alibi-transfer": { tx_hash: "0x80a10b8155245b2f931c635625f0bb13d5c0518511b78e10a59c64896416fbd1", chain: "base" },
+  "alibi-txrisk": { transaction: "Send 2,400 USDC to 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 for a consulting invoice" },
+  "alibi-papers": { query: "retrieval augmented generation evaluation" },
+  "alibi-storm": { location: "Miami, Florida", window_hours: "72" },
+};
+const CHOICES = {
+  "alibi-dns": { record_type: ["A", "AAAA", "CNAME", "MX", "NS", "TXT", "SOA", "CAA", "SRV", "PTR"] },
+  "alibi-mail": { record_type: ["MX", "TXT", "SPF", "DMARC", "MTA-STS", "A", "AAAA", "NS", "CAA"] },
+};
+const WORDS = { found: "Found", clear: "Clear", cannot_clear: "Cannot clear", bad_request: "Not a question this check understands" };
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v); } for (const k of kids) if (k != null) n.append(k); return n; };
+let MINERS = [], current = null, running = null;
+
+function shortName(m) { return m.name.replace(/^Alibi\s+/, ""); }
+function netState(n) {
+  if (!n) return { word: "Not registered", tone: "", long: "Not registered on the network." };
+  if (!n.reachable) return { word: "Network not reachable", tone: "", long: `The network could not be reached just now. Last recorded state: ${n.recorded ?? "unknown"}.` };
+  const at = n.decided_at ? ` on ${n.decided_at.slice(0, 10)}` : "";
+  if (n.state === "approved") return { word: "Approved", tone: "ok", long: `Approved by the network${at}: ${n.reason ?? ""}`.replace(/: $/, ".") };
+  if (n.state === "queued") return { word: n.position ? `Waiting, place ${n.position}` : "Waiting", tone: "warn", long: `Waiting for the network's test${n.position ? `, place ${n.position} in its queue` : ""}.` };
+  if (n.state === "inconclusive") return { word: "Live, not graded", tone: "warn", long: `Live, but the network did not grade it${at}: ${n.reason ?? ""}` };
+  if (n.state === "rejected") return { word: "Rejected", tone: "bad", long: `Rejected by the network${at}: ${n.reason ?? ""}` };
+  return { word: n.state ?? "Unknown", tone: "", long: `Network state: ${n.state ?? "unknown"}.` };
+}
+
+function drawRail() {
+  const rail = $("rail"), pick = $("pick"); rail.textContent = ""; pick.textContent = "";
+  const bySlug = Object.fromEntries(MINERS.map(m => [m.slug, m]));
+  const placed = new Set(GROUPS.flatMap(([, s]) => s));
+  const groups = [...GROUPS, ["Other", MINERS.map(m => m.slug).filter(s => !placed.has(s))]];
+  for (const [title, slugs] of groups) {
+    const list = slugs.map(s => bySlug[s]).filter(Boolean); if (!list.length) continue;
+    rail.append(el("h2", { text: title }));
+    const ul = el("ul"), og = el("optgroup", { label: title });
+    for (const m of list) {
+      const s = netState(m.network);
+      ul.append(el("li", {}, el("a", { href: `#${m.slug}`, "data-slug": m.slug }, el("span", { text: shortName(m) }), el("span", { class: `st ${s.tone}`, text: s.word }))));
+      og.append(el("option", { value: m.slug, text: `${shortName(m)} (${s.word})` }));
+    }
+    rail.append(ul); pick.append(og);
+  }
+}
+
+function drawTally() {
+  let ok = 0, wait = 0, other = 0;
+  for (const m of MINERS) { const s = m.network?.state; if (s === "approved") ok++; else if (s === "queued") wait++; else other++; }
+  $("n-approved").textContent = ok; $("n-waiting").textContent = wait; $("n-other").textContent = other;
+}
+
+function field(m, p) {
+  const id = `f-${p.name}`, choices = CHOICES[m.slug]?.[p.name];
+  const input = choices ? el("select", { id, name: p.name }, ...choices.map(c => el("option", { value: c, text: c })))
+    : el("input", { id, name: p.name, type: p.type === "integer" ? "number" : "text", autocomplete: "off", spellcheck: "false" });
+  if (p.required) input.setAttribute("aria-required", "true");
+  const hint = el("p", { class: "hint", id: `${id}-h`, text: p.description ?? "" }); input.setAttribute("aria-describedby", `${id}-h`);
+  return el("div", {}, el("label", { for: id }, p.name, p.required ? null : el("span", { class: "opt", text: " (optional)" })), input, hint);
+}
+
+function show(slug) {
+  const m = MINERS.find(x => x.slug === slug) ?? MINERS[0]; if (!m) return;
+  if (running) running.abort();
+  current = m;
+  for (const a of document.querySelectorAll(".rail a")) a.setAttribute("aria-current", String(a.dataset.slug === m.slug));
+  $("pick").value = m.slug;
+  const s = netState(m.network);
+  $("head").replaceChildren(
+    el("h1", { text: shortName(m) }), el("p", { class: "does", text: m.does }),
+    el("dl", { class: "facts" },
+      el("div", {}, el("dt", { text: "Route" }), el("dd", {}, el("code", { text: `GET ${m.path}` }))),
+      el("div", {}, el("dt", { text: "Intent" }), el("dd", {}, el("code", { text: m.intent }))),
+      el("div", {}, el("dt", { text: "Network" }), el("dd", { class: `st ${s.tone}`, text: s.word + (m.network?.id ? ` (miner ${m.network.id})` : "") }))),
+    el("p", { class: "verdict-note", text: s.long }),
+    el("p", { class: "verdict-note", text: `Reads: ${m.sources}` }));
+  const req = m.params.filter(p => p.required), opt = m.params.filter(p => !p.required);
+  $("req").replaceChildren(...req.map(p => field(m, p)));
+  $("opt").replaceChildren(...opt.map(p => field(m, p)));
+  $("more").hidden = !opt.length; $("more").open = false;
+  $("form").hidden = false; $("wait").textContent = "";
+  $("result").replaceChildren(emptyState());
+  document.title = `${shortName(m)}: Alibi`;
+}
+
+function emptyState() {
+  return el("div", { class: "empty" },
+    el("h2", { text: "Run a check to see its proof" }),
+    el("p", { text: "Fill in the fields, or press Fill an example, then Run check. The answer comes back with its proof: the 3 entries planted in the same run, whether each was caught, and whether the harmless entry was left alone." }),
+    el("p", { text: "If the check misses a planted entry, it answers cannot clear instead of clear, because a no from a check that missed something means nothing." }));
+}
+
+function values() {
+  const q = new URLSearchParams();
+  for (const n of $("form").querySelectorAll("input, select")) { const v = n.value.trim(); if (v) q.set(n.name, v); }
+  return q;
+}
+
+function render(res, body, ms) {
+  const status = body?.status ?? (res.ok ? "unknown" : "bad_request");
+  const out = [];
+  out.push(el("div", { class: `verdict ${status}` },
+    el("p", { class: "word", text: WORDS[status] ?? String(status).replace(/_/g, " ").replace(/^./, x => x.toUpperCase()) }),
+    el("p", { class: "summary", text: body?.summary ?? `HTTP ${res.status}` }),
+    el("p", { class: "timing", text: `HTTP ${res.status}, answered in ${(ms / 1000).toFixed(2)} s.` })));
+  // Most checks carry one proof; a check built from several lookups carries one per lookup, under its name.
+  const proofs = !body?.alibi ? [] : Array.isArray(body.alibi.controls) ? [[null, body.alibi]]
+    : Object.entries(body.alibi).filter(([, v]) => v && Array.isArray(v.controls));
+  for (const [label, a] of proofs) {
+    const all = a.controls.length && a.caught === a.planted;
+    const tags = a.controls.map(c => {
+      const tone = all ? "hit" : a.caught === 0 ? "miss" : "unknown";
+      return el("div", { class: `tag ${tone}` }, el("p", { class: "kind", text: "Planted, known to exist" }), el("p", { class: "what", text: pretty(c) }),
+        el("p", { class: "got", text: all ? "Caught" : a.caught === 0 ? "Missed" : `${a.caught} of ${a.planted} caught in this run` }));
+    });
+    tags.push(el("div", { class: `tag harmless ${a.dud_ignored ? "hit" : "miss"}` }, el("p", { class: "kind", text: "Harmless, must be ignored" }),
+      el("p", { class: "what", text: "Not listed in the reply" }), el("p", { class: "got", text: a.dud_ignored ? "Ignored" : "Matched or not run" })));
+    const strip = el("div", { class: "tags stamp" }, ...tags);
+    out.push(el("section", { class: "evidence", "aria-label": "Proof for this answer" },
+      el("h2", { text: `${label ? `${label.replace(/_/g, " ").replace(/^./, x => x.toUpperCase())}: ` : ""}${a.caught} of ${a.planted} planted entries caught, harmless entry ${a.dud_ignored ? "ignored" : "not ignored"}` }),
+      el("p", { text: "These went through the same lookup as your question, in a shuffled order, so the check could not know which one was yours." }),
+      strip,
+      el("dl", { class: "run-facts" },
+        el("div", {}, el("dt", { text: "Source" }), el("dd", { text: a.source || "not given" })),
+        el("div", {}, el("dt", { text: "Source date" }), el("dd", { text: a.as_of ?? "not given" })),
+        el("div", {}, el("dt", { text: "Seed" }), el("dd", { text: String(a.seed ?? "not given") })),
+        el("div", {}, el("dt", { text: "Lookup time" }), el("dd", { text: a.ms != null ? `${a.ms} ms` : "not given" })))));
+  }
+  if (body && typeof body === "object") {
+    const rows = Object.entries(body).filter(([k]) => !["status", "summary", "alibi"].includes(k));
+    if (rows.length) out.push(el("section", { class: "answer" }, el("h2", { text: "Fields in the answer" }),
+      el("table", {}, el("tbody", {}, ...rows.map(([k, v]) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", {}, cell(v))))))));
+  }
+  const url = `${location.origin}${current.path}?${values()}`;
+  const copy = el("button", { class: "ghost", type: "button", text: "Copy" }), done = el("span", { class: "copied", role: "status" });
+  copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(`curl -s "${url}"`); done.textContent = "Copied"; } catch { done.textContent = "Select the text to copy it"; } });
+  out.push(el("details", { class: "raw" }, el("summary", { text: "Raw reply and the same call from a terminal" }),
+    el("pre", { text: JSON.stringify(body, null, 2) }),
+    el("div", { class: "call" }, el("pre", { text: `curl -s "${url}"` }), copy, done)));
+  $("result").replaceChildren(...out);
+}
+
+function pretty(c) { try { const o = JSON.parse(c); if (Array.isArray(o)) return o.join(", "); return typeof o === "object" && o ? Object.entries(o).map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join(", ") : String(o); } catch { return c; } }
+function cell(v) {
+  if (v === null || v === undefined) return el("span", { class: "null", text: "null" });
+  if (Array.isArray(v)) return v.length ? el("ul", {}, ...v.map(x => el("li", {}, x !== null && typeof x === "object" ? el("code", { text: JSON.stringify(x, null, 1) }) : document.createTextNode(String(x))))) : el("span", { class: "null", text: "none" });
+  if (typeof v === "object") return el("code", { text: JSON.stringify(v) });
+  return document.createTextNode(String(v));
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); if (!current) return;
+  const missing = current.params.filter(p => p.required && !$(`f-${p.name}`).value.trim());
+  if (missing.length) { $("wait").textContent = `Fill in ${missing.map(p => p.name).join(" and ")} first.`; $(`f-${missing[0].name}`).focus(); return; }
+  if (running) running.abort();
+  const ctl = new AbortController(); running = ctl; const t = setTimeout(() => ctl.abort(), 40000);
+  $("run").disabled = true; $("wait").textContent = "Running the check and its 4 controls";
+  const t0 = performance.now();
+  try {
+    const res = await fetch(`${current.path}?${values()}`, { signal: ctl.signal, headers: { accept: "application/json" } });
+    const body = await res.json().catch(() => null);
+    render(res, body, performance.now() - t0); $("wait").textContent = "";
+  } catch (err) {
+    if (running === ctl) $("wait").textContent = err.name === "AbortError" ? "No answer within 40 seconds. Run it again." : `The request failed: ${err.message}`;
+  } finally { clearTimeout(t); if (running === ctl) { running = null; $("run").disabled = false; } }
+});
+$("example").addEventListener("click", () => {
+  const ex = EXAMPLES[current?.slug] ?? {};
+  for (const n of $("form").querySelectorAll("input, select")) { if (n.name in ex) n.value = ex[n.name]; else if (n.tagName === "INPUT") n.value = ""; }
+  if (current?.params.some(p => !p.required && p.name in ex)) $("more").open = true;
+});
+$("pick").addEventListener("change", e => { location.hash = e.target.value; });
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+(async () => {
+  try {
+    const r = await fetch("/catalog", { headers: { accept: "application/json" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    MINERS = (await r.json()).miners;
+  } catch (err) {
+    $("head").replaceChildren(el("h1", { text: "The list of checks did not load" }), el("p", { class: "does", text: `Reload the page. The server answered: ${err.message}.` }));
+    return;
+  }
+  drawTally(); drawRail(); show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
