@@ -1,0 +1,12 @@
+{
+  "id": "quality/console-local-2",
+  "claim": "The console page runs every check with its example inputs, locally, after showing nested proofs and a new uptime example",
+  "command": "env BASE=http://localhost:8799 node test/run-console.cjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T06:44:59.793Z",
+  "ms": 25021,
+  "commit": "2326dd65070bf11c3ed3f91cc82ef7d675e52b69",
+  "dirty": true,
+  "raw": "evidence/raw/quality/console-local-2.txt",
+  "sha256": "054e8c75336d5706cc8a8e88a900582f0699620da6438627139377a425a12f57"
+}
