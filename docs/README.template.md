@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/mark.svg" width="88" alt="Alibi" />
+  <img src="docs/img/mark.svg" width="96" alt="Alibi logo: a tick through three solid points, with a hollow fourth point" />
 </p>
 
 <h1 align="center">Alibi</h1>
@@ -309,6 +309,7 @@ docs/                 build spec, page notes, demo notes
 | [evidence/sources.json](evidence/sources.json) | Every source, its terms, what they allow, call limits and credit line |
 | [evidence/scorecard.json](evidence/scorecard.json) | The numbers this README is built from |
 | [miners.json](miners.json) | The single list of miners: intent, route, controls and sources |
+| [docs/img/](docs/img/) | The logo: symbol, app icon and lockups as SVG, built by `scripts/make-logo.py`. The tick is the 3 controls a check must catch; the hollow point is the harmless one it must leave alone |
 
 ## Licence
 
