@@ -40,7 +40,8 @@ export function mountConsole(app: Hono, dir = ".", fetcher: typeof fetch = fetch
     cache = { at: Date.now(), data };
     return cache;
   }
-  app.get("/", c => c.html(page));
+  // no-cache: browsers must ask again each visit, so a new version of the page shows at once.
+  app.get("/", c => { c.header("Cache-Control", "no-cache"); return c.html(page); });
   app.get("/catalog", async c => {
     const s = await states();
     return c.json({ read_at: new Date(s.at).toISOString(), miners: miners.map(m => ({ ...m, network: s.data[m.slug] ?? null })) });

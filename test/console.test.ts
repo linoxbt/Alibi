@@ -10,6 +10,7 @@ describe("console", () => {
     const r = await app.request("/");
     expect(r.status).toBe(200);
     expect(r.headers.get("content-type")).toMatch(/text\/html/);
+    expect(r.headers.get("cache-control")).toBe("no-cache");
     expect(await r.text()).toContain("<title>Alibi");
   });
   it("lists every miner in miners.json with its route, inputs and network state", async () => {
