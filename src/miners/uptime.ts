@@ -6,7 +6,7 @@ export function probe(u: URL, ms = 4000): Promise<Probe> {
   return new Promise((resolve, reject) => {
     if (isIP(u.hostname) && isPrivate(u.hostname)) return reject(new Error(`${u.hostname} is a private or reserved address`));
     const lib = u.protocol === "https:" ? https : http;
-    const req = lib.request(u, { method: "GET", lookup: safeLookup, timeout: ms, ...({ autoSelectFamilyAttemptTimeout: 1000 } as object), rejectUnauthorized: false, headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi", accept: "*/*" } }, res => {
+    const req = lib.request(u, { method: "GET", lookup: safeLookup, timeout: ms, ...({ autoSelectFamilyAttemptTimeout: 3000 } as object), rejectUnauthorized: false, headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi", accept: "*/*" } }, res => {
       resolve({ http_status: res.statusCode ?? 0, response_ms: Date.now() - t0, url: u.href }); res.destroy(); });
     // Whether the server took the connection: a server that answers the TCP handshake is reachable, whatever happens after.
     let connected = false; req.on("socket", s => s.once("connect", () => { connected = true; }));
