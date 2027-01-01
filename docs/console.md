@@ -9,6 +9,17 @@ The service's root address, `https://alibi-sanctions-production.up.railway.app/`
 - Shows the answer's `status` and `summary`, then the proof for that answer: the 3 entries planted in the same run, whether they were caught, whether the harmless entry was ignored, and the source, its date, the seed and the lookup time.
 - Shows every other field of the answer, the raw JSON, and the same call as a `curl` line.
 
+## How an answer is laid out
+
+Each answer is drawn as a case record, because that is what an alibi is: a claim shown next to the evidence for it.
+
+- A tab names the check and the time of the run, and the first line repeats what was asked.
+- The verdict is a stamp: Found, Clear or Cannot clear. It lands after the exhibits are on the page, in the order the check works: controls first, verdict second.
+- The 3 planted entries are Exhibits A to C, each marked Caught or Missed. The harmless entry is Exhibit D, drawn with a dashed edge and marked Left alone. Its value is not shown, because the reply does not list it.
+- Under the exhibits: the source, the source's date, the seed and the lookup time.
+
+The layout borrows two ideas from pages listed on Awwwards. People's Audit (Devoco Studio, nominee, June 2026) presents a budget as an open case where every figure cites a source. Alethia (++hellohello, Site of the Day, 5 August 2026) labels each measurement as verified where it appears. No code, type or image was taken from either. The page still loads no outside fonts, scripts or images, and the motion is switched off when the browser asks for reduced motion.
+
 ## Routes it adds
 
 | Route | Returns |
