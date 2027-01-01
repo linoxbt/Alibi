@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /home/user/Alibi
+
+
+ Test Files  25 passed (25)
+      Tests  142 passed (142)
+   Start at  17:39:31
+   Duration  2.63s (tests 84%, import 13%, transform 2%, worker 1%)
+
+    Isolate  25 workers spawned · ~62ms startup each (spawn + environment, per file)
+             at least ~454ms faster with isolate: false — reuses workers across files instead of one per file
+

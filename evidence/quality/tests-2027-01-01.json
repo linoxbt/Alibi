@@ -1,0 +1,12 @@
+{
+  "id": "quality/tests-2027-01-01",
+  "claim": "All 142 tests pass on the commit that adds the demo video",
+  "command": "npx vitest run",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T17:39:31.464Z",
+  "ms": 2959,
+  "commit": "0ad70bfb7e84acca3c25070a1806349209abebd3",
+  "dirty": false,
+  "raw": "evidence/raw/quality/tests-2027-01-01.txt",
+  "sha256": "803c5a63156ee4784ab0d5164a8b6c3e821499ca45f07f592c5df0c727bc3a41"
+}
