@@ -1,0 +1,12 @@
+{
+  "id": "registrations/alibi-transfer-verdict-1",
+  "claim": "Network verdict on alibi-transfer after the third try: approved, passed 2 of 3 graded questions, needed 2",
+  "command": "curl -s -m 30 https://devnode.telegraphprotocol.com/api/miners/7888/validation",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T07:17:32.347Z",
+  "ms": 816,
+  "commit": "e375371068112b073bfe1895c8525f9a612e8d70",
+  "dirty": false,
+  "raw": "evidence/raw/registrations/alibi-transfer-verdict-1.txt",
+  "sha256": "47780da0cd82522039f7881a72dcb98cf84d94bddf635e7260fb92b670531822"
+}
