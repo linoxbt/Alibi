@@ -624,6 +624,7 @@ document.addEventListener("keydown", e => {
 
 // Routes: #/check/<slug> is a check's own page; anything else is the landing page. Old links (#alibi-dns) still work.
 function route() {
+  closeMenu(false);
   const h = location.hash.slice(1);
   let slug = h.startsWith("/check/") ? h.slice(7) : null;
   if (!slug && MINERS.some(m => m.slug === h)) { history.replaceState(null, "", `#/check/${h}`); slug = h; }
