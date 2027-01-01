@@ -28,13 +28,20 @@ if (cmd === "verify") {
   console.log(bad ? `${bad} problem(s)` : "every result has a proof and every proof is intact"); process.exit(bad ? 1 : 0);
 }
 if (cmd === "readme") {
-  const S = json("evidence/scorecard.json"), M = json("miners.json"), cell = v => v == null ? "not measured" : String(v);
+  // README.md = docs/README.template.md with the numbers filled in from evidence/scorecard.json and miners.json.
+  const S = json("evidence/scorecard.json"), M = json("miners.json"), cell = v => v == null ? "not measured" : String(v), esc = v => String(v).replace(/\|/g, "\\|");
   const row = r => `| ${r.measure} | ${cell(r.result)} | ${r.target} | ${r.result == null ? "-" : r.pass ? "pass" : "FAIL"} | ${r.proof ? `[proof](${r.proof})` : "-"} |`;
   const mrow = m => { const s = S.miners?.[m.slug] ?? {}; return `| ${m.name} | \`${m.intent}\` | ${cell(s.id)} | ${cell(s.state)} | ${cell(s.false_clears)} | ${cell(s.refusals)} | ${cell(s.p95_ms)} | ${s.proof ? `[proof](${s.proof})` : "-"} |`; };
-  const live = M.filter(m => S.miners?.[m.slug]?.state === "approved").length, gate = S.rows.filter(r => r.result != null);
-  writeFileSync("README.md", ["# Alibi", "", `**Every "clear" needs an alibi.** ${live} of ${M.length} checks live on Telegraph. ${gate.filter(r => r.pass).length} of ${S.rows.length} targets met. Updated ${S.updated}.`, "",
-    "## Score", "", "| Measure | Result | Target | Pass | Proof |", "| --- | --- | --- | --- | --- |", ...S.rows.map(row), "",
-    "## Miners", "", "| Miner | Intent | Id | Entry test | False clears | Refusals | p95 ms | Proof |", "| --- | --- | --- | --- | --- | --- | --- | --- |", ...M.filter(m => m.wave < 4 || S.miners?.[m.slug]).map(mrow), "",
-    "## Points lost", "", ...S.misses.map(x => `- ${x}`), "", "## Check the score yourself", "", "```bash", ...S.reproduce, "```", "", `Method and design: [docs/SPEC.md](docs/SPEC.md). Sources and licences: [evidence/sources.json](evidence/sources.json).`, ""].join("\n"));
+  const crow = m => `| ${m.name} | \`GET ${m.path}\` | ${esc(m.does)} | ${esc(m.sources)} |`;
+  const shown = M.filter(m => m.wave < 4 || S.miners?.[m.slug]);
+  const live = M.filter(m => /^approved/.test(S.miners?.[m.slug]?.state ?? "")).length;
+  const tests = readdirSync("test").filter(f => f.endsWith(".test.ts")).reduce((n, f) => n + (readFileSync(join("test", f), "utf8").match(/^\s*(it|test)\(/gm) ?? []).length, 0);
+  const fill = { LIVE: live, TOTAL: M.length, TESTS: tests, UPDATED: S.updated, UPDATED_BADGE: encodeURIComponent(S.updated),
+    SCORE_TABLE: ["| Measure | Result | Target | Pass | Proof |", "| --- | --- | --- | --- | --- |", ...S.rows.map(row)].join("\n"),
+    MINER_TABLE: ["| Miner | Intent | Id | Entry test | False clears | Refusals | p95 ms | Proof |", "| --- | --- | --- | --- | --- | --- | --- | --- |", ...shown.map(mrow)].join("\n"),
+    CHECKS_TABLE: ["| Check | Route | What it answers | Sources |", "| --- | --- | --- | --- |", ...shown.map(crow)].join("\n"),
+    MISSES: S.misses.map(x => `- ${x}`).join("\n"), REPRODUCE: S.reproduce.join("\n") };
+  const out = readFileSync("docs/README.template.md", "utf8").replace(/\{\{([A-Z_]+)\}\}/g, (_, k) => { if (!(k in fill)) throw new Error(`README template names {{${k}}}, which is not filled`); return String(fill[k]); });
+  writeFileSync("README.md", out);
   console.log("wrote README.md");
 }

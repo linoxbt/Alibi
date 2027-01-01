@@ -91,9 +91,9 @@ Failures are evidence too. Keep the failing run, then add the run that fixed it.
 
 ## 8. README
 
-The README is a scorecard. It is built by `npm run readme` from `evidence/scorecard.json`. Never edit `README.md` by hand.
+The README explains what Alibi is and carries the scorecard. It is built by `npm run readme` from `docs/README.template.md` and `evidence/scorecard.json`. Never edit `README.md` by hand: change the template or the scorecard.
 
-It may hold: the score table, the miner table, points lost, and how to check the score. It may not hold: features, architecture, a roadmap, a tech stack, badges, or a story about the project. Those go in `docs/`.
+It follows the pattern of the owner's Antibody README: a title and one-line pitch, links, what Alibi is, the problem, what it does, proof on the network, quick start, how it works, the rules the code keeps, then the score table, the miner table, points lost, development, verification status, hackathon criteria and documentation. Every number in it comes from the scorecard or a proof file.
 
 A row that fails stays in the table and says FAIL. "Points lost" must never be empty.
 
