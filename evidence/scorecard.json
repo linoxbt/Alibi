@@ -10,10 +10,10 @@
     },
     {
       "measure": "Listed entries cleared by mistake, all miners",
-      "result": null,
+      "result": "2 of 320 answers on a live rerun of all 16 approved miners on 1 January (alibi-papers 1, alibi-uptime 1)",
       "target": "0",
       "pass": false,
-      "proof": null
+      "proof": "evidence/quality/live-all-2027-01-01.json"
     },
     {
       "measure": "Same test on other live sanctions miners",
@@ -70,7 +70,7 @@
       "id": 7579,
       "state": "approved",
       "false_clears": "0 of 40 new inputs",
-      "refusals": "0 of 7,940 ordinary companies",
+      "refusals": "0 of 20, live rerun on 1 January",
       "p95_ms": 153,
       "proof": "evidence/registrations/alibi-sanctions-approved.json"
     },
@@ -79,7 +79,8 @@
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 750,
-      "proof": "evidence/registrations/alibi-dns-approved.json"
+      "proof": "evidence/registrations/alibi-dns-approved.json",
+      "refusals": "0 of 20, live rerun on 1 January"
     },
     "alibi-balance": {
       "id": 7801,
@@ -87,49 +88,56 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 563,
       "proof": "evidence/registrations/alibi-balance-approved.json",
-      "note": "speed measured from the build container, not the hosted miner"
+      "note": "speed measured from the build container, not the hosted miner",
+      "refusals": "1 of 20, live rerun on 1 January"
     },
     "alibi-tls": {
       "id": 7802,
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 615,
-      "proof": "evidence/registrations/alibi-tls-approved.json"
+      "proof": "evidence/registrations/alibi-tls-approved.json",
+      "refusals": "1 of 20, live rerun on 1 January"
     },
     "alibi-papers": {
       "id": 7805,
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 4687,
-      "proof": "evidence/registrations/alibi-papers-approved.json"
+      "proof": "evidence/registrations/alibi-papers-approved.json",
+      "refusals": "0 of 20, live rerun on 1 January"
     },
     "alibi-cve": {
       "id": 7806,
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 3836,
-      "proof": "evidence/registrations/alibi-cve-approved.json"
+      "proof": "evidence/registrations/alibi-cve-approved.json",
+      "refusals": "3 of 20, live rerun on 1 January"
     },
     "alibi-indicator": {
       "id": 7803,
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 229,
-      "proof": "evidence/registrations/alibi-indicator-approved.json"
+      "proof": "evidence/registrations/alibi-indicator-approved.json",
+      "refusals": "2 of 20, live rerun on 1 January"
     },
     "alibi-url-live": {
       "id": 7804,
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 1016,
-      "proof": "evidence/registrations/alibi-url-live-approved.json"
+      "proof": "evidence/registrations/alibi-url-live-approved.json",
+      "refusals": "3 of 20, live rerun on 1 January"
     },
     "alibi-registry": {
       "id": 7847,
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2637,
-      "proof": "evidence/registrations/alibi-registry-approved.json"
+      "proof": "evidence/registrations/alibi-registry-approved.json",
+      "refusals": "0 of 20, live rerun on 1 January"
     },
     "alibi-filings": {
       "id": 7849,
@@ -137,7 +145,8 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 1170,
       "proof": "evidence/registrations/alibi-filings-approved.json",
-      "note": "approved on its second file, 2 of 3 graded answers"
+      "note": "approved on its second file, 2 of 3 graded answers",
+      "refusals": "0 of 20, live rerun on 1 January"
     },
     "alibi-tx": {
       "id": 7844,
@@ -145,7 +154,8 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 1396,
       "proof": "evidence/registrations/alibi-tx-approved.json",
-      "note": "4 of 5 graded questions passed after two rejections (0 of 4, then 1 of 4)"
+      "note": "4 of 5 graded questions passed after two rejections (0 of 4, then 1 of 4)",
+      "refusals": "1 of 20, live rerun on 1 January"
     },
     "alibi-blocklists": {
       "id": 7846,
@@ -161,7 +171,8 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 221,
       "proof": "evidence/registrations/alibi-hash-approved.json",
-      "note": "rejected once for answering HTTP 400; approved after the fix, 2 of 2 graded questions passed"
+      "note": "rejected once for answering HTTP 400; approved after the fix, 2 of 2 graded questions passed",
+      "refusals": "0 of 20, live rerun on 1 January"
     },
     "alibi-mail": {
       "id": 7850,
@@ -176,7 +187,8 @@
       "state": "approved",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 837,
-      "proof": "evidence/registrations/alibi-packages-approved.json"
+      "proof": "evidence/registrations/alibi-packages-approved.json",
+      "refusals": "3 of 20, live rerun on 1 January"
     },
     "alibi-uptime": {
       "id": 7848,
@@ -184,7 +196,8 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 679,
       "proof": "evidence/registrations/alibi-uptime-approved.json",
-      "note": "3 of 4 graded questions passed, after its YAML was fixed on 31 December. Fresh run: 19 of 20, no up site called down"
+      "note": "3 of 4 graded questions passed, after its YAML was fixed on 31 December. Fresh run: 19 of 20, no up site called down",
+      "refusals": "2 of 20, live rerun on 1 January"
     },
     "alibi-vat": {
       "id": 7872,
@@ -208,7 +221,8 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2266,
       "proof": "evidence/registrations/alibi-storm-approved.json",
-      "note": "3 of 5 graded questions passed. Official alerts are read for the US only; elsewhere the grade comes from MET Norway's forecast and says so"
+      "note": "3 of 5 graded questions passed. Official alerts are read for the US only; elsewhere the grade comes from MET Norway's forecast and says so",
+      "refusals": "1 of 20, live rerun on 1 January"
     },
     "alibi-transfer": {
       "id": 7888,
@@ -216,7 +230,8 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2448,
       "proof": "evidence/quality/transfer-fresh-5-live.json",
-      "note": "rejected twice (0 of 4 each). Tried a third time on 31 December at the owner's request: each answer now gives status, confirmations, sender and recipient, the fee paid and the base fee burned, the four things the intent describes. Hosted run: 20 of 20, slowest 2.5 s. Update: evidence/registrations/alibi-transfer-update-4.json. Verdict on 1 January, 07:14 UTC: passed 2 of 3 graded questions, needed 2: evidence/registrations/alibi-transfer-verdict-1.json"
+      "note": "rejected twice (0 of 4 each). Tried a third time on 31 December at the owner's request: each answer now gives status, confirmations, sender and recipient, the fee paid and the base fee burned, the four things the intent describes. Hosted run: 20 of 20, slowest 2.5 s. Update: evidence/registrations/alibi-transfer-update-4.json. Verdict on 1 January, 07:14 UTC: passed 2 of 3 graded questions, needed 2: evidence/registrations/alibi-transfer-verdict-1.json",
+      "refusals": "1 of 20, live rerun on 1 January"
     },
     "alibi-ip": {
       "id": 7890,
@@ -236,6 +251,12 @@
     }
   },
   "misses": [
+    "Live rerun on 1 January, 312 of 320 right: each approved miner's last 20-input test was asked again of the hosted service. The inputs were used before, so this checks today's service, not new inputs.",
+    "alibi-papers cleared a question written as a sentence, \"what papers exist on long covid fatigue?\", with 0 papers. It passed the same input on its earlier run. Counted as a false clear.",
+    "alibi-uptime said www.gnu.org was down while 3 of 3 control sites answered. gnu.org gave no HTTP answer within the time limit at that moment. Counted as a wrong answer.",
+    "alibi-cve refused 3 of 20 (cannot_clear) because NVD's limit of 5 requests in 30 seconds ran out during the rerun. No score was given wrongly.",
+    "alibi-url-live refused archive.org and alibi-uptime refused github.com:81 (cannot_clear): a control was missed or the port gave no answer in 4 seconds. No wrong answer was given.",
+    "alibi-storm reported a Winter Weather Advisory for Salt Lake City that the National Weather Service had in force on 1 January. The test input expected no alert, so the test scored it wrong; the answer matches the source.",
     "Before a fix on 27 December, 2 of 20 fresh inputs were cleared by mistake: a Cyrillic name and a wallet address on the US list. \"Ramzan Kadyrov\" was cleared too. All three are now found. Proof: evidence/quality/sanctions-fresh-before-fix.json.",
     "Misses 23 of 35,000 listed names when the word order is fully reversed, mostly Latin American company names such as \"S.A.DE C.V.\".",
     "Misses 121 of 13,432 listed people when one middle name is left out.",

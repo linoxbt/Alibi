@@ -1,0 +1,12 @@
+{
+  "id": "quality/live-all-2027-01-01",
+  "claim": "Each approved miner's last 20-input test, run again against the hosted service on 1 January",
+  "command": "node scripts/live-all.mjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T12:40:02.660Z",
+  "ms": 416802,
+  "commit": "3359afd6aa1b3db2cb0aa5dd1cfd695aa371e3c1",
+  "dirty": false,
+  "raw": "evidence/raw/quality/live-all-2027-01-01.txt",
+  "sha256": "035e1ad6dd0545896013cbd7f997a79fbcc58d20311a306c4fec3be467aa0c6a"
+}

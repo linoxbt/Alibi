@@ -94,6 +94,7 @@ and approves it only if enough answers are right. Every verdict below is saved w
 | First miner, alibi-sanctions (7579), approved on its third try: 4 of 5 graded answers | [verdict](evidence/registrations/alibi-sanctions-approved.json) |
 | 16 of 22 miners approved by 1 January 2027 | [miner table](#the-checks), [registrations](evidence/registrations/) |
 | 0 of 20 new inputs cleared by mistake on each approved miner (40 for sanctions) | [quality runs](evidence/quality/) |
+| The same 320 inputs asked again of the hosted service on 1 January: 312 right, 2 wrong answers, 18 refusals | [live rerun](evidence/raw/quality/live-all-2027-01-01.txt), [points lost](#points-lost) |
 | 4 questions asked through Telegraph MCP on 31 December and 1 January, paid from the account with the balance before and after | [mcp/03](evidence/raw/mcp/03.txt), [mcp/04](evidence/raw/mcp/04.txt) |
 | 16 hackathon entries filed, each signed by the wallet that registered the miner, 16 of 16 accepted | [receipts](evidence/submission/receipts/) |
 
@@ -223,7 +224,7 @@ Each rule is enforced in code and attacked by a named test.
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
 | Miners past the network's entry test | 16 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
-| Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
+| Listed entries cleared by mistake, all miners | 2 of 320 answers on a live rerun of all 16 approved miners on 1 January (alibi-papers 1, alibi-uptime 1) | 0 | FAIL | [proof](evidence/quality/live-all-2027-01-01.json) |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
 | Ordinary companies refused by mistake | 0 of 7,940 | under 0.5% | pass | [proof](evidence/quality/sanctions.json) |
@@ -236,28 +237,28 @@ Each rule is enforced in code and attacked by a named test.
 
 | Miner | Intent | Id | Entry test | False clears | Refusals | p95 ms | Proof |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Alibi CVE Score | `CVE_LOOKUP_CVSS` | 7806 | approved | 0 of 20 new inputs | not measured | 3836 | [proof](evidence/registrations/alibi-cve-approved.json) |
-| Alibi TLS Certificate | `SSL_VERIFICATION_CERT` | 7802 | approved | 0 of 20 new inputs | not measured | 615 | [proof](evidence/registrations/alibi-tls-approved.json) |
-| Alibi Live URL Check | `URL_SCAN_VERDICT` | 7804 | approved | 0 of 20 new inputs | not measured | 1016 | [proof](evidence/registrations/alibi-url-live-approved.json) |
-| Alibi Threat Indicator | `THREAT_INTELLIGENCE_INDICATOR` | 7803 | approved | 0 of 20 new inputs | not measured | 229 | [proof](evidence/registrations/alibi-indicator-approved.json) |
-| Alibi DNS Record | `DNS_RECORD_LOOKUP_GENERAL` | 7807 | approved | 0 of 20 new inputs | not measured | 750 | [proof](evidence/registrations/alibi-dns-approved.json) |
-| Alibi Sanctions Screen | `SANCTIONS_SCREENING_MATCH_GENERAL` | 7579 | approved | 0 of 40 new inputs | 0 of 7,940 ordinary companies | 153 | [proof](evidence/registrations/alibi-sanctions-approved.json) |
-| Alibi Paper Finder | `ACADEMIC_SEARCH_GENERAL` | 7805 | approved | 0 of 20 new inputs | not measured | 4687 | [proof](evidence/registrations/alibi-papers-approved.json) |
-| Alibi Wallet Balance | `WALLET_BALANCE_CHECK_GENERAL` | 7801 | approved | 0 of 20 new inputs | not measured | 563 | [proof](evidence/registrations/alibi-balance-approved.json) |
-| Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | 7849 | approved | 0 of 20 new inputs | not measured | 1170 | [proof](evidence/registrations/alibi-filings-approved.json) |
-| Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 7847 | approved | 0 of 20 new inputs | not measured | 2637 | [proof](evidence/registrations/alibi-registry-approved.json) |
-| Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | approved | 0 of 20 new inputs | not measured | 1396 | [proof](evidence/registrations/alibi-tx-approved.json) |
+| Alibi CVE Score | `CVE_LOOKUP_CVSS` | 7806 | approved | 0 of 20 new inputs | 3 of 20, live rerun on 1 January | 3836 | [proof](evidence/registrations/alibi-cve-approved.json) |
+| Alibi TLS Certificate | `SSL_VERIFICATION_CERT` | 7802 | approved | 0 of 20 new inputs | 1 of 20, live rerun on 1 January | 615 | [proof](evidence/registrations/alibi-tls-approved.json) |
+| Alibi Live URL Check | `URL_SCAN_VERDICT` | 7804 | approved | 0 of 20 new inputs | 3 of 20, live rerun on 1 January | 1016 | [proof](evidence/registrations/alibi-url-live-approved.json) |
+| Alibi Threat Indicator | `THREAT_INTELLIGENCE_INDICATOR` | 7803 | approved | 0 of 20 new inputs | 2 of 20, live rerun on 1 January | 229 | [proof](evidence/registrations/alibi-indicator-approved.json) |
+| Alibi DNS Record | `DNS_RECORD_LOOKUP_GENERAL` | 7807 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 750 | [proof](evidence/registrations/alibi-dns-approved.json) |
+| Alibi Sanctions Screen | `SANCTIONS_SCREENING_MATCH_GENERAL` | 7579 | approved | 0 of 40 new inputs | 0 of 20, live rerun on 1 January | 153 | [proof](evidence/registrations/alibi-sanctions-approved.json) |
+| Alibi Paper Finder | `ACADEMIC_SEARCH_GENERAL` | 7805 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 4687 | [proof](evidence/registrations/alibi-papers-approved.json) |
+| Alibi Wallet Balance | `WALLET_BALANCE_CHECK_GENERAL` | 7801 | approved | 0 of 20 new inputs | 1 of 20, live rerun on 1 January | 563 | [proof](evidence/registrations/alibi-balance-approved.json) |
+| Alibi Filing Monitor | `REGULATORY_FILING_MONITOR_GENERAL` | 7849 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 1170 | [proof](evidence/registrations/alibi-filings-approved.json) |
+| Alibi Company Registry | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | 7847 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 2637 | [proof](evidence/registrations/alibi-registry-approved.json) |
+| Alibi Transaction Lookup | `ONCHAIN_TX_LOOKUP_GENERAL` | 7844 | approved | 0 of 20 new inputs | 1 of 20, live rerun on 1 January | 1396 | [proof](evidence/registrations/alibi-tx-approved.json) |
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | 7895 | registered, not tested yet | 0 of 20 new inputs | not measured | 818 | [proof](evidence/quality/triage-fresh-live-2.json) |
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
-| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | not measured | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
-| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | approved | 0 of 20 new inputs | not measured | 679 | [proof](evidence/registrations/alibi-uptime-approved.json) |
+| Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
+| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | approved | 0 of 20 new inputs | 2 of 20, live rerun on 1 January | 679 | [proof](evidence/registrations/alibi-uptime-approved.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/registrations/alibi-txrisk-rejection-2.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | active and routable, not graded (inconclusive) | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | rejected three times, stopped | 0 of 20 new inputs | not measured | 181 | [proof](evidence/quality/ip-fresh-6-live.json) |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | approved on the third try (2 of 3 graded), activation pending | 0 of 20 new inputs | not measured | 2448 | [proof](evidence/quality/transfer-fresh-5-live.json) |
-| Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
-| Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | approved on the third try (2 of 3 graded), activation pending | 0 of 20 new inputs | 1 of 20, live rerun on 1 January | 2448 | [proof](evidence/quality/transfer-fresh-5-live.json) |
+| Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | 3 of 20, live rerun on 1 January | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
+| Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | 1 of 20, live rerun on 1 January | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
 
 What each one answers and where it reads from:
 
@@ -288,6 +289,12 @@ What each one answers and where it reads from:
 
 ## Points lost
 
+- Live rerun on 1 January, 312 of 320 right: each approved miner's last 20-input test was asked again of the hosted service. The inputs were used before, so this checks today's service, not new inputs.
+- alibi-papers cleared a question written as a sentence, "what papers exist on long covid fatigue?", with 0 papers. It passed the same input on its earlier run. Counted as a false clear.
+- alibi-uptime said www.gnu.org was down while 3 of 3 control sites answered. gnu.org gave no HTTP answer within the time limit at that moment. Counted as a wrong answer.
+- alibi-cve refused 3 of 20 (cannot_clear) because NVD's limit of 5 requests in 30 seconds ran out during the rerun. No score was given wrongly.
+- alibi-url-live refused archive.org and alibi-uptime refused github.com:81 (cannot_clear): a control was missed or the port gave no answer in 4 seconds. No wrong answer was given.
+- alibi-storm reported a Winter Weather Advisory for Salt Lake City that the National Weather Service had in force on 1 January. The test input expected no alert, so the test scored it wrong; the answer matches the source.
 - Before a fix on 27 December, 2 of 20 fresh inputs were cleared by mistake: a Cyrillic name and a wallet address on the US list. "Ramzan Kadyrov" was cleared too. All three are now found. Proof: evidence/quality/sanctions-fresh-before-fix.json.
 - Misses 23 of 35,000 listed names when the word order is fully reversed, mostly Latin American company names such as "S.A.DE C.V.".
 - Misses 121 of 13,432 listed people when one middle name is left out.
