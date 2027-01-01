@@ -1,6 +1,6 @@
 # The console page
 
-The service's root address, `https://alibi-sanctions-production.up.railway.app/`, serves one page for people. It lists the 22 checks and runs any of them in the browser.
+The service's root address, `https://alibi.linoxbt.tech/` (also `https://alibi-sanctions-production.up.railway.app/`, the address registered on the network), serves one page for people. It lists the 22 checks and runs any of them in the browser.
 
 ## What it does
 

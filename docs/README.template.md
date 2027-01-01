@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://alibi-sanctions-production.up.railway.app">Live app</a> ·
+  <a href="https://alibi.linoxbt.tech">Live app</a> ·
   <a href="demo/alibi-demo.mp4">Demo video</a> ·
   <a href="#score">Scorecard</a> ·
   <a href="evidence/">Evidence</a> ·
@@ -102,7 +102,7 @@ and approves it only if enough answers are right. Every verdict below is saved w
 
 ### Try it in the browser
 
-Open <https://alibi-sanctions-production.up.railway.app>. Type a company name into the box at the top, or pick any of
+Open <https://alibi.linoxbt.tech>. Type a company name into the box at the top, or pick any of
 the {{TOTAL}} checks further down, press **Fill an example** and **Run check**. It works on a phone.
 
 ![The Alibi page](docs/img/alibi-page.png)
@@ -110,7 +110,7 @@ the {{TOTAL}} checks further down, press **Fill an example** and **Run check**. 
 ### Ask a check from a terminal
 
 ```bash
-curl -s "https://alibi-sanctions-production.up.railway.app/sanctions?name=Karner%20doo%20Ljubljana"
+curl -s "https://alibi.linoxbt.tech/sanctions?name=Karner%20doo%20Ljubljana"
 ```
 
 ```json
@@ -131,6 +131,8 @@ curl -s "https://alibi-sanctions-production.up.railway.app/sanctions?name=Karner
   }
 }
 ```
+
+The same service also answers at <https://alibi-sanctions-production.up.railway.app>, the address registered on the Telegraph network.
 
 The dots were left out on purpose. It is the same mistake as the Apple case, and the check still finds the name.
 

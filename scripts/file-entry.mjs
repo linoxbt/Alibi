@@ -12,8 +12,8 @@ if (mode === "message") {
 const need = k => { if (!process.env[k]) throw new Error(`Set ${k}`); return process.env[k]; };
 const message = readFileSync(`${a}/${slug}.msg`, "utf8");
 const body = { message, signature: b, contactName: need("CONTACT_NAME"), contactEmail: need("CONTACT_EMAIL"), discordUsername: need("DISCORD_USERNAME"),
-  projectName: m.name, githubUrl: "https://github.com/linoxbt/Alibi", accessUrl: `${BASE}${m.path}`, liveUrl: BASE,
-  demoUrl: "https://github.com/linoxbt/Alibi/blob/main/demo/alibi-demo.mp4", missions: t.missions,
+  projectName: m.name, githubUrl: "https://github.com/linoxbt/Alibi", accessUrl: `${BASE}${m.path}`, liveUrl: "https://alibi.linoxbt.tech",
+  demoUrl: "https://alibi.linoxbt.tech", missions: t.missions,
   howToRun: t.howToRun, evidence: t.evidence, publicSummary: t.publicSummary, details: { pairs: t.pairs, mcp: t.mcp, consumption: t.consumption } };
 const r = await fetch("https://backend.telegraphprotocol.com/hackathon/signed/submissions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 const out = await r.json().catch(() => ({}));
