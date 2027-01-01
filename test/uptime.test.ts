@@ -17,3 +17,6 @@ test("a server that takes the connection and then goes quiet is not called down"
 test("a failure seen once and not again is not called down", async () => {
   let n = 0; const flaky = async (u: URL) => u.hostname === "flaky.example.com" && n++ === 0 ? Promise.reject(Object.assign(new Error("connect ECONNRESET"), { code: "ECONNRESET" })) : net()(u);
   expect((await withAlibi(uptimeCheck(flaky), "https://flaky.example.com/")).status).not.toBe("clear"); });
+test("a host whose IPv6 address has no route and whose IPv4 address is slow is not called down", async () => {
+  const v6 = async (u: URL) => u.hostname === "slow.example.com" ? Promise.reject(Object.assign(new AggregateError([Object.assign(new Error("connect ENETUNREACH 2001:db8::1:443"), { code: "ENETUNREACH", address: "2001:db8::1" }), Object.assign(new Error("connect ETIMEDOUT 192.0.2.1:443"), { code: "ETIMEDOUT", address: "192.0.2.1" })], ""), { code: "ETIMEDOUT" })) : net()(u);
+  expect((await withAlibi(uptimeCheck(v6), "https://slow.example.com/")).status).toBe("cannot_clear"); });

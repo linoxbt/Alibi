@@ -6,7 +6,7 @@ export function probe(u: URL, ms = 4000): Promise<Probe> {
   return new Promise((resolve, reject) => {
     if (isIP(u.hostname) && isPrivate(u.hostname)) return reject(new Error(`${u.hostname} is a private or reserved address`));
     const lib = u.protocol === "https:" ? https : http;
-    const req = lib.request(u, { method: "GET", lookup: safeLookup, timeout: ms, rejectUnauthorized: false, headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi", accept: "*/*" } }, res => {
+    const req = lib.request(u, { method: "GET", lookup: safeLookup, timeout: ms, ...({ autoSelectFamilyAttemptTimeout: 1000 } as object), rejectUnauthorized: false, headers: { "user-agent": process.env.CONTACT_UA ?? "Alibi", accept: "*/*" } }, res => {
       resolve({ http_status: res.statusCode ?? 0, response_ms: Date.now() - t0, url: u.href }); res.destroy(); });
     // Whether the server took the connection: a server that answers the TCP handshake is reachable, whatever happens after.
     let connected = false; req.on("socket", s => s.once("connect", () => { connected = true; }));
@@ -29,7 +29,10 @@ export function uptimeCheck(p = probe): Check<string, Probe> {
       const once = async (): Promise<Probe | "down"> => { try { return await p(u); } catch (e) { const m = `${(e as any).code ?? ""} ${whyFailed(e)}`;
         if (/private or reserved/.test(m)) throw e;
         if ((e as any).connected) throw new Error(`${u.hostname} took the connection but sent no HTTP answer (${(e as any).code ?? whyFailed(e)})`);
-        if (DOWN.test(m)) { downWhy.set(u.href, `${WHY.find(([re]) => re.test(m))?.[1] ?? "it could not be reached"} (${(e as any).code ?? whyFailed(e)})`); return "down"; } throw e; } };
+        // Node tries each address of a host and reports every failure together. Only a host whose every address failed with a down error is down;
+        // an IPv6 address this server has no route to says nothing about the host, and one timeout means slow, not down.
+        const each = (Array.isArray((e as any).errors) && (e as any).errors.length ? (e as any).errors : [e]).filter((i: any) => !(i?.code === "ENETUNREACH" && String(i?.address ?? "").includes(":")));
+        if (each.length && each.every((i: any) => DOWN.test(`${i?.code ?? ""} ${i?.message ?? ""}`))) { const c = `${each[0]?.code ?? ""} ${each[0]?.message ?? ""}`; downWhy.set(u.href, `${WHY.find(([re]) => re.test(c))?.[1] ?? "it could not be reached"} (${each[0]?.code ?? whyFailed(e)})`); return "down"; } throw e; } };
       const a = await once(); if (a !== "down") return [a];
       await new Promise(r => setTimeout(r, 500)); const b = await once(); return b === "down" ? [] : [b]; },
     async plant(target, n, seed) { const r = rng(seed); return UP_SITES.filter(x => urlOf(x)!.hostname !== urlOf(target)?.hostname).sort(() => r() - 0.5).slice(0, n); },
