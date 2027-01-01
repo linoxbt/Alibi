@@ -10,7 +10,7 @@
     "types": "tsc --noEmit",
     "test": "vitest run",
     "yaml": "node scripts/make-yaml.mjs alibi-sanctions alibi-dns alibi-cve alibi-balance alibi-papers alibi-tls alibi-indicator alibi-url-live alibi-tx alibi-triage alibi-hash alibi-blocklists alibi-registry alibi-uptime alibi-filings alibi-mail alibi-packages alibi-vat alibi-txrisk alibi-storm alibi-transfer alibi-ip && node scripts/check-yaml.mjs yaml/*.yaml",
-    "words": "node scripts/check-words.mjs README.md docs miners.json yaml public",
+    "words": "node scripts/check-words.mjs README.md docs miners.json yaml public evidence/submission",
     "evidence": "node scripts/evidence.mjs verify",
     "readme": "node scripts/evidence.mjs readme",
     "start": "tsx src/server.ts",
