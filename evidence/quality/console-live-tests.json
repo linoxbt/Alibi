@@ -1,0 +1,12 @@
+{
+  "id": "quality/console-live-tests",
+  "claim": "Every check page opens on a live answer and lists its recorded live test; 22 of 22 pages answered with a proof block",
+  "command": "node test/run-console.cjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T19:06:38.734Z",
+  "ms": 20423,
+  "commit": "6112577b84a57be49334164a8a0c6f88deab3330",
+  "dirty": true,
+  "raw": "evidence/raw/quality/console-live-tests.txt",
+  "sha256": "bb28ed68cc1be5c2019ed90d48f31b5e98f9ec6d2ab4cc03d7b61e2e6ac43329"
+}

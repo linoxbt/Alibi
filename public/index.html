@@ -179,6 +179,20 @@ pre { background: var(--ink); color: #E9E9F2; padding: 16px 18px; border-radius:
 .call { display: flex; gap: 10px; align-items: stretch; margin-top: 10px; }
 .call pre { flex: 1; margin: 0; white-space: pre-wrap; word-break: break-all; }
 .copied { font-size: .85rem; color: var(--clear); align-self: center; }
+.tests { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.tests h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 600; }
+.tests .meta { margin: 0 0 4px; color: var(--ink-2); max-width: 80ch; }
+.tests .meta a { color: inherit; }
+.tests .score { display: inline-block; margin: 6px 0 16px; padding: 6px 14px; border-radius: var(--pill); background: var(--soft); font-weight: 600; font-size: .92rem; }
+.runs { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.runs li { display: grid; grid-template-columns: 92px 110px 1fr; gap: 4px 14px; padding: 12px 16px; border-top: 1px solid var(--rule); align-items: start; }
+.runs li:first-child { border-top: 0; }
+.runs .res { font-weight: 600; font-size: .84rem; display: flex; align-items: center; gap: 6px; }
+.runs .ok .res { color: var(--clear); } .runs .miss .res { color: var(--found); } .runs .refused .res { color: var(--cannot); }
+.runs .got { font-size: .84rem; color: var(--ink-2); }
+.runs .q { margin: 0; font-family: var(--code); font-size: .8rem; color: var(--ink); overflow-wrap: anywhere; }
+.runs .a { grid-column: 3; margin: 2px 0 0; font-size: .84rem; color: var(--ink-3); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .runs li { grid-template-columns: 1fr 1fr; } .runs .q, .runs .a { grid-column: 1 / -1; } }
 
 footer { border-top: 1px solid var(--rule); padding: 30px 0 40px; font-size: .88rem; color: var(--ink-3); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
@@ -328,6 +342,7 @@ body.locked { overflow: hidden; }
           </div>
         </form>
         <section class="result" id="result" aria-live="polite"></section>
+        <section class="tests" id="tests" aria-label="Live test on record"></section>
       </main>
     </div>
     <nav class="steps" id="steps" aria-label="Other checks"></nav>
@@ -399,6 +414,13 @@ function shortName(m) { return m.name.replace(/^Alibi\s+/, ""); }
 function netState(n) {
   if (!n) return { word: "Not registered", tone: "", long: "Not registered on the network." };
   if (!n.reachable) return { word: "Network not reachable", tone: "", long: `The network could not be reached just now. Last recorded state: ${n.recorded ?? "unknown"}.` };
+  if (n.paused) {
+    const why = `The network has its testing switched off right now (it says: ${n.mode_reason ?? "mode off"}), so this is the verdict recorded when it last tested this check.`;
+    if (n.state === "approved") return { word: "Approved (recorded)", tone: "ok", long: `Approved by the network when it tested this check. ${why}` };
+    if (n.state === "rejected") return { word: "Rejected (recorded)", tone: "bad", long: `Rejected by the network when it tested this check. ${why}` };
+    if (n.state === "inconclusive") return { word: "Live, not graded (recorded)", tone: "warn", long: `Live, but the network did not grade it. ${why}` };
+    return { word: "Not tested yet", tone: "", long: `The network has not tested this check yet, and its testing is switched off right now (it says: ${n.mode_reason ?? "mode off"}). Recorded state: ${n.recorded ?? "unknown"}.` };
+  }
   const at = n.decided_at ? ` on ${n.decided_at.slice(0, 10)}` : "";
   if (n.state === "approved") return { word: "Approved", tone: "ok", long: `Approved by the network${at}: ${n.reason ?? ""}`.replace(/: $/, ".") };
   if (n.state === "queued") return { word: n.position ? `Waiting, place ${n.position}` : "Waiting", tone: "warn", long: `Waiting for the network's test${n.position ? `, place ${n.position} in its queue` : ""}.` };
@@ -449,7 +471,8 @@ function drawCards() {
 function drawTally() {
   let ok = 0, wait = 0;
   for (const m of MINERS) { const s = m.network?.state; if (s === "approved") ok++; else if (s === "queued") wait++; }
-  $("bar-text").textContent = `${ok} of ${MINERS.length} checks approved by the Telegraph network${wait ? `, ${wait} waiting for a test` : ""}.`;
+  const paused = MINERS.some(m => m.network?.paused);
+  $("bar-text").textContent = `${ok} of ${MINERS.length} checks approved by the Telegraph network${wait ? `, ${wait} waiting for a test` : ""}${paused ? " (recorded verdicts: the network's testing is switched off right now)" : ""}.`;
 }
 
 function field(m, p) {
@@ -480,6 +503,7 @@ function show(slug, scroll) {
   $("more").hidden = !opt.length; $("more").open = false;
   $("form").hidden = false; $("wait").textContent = "";
   $("result").replaceChildren(emptyState());
+  drawTests(m);
   document.title = `${shortName(m)}: Alibi`;
   $("crumb-here").textContent = shortName(m);
   for (const a of $("menu").querySelectorAll("a[data-slug]")) a.setAttribute("aria-current", String(a.dataset.slug === m.slug));
@@ -487,6 +511,27 @@ function show(slug, scroll) {
   const by = s => MINERS.find(x => x.slug === s), prev = by(order[(i - 1 + order.length) % order.length]), next = by(order[(i + 1) % order.length]);
   $("steps").replaceChildren(el("a", { href: `#/check/${prev.slug}` }, "Previous: " + shortName(prev)), el("a", { href: `#/check/${next.slug}` }, "Next: " + shortName(next), icon("arrow")));
   if (scroll) window.scrollTo(0, 0);
+  // Open on a live answer, not an empty form: fill the example and run it against the same public route an agent calls.
+  if (EXAMPLES[m.slug]) { fillExample(); $("form").requestSubmit(); $("wait").textContent = "Running an example live as the page opens"; }
+}
+
+// The check's last recorded live test, from evidence/ in the repository. These answers were saved when the test ran.
+function drawTests(m) {
+  const t = m.live_test, box = $("tests");
+  if (!t) { box.replaceChildren(); return; }
+  const when = t.ran_at.slice(0, 16).replace("T", " ");
+  const label = r => r.status === "bad_request" ? "HTTP 400" : (WORDS[r.status] ?? r.status ?? `HTTP ${r.http}`);
+  box.replaceChildren(
+    el("h2", { text: "Live test on record" }),
+    el("p", { class: "meta", text: `${t.claim}. Ran ${when} UTC against the hosted service. Each row is one question, the answer it got back, and whether that answer was right.` }),
+    el("p", { class: "score", text: t.summary || `${t.rows.filter(r => r.ok).length} of ${t.rows.length} right.` }),
+    el("ol", { class: "runs" }, ...t.rows.map(r => { const refused = !r.ok && r.status === "cannot_clear"; return el("li", { class: r.ok ? "ok" : refused ? "refused" : "miss" },
+      el("span", { class: "res" }, icon(r.ok ? "tick" : "cross"), r.ok ? "Right" : refused ? "Refused" : "Missed"),
+      el("span", { class: "got", text: label(r) }),
+      el("p", { class: "q", text: r.asked }),
+      el("p", { class: "a", text: r.answer.length > 260 ? r.answer.slice(0, 257) + "..." : r.answer })); })),
+    t.rows.some(r => !r.ok && r.status === "cannot_clear") ? el("p", { class: "meta", text: "Refused means the check answered cannot clear instead of guessing: a source did not answer in time, or a planted entry was missed, so it would not say no. The run's own score counts a refusal as not right." }) : null,
+    el("p", { class: "meta" }, "Proof: ", el("a", { href: t.proof, target: "_blank", rel: "noopener" }, "the saved output of this run"), ", with its command, time and fingerprint."));
 }
 
 function emptyState() {
@@ -589,11 +634,12 @@ $("form").addEventListener("submit", async e => {
     if (running === ctl) $("wait").textContent = err.name === "AbortError" ? "No answer within 40 seconds. Run it again." : `The request failed: ${err.message}`;
   } finally { clearTimeout(t); if (running === ctl) { running = null; $("run").disabled = false; } }
 });
-$("example").addEventListener("click", () => {
+function fillExample() {
   const ex = EXAMPLES[current?.slug] ?? {};
   for (const n of $("form").querySelectorAll("input, select")) { if (n.name in ex) n.value = ex[n.name]; else if (n.tagName === "INPUT") n.value = ""; }
   if (current?.params.some(p => !p.required && p.name in ex)) $("more").open = true;
-});
+}
+$("example").addEventListener("click", fillExample);
 // The menu: a drawer that lists every check. Each check opens on its own page, apart from the landing page.
 let opener = null;
 function openMenu() {
