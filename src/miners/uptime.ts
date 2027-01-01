@@ -1,4 +1,4 @@
-import http from "node:http"; import https from "node:https"; import { type Check, rng } from "../alibi.js"; import { isPrivate, safeLookup, urlOf } from "./urlscan.js"; import { isIP } from "node:net";
+import http from "node:http"; import https from "node:https"; import { type Check, rng, whyFailed } from "../alibi.js"; import { isPrivate, safeLookup, urlOf } from "./urlscan.js"; import { isIP } from "node:net";
 export type Probe = { http_status: number; response_ms: number; url: string };
 /** One GET, no redirects followed, certificate errors ignored (a server with a bad certificate is still up; /tls checks certificates), closed as soon as the status line and headers arrive. Any HTTP answer means the server is reachable. */
 export function probe(u: URL, ms = 4000): Promise<Probe> {
@@ -26,10 +26,10 @@ export const downWhy = new Map<string, string>();
 export function uptimeCheck(p = probe): Check<string, Probe> {
   return { source: "a direct HTTP request from the miner's server", asOf: async () => new Date().toISOString(),
     async lookup(target) { const u = urlOf(target); if (!u) throw new Error(`${target} is not a public web address`);
-      const once = async (): Promise<Probe | "down"> => { try { return await p(u); } catch (e) { const m = `${(e as any).code ?? ""} ${(e as Error).message}`;
+      const once = async (): Promise<Probe | "down"> => { try { return await p(u); } catch (e) { const m = `${(e as any).code ?? ""} ${whyFailed(e)}`;
         if (/private or reserved/.test(m)) throw e;
-        if ((e as any).connected) throw new Error(`${u.hostname} took the connection but sent no HTTP answer (${(e as any).code ?? (e as Error).message})`);
-        if (DOWN.test(m)) { downWhy.set(u.href, `${WHY.find(([re]) => re.test(m))?.[1] ?? "it could not be reached"} (${(e as any).code ?? (e as Error).message})`); return "down"; } throw e; } };
+        if ((e as any).connected) throw new Error(`${u.hostname} took the connection but sent no HTTP answer (${(e as any).code ?? whyFailed(e)})`);
+        if (DOWN.test(m)) { downWhy.set(u.href, `${WHY.find(([re]) => re.test(m))?.[1] ?? "it could not be reached"} (${(e as any).code ?? whyFailed(e)})`); return "down"; } throw e; } };
       const a = await once(); if (a !== "down") return [a];
       await new Promise(r => setTimeout(r, 500)); const b = await once(); return b === "down" ? [] : [b]; },
     async plant(target, n, seed) { const r = rng(seed); return UP_SITES.filter(x => urlOf(x)!.hostname !== urlOf(target)?.hostname).sort(() => r() - 0.5).slice(0, n); },

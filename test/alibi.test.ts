@@ -13,3 +13,8 @@ test("one missed control is enough to refuse", async () => expect((await withAli
 test("too few controls is a refusal", async () => expect((await withAlibi(fake({ plant: async () => ["bad1"] }), "x")).status).toBe("cannot_clear"));
 test("the same question gets the same controls", async () => { const a = await withAlibi(good, "Quillfern DOO"), b = await withAlibi(good, "Quillfern DOO"); expect(a.alibi.controls).toEqual(b.alibi.controls); });
 test("a control drops dotted initials whole", () => { expect(restyle("STELLAR WAVE L.L.C.", styleOf("Toronto Dominion Bank"))).toBe("Stellar Wave Llc"); expect(restyle("VIDA, S.A. DE C.V.", styleOf("vida sa de cv"))).toBe("sa de cv vida"); });
+
+test("an error with no message is a refusal, not an empty answer", async () => {
+  const silent = { source: "test", asOf: async () => "today", plant: async () => ["a", "b", "c"], dud: async () => "zz",
+    lookup: async (q: string) => { if (q === "target") throw Object.assign(new AggregateError([], ""), { code: "ETIMEDOUT" }); return ["a", "b", "c"].includes(q) ? [q] : []; } };
+  const v = await withAlibi(silent, "target"); expect(v.status).toBe("cannot_clear"); expect(v.why).toMatch(/ETIMEDOUT/); });

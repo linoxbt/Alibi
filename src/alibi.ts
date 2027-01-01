@@ -29,6 +29,12 @@ export function rng(seed: number) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+/** A failure is never mistaken for an empty answer: an error with no message (Node's AggregateError when every address of a host
+ *  fails has none) is named by its code, its inner errors or its type, so it still counts as "could not check". */
+export function whyFailed(e: unknown): string {
+  const x = e as any, inner = Array.isArray(x?.errors) ? x.errors.map((i: any) => i?.message || i?.code).filter(Boolean).join("; ") : "";
+  return String(x?.message || [x?.code, inner].filter(Boolean).join(": ") || x?.name || e || "an error without a message");
+}
 export async function withAlibi<Q, H>(c: Check<Q, H>, q: Q, planted = 3): Promise<Verdict<H>> {
   const t0 = Date.now();
   const asOf = await c.asOf().catch(() => null);
@@ -43,7 +49,7 @@ export async function withAlibi<Q, H>(c: Check<Q, H>, q: Q, planted = 3): Promis
       .map(x => ({ ...x, o: r() })).sort((a, b) => a.o - b.o);
     const out = await Promise.all(batch.map(async x => {
       try { return { k: x.k, hits: await c.lookup(x.v), err: "" }; }
-      catch (e) { return { k: x.k, hits: [] as H[], err: (e as Error).message }; } }));
+      catch (e) { return { k: x.k, hits: [] as H[], err: whyFailed(e) }; } }));
     const mine = out.find(x => x.k === "q")!, hits = mine.hits;
     const caught = out.filter(x => x.k === "plant" && x.hits.length > 0).length;
     const d = out.find(x => x.k === "dud")!, dudOk = !d.err && d.hits.length === 0;
