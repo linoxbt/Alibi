@@ -1,0 +1,12 @@
+{
+  "id": "quality/console-menu-pages",
+  "claim": "Every check opens on its own page from the menu and shows an answer with its proof",
+  "command": "node test/run-console.cjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T16:59:38.356Z",
+  "ms": 27526,
+  "commit": "5f2cc6e80a67b531ef605f509ed0ab80e56a2253",
+  "dirty": true,
+  "raw": "evidence/raw/quality/console-menu-pages.txt",
+  "sha256": "9bc731c8d847ec9cae4acc99e3a85d89d4addc6f46adc096fe0e16ea9457f644"
+}

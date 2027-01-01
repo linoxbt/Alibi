@@ -1,15 +1,18 @@
 // Opens the console page in a browser and runs every check with its example inputs, as a person would:
-// pick the check, press Fill an example, press Run check, then read what the page shows.
+// open the menu, pick the check on its own page, press Fill an example, press Run check, then read what the page shows.
 //   BASE=http://localhost:8787 node test/run-console.cjs
 const { chromium } = require("playwright");
 (async () => {
   const BASE = process.env.BASE ?? "http://localhost:8787", b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
   const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
-  await p.goto(BASE + "/"); await p.waitForSelector(".rail a");
-  const slugs = await p.$$eval(".rail a", as => as.map(a => a.dataset.slug));
+  await p.goto(BASE + "/"); await p.waitForSelector("#menu a[data-slug]", { state: "attached" });
+  await p.click("#burger"); await p.waitForSelector("#drawer.on a[data-slug]");
+  const slugs = await p.$$eval("#menu a[data-slug]", as => as.map(a => a.dataset.slug));
+  await p.click(`#menu a[data-slug="${slugs[0]}"]`); await p.waitForSelector("#app:not([hidden]) #form:not([hidden])");
+  if (!(await p.$eval("#landing", e => e.hidden))) errs.push("the landing page still shows on a check's page");
   let shown = 0, proof = 0;
   for (const s of slugs) {
-    await p.goto(`${BASE}/#${s}`); await p.waitForSelector("#form:not([hidden])");
+    await p.goto(`${BASE}/#/check/${s}`); await p.waitForSelector("#form:not([hidden])");
     await p.click("#example"); const t = Date.now(); await p.click("#run");
     const ok = await p.waitForSelector(".verdict", { timeout: 45000 }).then(() => true, () => false);
     const word = ok ? await p.$eval(".verdict .word", e => e.textContent) : "no answer shown";

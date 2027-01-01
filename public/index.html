@@ -97,19 +97,10 @@ svg.i { width: 1em; height: 1em; vertical-align: -.125em; flex: none; }
 .section-head h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
 .section-head p { margin: 0; max-width: 34em; color: var(--ink-2); }
 .panel { display: grid; grid-template-columns: 270px minmax(0, 1fr); background: var(--bg); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
-nav.rail { border-right: 1px solid var(--rule); padding: 18px 10px 24px; }
-.rail h2 { margin: 18px 12px 6px; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-.rail h2:first-child { margin-top: 4px; }
-.rail ul { list-style: none; margin: 0; padding: 0; }
-.rail a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 10px; text-decoration: none; font-size: .93rem; }
-.rail a:hover { background: var(--soft); }
-.rail a[aria-current="true"] { background: var(--violet-bg); color: var(--violet-2); font-weight: 600; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
 .dot.ok { background: var(--clear); } .dot.warn { background: #E89A1C; } .dot.bad { background: var(--found); }
 .legend { margin: 20px 12px 0; padding: 0; list-style: none; font-size: .78rem; color: var(--ink-3); }
 .legend li { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.picker { display: none; }
-.picker label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
 
 main { padding: 32px 40px 40px; min-width: 0; }
 .head h1 { margin: 0 0 8px; font-size: 1.9rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
@@ -125,8 +116,7 @@ form#form { margin: 24px 0 0; padding: 22px; background: var(--soft); border-rad
 label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 6px; }
 label .opt { font-weight: 400; color: var(--ink-3); }
 .fields input, .fields select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; }
-.fields input:focus, .fields select:focus, .picker select:focus { border-color: var(--violet); outline: 0; box-shadow: 0 0 0 3px var(--violet-bg); }
-.picker select { width: 100%; font: inherit; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); color: var(--ink); }
+.fields input:focus, .fields select:focus { border-color: var(--violet); outline: 0; box-shadow: 0 0 0 3px var(--violet-bg); }
 .hint { margin: 6px 0 0; font-size: .8rem; color: var(--ink-3); }
 details.more { margin-top: 16px; }
 details.more summary { cursor: pointer; font-size: .9rem; color: var(--ink-2); }
@@ -194,6 +184,46 @@ footer { border-top: 1px solid var(--rule); padding: 30px 0 40px; font-size: .88
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
 footer p { margin: 0; max-width: 64ch; }
 
+/* menu button and drawer: every check lives here, apart from the landing page */
+.burger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: var(--pill); border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: .9rem; }
+.burger:hover { border-color: var(--ink-3); }
+.burger .bars { position: relative; width: 16px; height: 12px; }
+.burger .bars i { position: absolute; left: 0; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s, top .2s; }
+.burger .bars i:nth-child(1) { top: 0; } .burger .bars i:nth-child(2) { top: 5px; } .burger .bars i:nth-child(3) { top: 10px; }
+.burger[aria-expanded="true"] .bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] .bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+.scrim { position: fixed; inset: 0; background: rgba(23, 20, 42, .38); z-index: 20; opacity: 0; transition: opacity .2s; }
+.scrim.on { opacity: 1; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: var(--bg); z-index: 21; display: flex; flex-direction: column; box-shadow: -24px 0 60px rgba(23, 20, 42, .18); transform: translateX(100%); transition: transform .24s cubic-bezier(.2, .8, .2, 1); }
+.drawer.on { transform: none; }
+.drawer[hidden], .scrim[hidden] { display: none; }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid var(--rule); }
+.drawer-top p { margin: 0; font-weight: 600; }
+.drawer-top span { color: var(--ink-3); font-weight: 400; font-size: .88rem; margin-left: 6px; }
+.drawer-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+.drawer-body { overflow-y: auto; padding: 8px 10px 20px; flex: 1; }
+.drawer-body .home { display: flex; gap: 8px; padding: 10px 12px 4px; font-size: .9rem; }
+.drawer-body .home a { color: var(--ink-2); text-decoration: none; } .drawer-body .home a:hover { color: var(--violet); }
+.menu h2 { margin: 18px 12px 6px; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-size: .95rem; }
+.menu a:hover { background: var(--soft); }
+.menu a[aria-current="true"] { background: var(--violet-bg); color: var(--violet-2); font-weight: 600; }
+body.locked { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .drawer, .scrim, .burger .bars i { transition: none; } }
+
+/* a check's own page */
+#app .console { border-top: 0; padding-top: 40px; min-height: calc(100vh - 150px); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; font-size: .9rem; color: var(--ink-3); }
+.crumbs a { color: var(--ink-2); text-decoration: none; } .crumbs a:hover { color: var(--violet); }
+.crumbs button { border: 0; background: none; padding: 0; color: var(--violet); font-size: .9rem; }
+.crumbs button:hover { text-decoration: underline; }
+#app .panel { grid-template-columns: minmax(0, 1fr); }
+.steps { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: .92rem; }
+.steps a { color: var(--ink-2); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.steps a:hover { color: var(--violet); }
+
 @media (max-width: 1000px) {
   .links { display: none; }
   .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-top: 64px; padding-bottom: 72px; }
@@ -207,8 +237,8 @@ footer p { margin: 0; max-width: 64ch; }
   .card { min-height: 0; }
   .console { padding: 56px 0 64px; }
   .panel { grid-template-columns: 1fr; border-radius: 16px; }
-  nav.rail { display: none; }
-  .picker { display: block; margin: 0 0 20px; }
+  .burger .burger-label { display: none; }
+  .burger { padding: 0 11px; }
   main { padding: 22px 16px 28px; }
   form#form { padding: 16px; }
   .case { padding: 20px 16px; }
@@ -235,25 +265,26 @@ footer p { margin: 0; max-width: 64ch; }
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Alibi, top of the page">
+    <a class="logo" href="#top" aria-label="Alibi, home">
       <svg class="lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 651.03 250.00" aria-hidden="true"><g transform="translate(0 12.92) scale(0.78) translate(-100 -120)"><path d="M136 268 L224 356 L376 156" stroke="#17142A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="136" cy="268" r="36" fill="#5B2EE6"/><circle cx="224" cy="356" r="36" fill="#5B2EE6"/><circle cx="376" cy="156" r="36" fill="#5B2EE6"/><circle cx="136" cy="156" r="29" fill="none" stroke="#17142A" stroke-width="14"/></g><g transform="translate(287.36 0)"><g fill="#17142A"><path transform="translate(0.00 205.00) scale(0.16667 -0.16667)" d="M280 -13Q198 -13 144.0 27.5Q90 68 63.5 138.5Q37 209 37 301Q37 395 64.0 465.0Q91 535 145.0 574.0Q199 613 280 613Q344 613 384.5 587.5Q425 562 445 522H469V600H606V0H469V78H445Q425 41 385.0 14.0Q345 -13 280 -13ZM317 95Q381 95 419.5 151.0Q458 207 458 300Q458 394 419.5 449.5Q381 505 317 505Q257 505 223.5 453.0Q190 401 190 300Q190 199 223.5 147.0Q257 95 317 95Z"/><path transform="translate(109.83 205.00) scale(0.16667 -0.16667)" d="M125 0Q98 31 86.0 71.0Q74 111 74 179V800H223V195Q223 118 240.0 76.5Q257 35 284 6V0Z"/><path transform="translate(156.83 205.00) scale(0.16667 -0.16667)" d="M77 0V600H226V0Z"/><path transform="translate(203.33 205.00) scale(0.16667 -0.16667)" d="M405 -13Q338 -13 297.5 14.0Q257 41 238 78H214V0H77V800H226V533H250Q271 569 309.0 591.0Q347 613 406 613Q485 613 538.5 574.0Q592 535 619.0 465.0Q646 395 646 301Q646 209 619.5 138.5Q593 68 539.5 27.5Q486 -13 405 -13ZM366 95Q426 95 459.0 147.0Q492 199 492 300Q492 401 459.0 453.0Q426 505 366 505Q302 505 263.5 449.5Q225 394 225 300Q225 207 263.5 151.0Q302 95 366 95Z"/><path transform="translate(313.17 205.00) scale(0.16667 -0.16667)" d="M77 0V600H226V0Z"/></g><circle cx="182.00" cy="80.00" r="15.04" fill="#5B2EE6"/><circle cx="338.33" cy="80.00" r="11.04" fill="none" stroke="#17142A" stroke-width="8"/></g></svg>
     </a>
-    <nav class="links" aria-label="Sections"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#console">Run a check</a><a href="https://github.com/linoxbt/Alibi">Source</a></nav>
+    <nav class="links" aria-label="Sections"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="https://github.com/linoxbt/Alibi">Source</a></nav>
     <div class="right">
       <a class="pill" href="https://github.com/linoxbt/Alibi#score">Scorecard</a>
       <a class="pill" href="https://github.com/linoxbt/Alibi">GitHub <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
-      <a class="pill dark" href="#console">Run a check</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="burger-label">All checks</span></button>
     </div>
   </div>
 </header>
 
+<div id="landing">
 <section class="hero" id="top">
   <div class="wrap">
     <div>
       <p class="eyebrow">Proof before clear</p>
       <h1>Checks that prove they could find it.</h1>
       <p class="lede">22 public checks for AI agents on the Telegraph network. Before a check says clear, it proves in the same run that it could have found something: it must catch 3 planted entries that are known to exist, and leave 1 harmless entry alone.</p>
-      <div class="ctas"><a class="pill dark big" href="#console">Run a check</a><a class="pill big" href="#how">How it works</a></div>
+      <div class="ctas"><button class="pill dark big" type="button" data-menu>Run a check</button><a class="pill big" href="#how">How it works</a></div>
     </div>
     <div class="ask">
       <div class="bubble q" id="ask-q">Is Acme Trading Ltd on a sanctions list?</div>
@@ -278,16 +309,14 @@ footer p { margin: 0; max-width: 64ch; }
   </div>
 </section>
 
+</div>
+
+<div id="app" hidden>
 <section class="console" id="console" aria-label="Run a check">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Run a check</h2>
-      <p>Each check here is the same route an agent calls through Telegraph. The answer comes back with its proof: the 3 planted entries, whether each was caught, and whether the harmless one was left alone.</p>
-    </div>
+    <p class="crumbs"><a href="#top">Home</a><span aria-hidden="true">/</span><button type="button" data-menu>All 22 checks</button><span aria-hidden="true">/</span><span id="crumb-here">Check</span></p>
     <div class="panel">
-      <nav class="rail" id="rail" aria-label="Checks"></nav>
       <main>
-        <div class="picker"><label for="pick">Check</label><select id="pick"></select></div>
         <section class="head" id="head" aria-live="polite"><h1>Loading the checks</h1></section>
         <form id="form" hidden novalidate>
           <div class="fields" id="req"></div>
@@ -301,8 +330,19 @@ footer p { margin: 0; max-width: 64ch; }
         <section class="result" id="result" aria-live="polite"></section>
       </main>
     </div>
+    <nav class="steps" id="steps" aria-label="Other checks"></nav>
   </div>
 </section>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="All checks" hidden>
+  <div class="drawer-top"><p>All checks<span id="drawer-count"></span></p><button class="drawer-close" id="drawer-close" type="button" aria-label="Close the list of checks"><svg class="i" aria-hidden="true"><use href="#i-cross"/></svg></button></div>
+  <div class="drawer-body">
+    <p class="home"><a href="#top">Home</a><span aria-hidden="true">/</span><a href="#how">How a check earns a clear</a></p>
+    <nav class="menu" id="menu" aria-label="Checks"></nav>
+  </div>
+</aside>
 
 <footer>
   <div class="wrap">
@@ -372,22 +412,21 @@ function groups() {
   return [...GROUPS, ["Other", "Other", "Checks not yet placed in a group.", MINERS.map(m => m.slug).filter(s => !placed.has(s))]];
 }
 
-function drawRail() {
-  const rail = $("rail"), pick = $("pick"); rail.textContent = ""; pick.textContent = "";
+function drawMenu() {
+  const menu = $("menu"); menu.textContent = "";
   const bySlug = Object.fromEntries(MINERS.map(m => [m.slug, m]));
   for (const [title, , , slugs] of groups()) {
     const list = slugs.map(s => bySlug[s]).filter(Boolean); if (!list.length) continue;
-    rail.append(el("h2", { text: title }));
-    const ul = el("ul"), og = el("optgroup", { label: title });
+    const ul = el("ul");
     for (const m of list) {
       const s = netState(m.network);
-      ul.append(el("li", {}, el("a", { href: `#${m.slug}`, "data-slug": m.slug, title: s.word }, el("span", { text: shortName(m) }), el("span", { class: `dot ${s.tone}`, role: "img", "aria-label": s.word }))));
-      og.append(el("option", { value: m.slug, text: `${shortName(m)} (${s.word})` }));
+      ul.append(el("li", {}, el("a", { href: `#/check/${m.slug}`, "data-slug": m.slug, title: s.word }, el("span", { text: shortName(m) }), el("span", { class: `dot ${s.tone}`, role: "img", "aria-label": s.word }))));
     }
-    rail.append(ul); pick.append(og);
+    menu.append(el("h2", { text: title }), ul);
   }
-  rail.append(el("ul", { class: "legend", "aria-label": "Network state" },
+  menu.append(el("ul", { class: "legend", "aria-label": "Network state" },
     el("li", {}, el("span", { class: "dot ok" }), "Approved by the network"), el("li", {}, el("span", { class: "dot warn" }), "Waiting, or live and not graded"), el("li", {}, el("span", { class: "dot bad" }), "Rejected")));
+  $("drawer-count").textContent = `${MINERS.length}`;
 }
 
 function drawCards() {
@@ -398,7 +437,7 @@ function drawCards() {
     const ok = list.filter(m => m.network?.state === "approved").length;
     cards.push(el("article", { class: "card" }, el("span", { class: "orb", "aria-hidden": "true" }), el("span", { class: "chip", text: chip }),
       el("h3", { text: title }), el("p", { text: `${blurb} ${list.length} checks, ${ok} approved by the network.` }),
-      el("a", { class: "go", href: `#${list[0].slug}` }, `Open ${shortName(list[0])}`, icon("arrow"))));
+      el("a", { class: "go", href: `#/check/${list[0].slug}` }, `Open ${shortName(list[0])}`, icon("arrow"))));
   }
   cards.push(el("article", { class: "card how", id: "how" }, el("span", { class: "chip grey", text: "The rule" }), el("h3", { text: "How a check earns a clear" }),
     el("ol", {}, el("li", { text: "It picks 3 entries known to exist in the source, and 1 harmless entry that is not there." }),
@@ -426,8 +465,6 @@ function show(slug, scroll) {
   const m = MINERS.find(x => x.slug === slug) ?? MINERS[0]; if (!m) return;
   if (running) running.abort();
   current = m;
-  for (const a of document.querySelectorAll(".rail a")) a.setAttribute("aria-current", String(a.dataset.slug === m.slug));
-  $("pick").value = m.slug;
   const s = netState(m.network);
   $("head").replaceChildren(
     el("h1", { text: shortName(m) }), el("p", { class: "does", text: m.does }),
@@ -444,7 +481,12 @@ function show(slug, scroll) {
   $("form").hidden = false; $("wait").textContent = "";
   $("result").replaceChildren(emptyState());
   document.title = `${shortName(m)}: Alibi`;
-  if (scroll) $("console").scrollIntoView();
+  $("crumb-here").textContent = shortName(m);
+  for (const a of $("menu").querySelectorAll("a[data-slug]")) a.setAttribute("aria-current", String(a.dataset.slug === m.slug));
+  const order = groups().flatMap(g => g[3]).filter(s => MINERS.some(x => x.slug === s)), i = order.indexOf(m.slug);
+  const by = s => MINERS.find(x => x.slug === s), prev = by(order[(i - 1 + order.length) % order.length]), next = by(order[(i + 1) % order.length]);
+  $("steps").replaceChildren(el("a", { href: `#/check/${prev.slug}` }, "Previous: " + shortName(prev)), el("a", { href: `#/check/${next.slug}` }, "Next: " + shortName(next), icon("arrow")));
+  if (scroll) window.scrollTo(0, 0);
 }
 
 function emptyState() {
@@ -552,9 +594,47 @@ $("example").addEventListener("click", () => {
   for (const n of $("form").querySelectorAll("input, select")) { if (n.name in ex) n.value = ex[n.name]; else if (n.tagName === "INPUT") n.value = ""; }
   if (current?.params.some(p => !p.required && p.name in ex)) $("more").open = true;
 });
-$("pick").addEventListener("change", e => { location.hash = e.target.value; });
-const SECTIONS = new Set(["", "top", "checks", "how", "console"]);
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (!SECTIONS.has(h)) show(h, true); });
+// The menu: a drawer that lists every check. Each check opens on its own page, apart from the landing page.
+let opener = null;
+function openMenu() {
+  opener = document.activeElement;
+  $("scrim").hidden = false; $("drawer").hidden = false; document.body.classList.add("locked");
+  requestAnimationFrame(() => { $("scrim").classList.add("on"); $("drawer").classList.add("on"); });
+  $("burger").setAttribute("aria-expanded", "true");
+  ($("menu").querySelector('a[aria-current="true"]') ?? $("drawer-close")).focus();
+}
+function closeMenu(back = true) {
+  if ($("drawer").hidden) return;
+  $("scrim").classList.remove("on"); $("drawer").classList.remove("on"); document.body.classList.remove("locked");
+  $("burger").setAttribute("aria-expanded", "false");
+  setTimeout(() => { if (!$("drawer").classList.contains("on")) { $("scrim").hidden = true; $("drawer").hidden = true; } }, 250);
+  if (back && opener) opener.focus();
+}
+$("burger").addEventListener("click", () => $("drawer").hidden ? openMenu() : closeMenu());
+for (const b of document.querySelectorAll("[data-menu]")) b.addEventListener("click", openMenu);
+$("drawer-close").addEventListener("click", () => closeMenu());
+$("scrim").addEventListener("click", () => closeMenu());
+$("drawer").addEventListener("click", e => { if (e.target.closest("a")) closeMenu(false); });
+document.addEventListener("keydown", e => {
+  if ($("drawer").hidden) return;
+  if (e.key === "Escape") closeMenu();
+  if (e.key === "Tab") { const f = [...$("drawer").querySelectorAll("a, button")], first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+});
+
+// Routes: #/check/<slug> is a check's own page; anything else is the landing page. Old links (#alibi-dns) still work.
+function route() {
+  const h = location.hash.slice(1);
+  let slug = h.startsWith("/check/") ? h.slice(7) : null;
+  if (!slug && MINERS.some(m => m.slug === h)) { history.replaceState(null, "", `#/check/${h}`); slug = h; }
+  const onCheck = Boolean(slug && MINERS.some(m => m.slug === slug));
+  $("landing").hidden = onCheck; $("app").hidden = !onCheck;
+  if (onCheck) { show(slug, true); return; }
+  document.title = "Alibi: checks that prove they could have found it";
+  const target = h && document.getElementById(h);
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
 
 (async () => {
   ask($("ask-in").value);
@@ -566,8 +646,7 @@ window.addEventListener("hashchange", () => { const h = location.hash.slice(1); 
     $("head").replaceChildren(el("h1", { text: "The list of checks did not load" }), el("p", { class: "does", text: `Reload the page. The server answered: ${err.message}.` }));
     return;
   }
-  const h = location.hash.slice(1);
-  drawTally(); drawCards(); drawRail(); show(SECTIONS.has(h) ? "" : h, !SECTIONS.has(h));
+  drawTally(); drawCards(); drawMenu(); route();
 })();
 </script>
 </body>
