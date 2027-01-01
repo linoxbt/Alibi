@@ -18,10 +18,15 @@
 
 <p align="center">
   <a href="https://alibi.linoxbt.tech">Live app</a> ·
-  <a href="demo/alibi-demo.mp4">Demo video</a> ·
+  <a href="https://youtu.be/j5O_9TqUGYw">Demo video</a> ·
   <a href="#score">Scorecard</a> ·
   <a href="evidence/">Evidence</a> ·
   <a href="docs/SPEC.md">Build spec</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/j5O_9TqUGYw"><img src="demo/thumbnail.png" width="640" alt="Demo video on YouTube, 3 minutes 56 seconds: It said clear. It could never find it." /></a><br/>
+  <sub>Demo video, 3:56, on YouTube. The same file is in <a href="demo/alibi-demo.mp4">demo/alibi-demo.mp4</a>.</sub>
 </p>
 
 ---
@@ -400,7 +405,7 @@ docs/                 build spec, page notes, demo notes
 | Miner and intent pairs with quality, availability and serving terms | One answer file per miner in [evidence/submission/](evidence/submission/) |
 | A real request through Telegraph MCP, with its receipt | 4 questions, with the account balance before and after ([mcp/04](evidence/raw/mcp/04.txt)) |
 | Evidence at a fixed commit | Every link in the entries points at one commit |
-| A demo | [demo/alibi-demo.mp4](demo/alibi-demo.mp4), 3 minutes 56 seconds with a narrator, showing screens from the live service ([notes](docs/demo.md)) |
+| A demo | [on YouTube](https://youtu.be/j5O_9TqUGYw) and in [demo/alibi-demo.mp4](demo/alibi-demo.mp4), 3 minutes 56 seconds with a narrator, showing screens from the live service ([notes](docs/demo.md)) |
 | Entries filed by the registering wallet | 16 of 16 accepted ([receipts](evidence/submission/receipts/)) |
 
 ## Check the score yourself

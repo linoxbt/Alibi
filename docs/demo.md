@@ -1,6 +1,6 @@
 # The demo video
 
-`demo/alibi-demo.mp4` runs 3 minutes 56 seconds, at 1920 by 1080 and 30 frames a second, with a narrator, music, sound effects and captions. It was made on 1 January 2027.
+`demo/alibi-demo.mp4` runs 3 minutes 56 seconds, at 1920 by 1080 and 30 frames a second, with a narrator, music, sound effects and captions. It was made on 1 January 2027. It is also on YouTube: https://youtu.be/j5O_9TqUGYw
 
 ## How it was made
 
