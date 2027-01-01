@@ -1,6 +1,6 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 15 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 1 January 2027.
+**Every "clear" needs an alibi.** 15 of 22 checks live on Telegraph. 4 of 9 targets met. Updated 1 January 2027.
 
 ## Score
 
@@ -13,7 +13,7 @@
 | Ordinary companies refused by mistake | 0 of 7,940 | under 0.5% | pass | [proof](evidence/quality/sanctions.json) |
 | Uptime since launch, checked every 5 minutes | not measured | 99.5% | - | - |
 | Slowest miner, 95th percentile | 4.7 s (alibi-papers) | under 5 s | pass | [proof](evidence/quality/papers-fresh-live-2.json) |
-| Distinct questions asked through Telegraph MCP | 3, all on 31 December (second date not yet) | 3 or more, on 2 dates | FAIL | [proof](evidence/mcp/03.json) |
+| Distinct questions asked through Telegraph MCP | 4, on 31 December and 1 January | 3 or more, on 2 dates | pass | [proof](evidence/mcp/04.json) |
 | Hosting cost per day | not measured | under $1 | - | - |
 
 ## Miners
@@ -85,7 +85,7 @@
 - The first hosted run after the transfer fix had a slowest reply of 9.0 seconds, over the 8 second limit. After keeping controls for 10 minutes the slowest was 2.3 seconds. Proof: evidence/quality/transfer-fresh-2-live.json, evidence/quality/transfer-fresh-3-live.json.
 - The first local run of the new ip inputs scored 19 of 20: the test sent no address because its Tor list download failed. The test now stops when a source list is empty; the rerun scored 20 of 20. Proof: evidence/quality/ip-fresh-2-local.json, evidence/quality/ip-fresh-3-local.json.
 - alibi-ip and alibi-transfer each passed 20 of 20 of our own new inputs on the hosted miner, then failed the network's graded test a second time (0 of 4 each). Our tests do not predict the graders. Proof: evidence/registrations/alibi-ip-rejection-2.json, evidence/registrations/alibi-transfer-rejection-2.json.
-- The first Telegraph MCP attempts failed: Node's fetch skipped the session proxy, so the key never reached the backend (401), then the account had no deposit. Both are recorded. After the fix and the deposit, 3 questions were answered on 31 December for $0.04 in total, with payment receipts. A question on a second date is still to come. Proof: evidence/mcp/00-key-refused.json, evidence/mcp/00-no-balance.json, evidence/mcp/01.json, evidence/mcp/02.json, evidence/mcp/03.json.
+- The first Telegraph MCP attempts failed: Node's fetch skipped the session proxy, so the key never reached the backend (401), then the account had no deposit. Both are recorded. After the fix and the deposit, 3 questions were answered on 31 December for $0.04 in total, with payment receipts. A fourth question was answered on 1 January for $0.01. Proof: evidence/mcp/00-key-refused.json, evidence/mcp/00-no-balance.json, evidence/mcp/01.json, evidence/mcp/02.json, evidence/mcp/03.json, evidence/mcp/04.json.
 - A local ip run on 31 December had 17 inputs instead of 20, by mistake in the test; it passed 17 of 17 and was run again with 20. Proof: evidence/quality/ip-fresh-4-local.json, evidence/quality/ip-fresh-5-local.json.
 - alibi-ip was rejected a third time (0 of 4) after the update that answered every point in the intent description. Our 20-input run passed 20 of 20, which shows our tests do not measure what the network grades. Proof: evidence/registrations/alibi-ip-rejection-3.json.
 - alibi-vat was never graded: the network marked it inconclusive after 24 hours with 0 questions asked, cause on the network side. Not counted as past the entry test. Proof: evidence/registrations/alibi-vat-verdict-1.json.

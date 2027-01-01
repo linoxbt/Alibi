@@ -1,0 +1,12 @@
+{
+  "id": "mcp/04",
+  "claim": "Telegraph MCP question on a second date, 1 January",
+  "command": "node scripts/mcp-ask.mjs [[\"telegraph_account\",{}],[\"telegraph_ask\",{\"question\":\"What is the current price of ether in US dollars?\",\"max_budget_usd\":0.26}],[\"telegraph_account\",{}]]",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T09:12:43.307Z",
+  "ms": 16226,
+  "commit": "9f80278543ab3566bd9d59a873c08e97939414ff",
+  "dirty": false,
+  "raw": "evidence/raw/mcp/04.txt",
+  "sha256": "041153eb6f7db735dfa52e766d8c716f8d4e8696912085ae37546d1b6c0ec1f3"
+}
