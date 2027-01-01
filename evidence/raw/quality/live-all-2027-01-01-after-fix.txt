@@ -1,0 +1,419 @@
+
+##### alibi-sanctions (test/fresh-sanctions-2.ts, 2 s)
+ok   HTTP 200 found        matched=true  listed     Qais al-Khazali, Iraq                        US SDN AL-KHAZALI, Qais, with a country | AL-KHAZALI, Qais
+ok   HTTP 200 found        matched=true  listed     Abdiqadir Mumin (Somalia)                    US SDN MUMIN, Abdiqadir, with a country in brackets | MUMIN, Abdiqadir
+ok   HTTP 200 found        matched=true  listed     Is Michel Rukunda sanctioned?                UN list, inside a question | RUKUNDA, Michel
+ok   HTTP 200 found        matched=true  listed     JAMAAH ANSHARUT DAULAH, Indonesia            UN list entity, with a country | JAMAAH ANSHARUT DAULAH
+ok   HTTP 200 found        matched=true  listed     Sergey Nikolayevich Perminov, born 1968      UK list, with a year of birth | PERMINOV, Sergey Nikolayevich
+ok   HTTP 200 found        matched=true  listed     vladimir zalmanovich litvin russia           UK list, lower case, country with no comma | LITVIN, Vladimir Zalmanovich
+ok   HTTP 200 found        matched=true  listed     Anton Vladimirovich Shipulin, Russian Federation EU list, with a country | SHIPULIN, Anton Vladimirovich
+ok   HTTP 200 found        matched=true  listed     Screen Nazir Mohammad Abdul Basir            EU list, with a request word in front | NAZIR MOHAMMAD ABDUL BASIR
+ok   HTTP 200 clear        matched=false not_listed Nestle S.A., Switzerland                     ordinary company with a country | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Samsung Electronics Co., Ltd. (Korea)        ordinary company with a country in brackets | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Is Unilever PLC on a sanctions list?         ordinary company inside a question | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Priya Raman, India                           made-up person with a country | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Tomasz Wierzbicki, born 1981                 made-up person with a year of birth | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Harbourline Freight Ltd, Kenya               made-up company with a country | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Olusegun Adeyemi-Clarke (Nigeria)            made-up person, hyphenated, country in brackets | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        matched=false not_listed Check Lumenvale Analytics GmbH               made-up company with a request word in front | Not found. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 found        matched=true  odd        KU, Sung Sop, DPRK                           US SDN written as on the list, with a country after a second comma | KU, Sung Sop
+ok   HTTP 200 found        matched=true  odd        Alexander Banakh                             UK list Alexander Sergeevich BANAKH, middle name dropped | Alexander Sergeevich BANAKH
+ok   HTTP 200 found        matched=true  odd        Mohammed Yusip Karim Mohammed Yusip Karim    UN list name written twice | MOHAMMED YUSIP KARIM
+ok   HTTP 200 clear        matched=false odd        Mr. Q                                        a title and one letter | Not found. The same check caught 3 of 3 known entries tested the same way.
+
+20 of 20 right. False clears: 0. Slowest reply 265 ms, 95th percentile 133 ms.
+
+
+##### alibi-dns (test/fresh-dns.ts, 3 s)
+ok   HTTP 200 found        has_record=true  MX    yahoo.com                                      mail provider | yahoo.com has 3 MX records: 1 mta5.am0.yahoodns.net., 1 mta6.am0.yahoodns.net., 1 mta7.am0.yahoodns.net..
+ok   HTTP 200 found        has_record=true  TXT   apple.com                                      large company, SPF and verification records | apple.com has 23 TXT records: "_eht2v8yfz1agpq7o4zdkkz3k0k86fyr", "_khcec23xgc5b2lb981hup1csjb4cdnz", "77a4a6de-da14-449c-83c4-85366e0f55f9", ....
+ok   HTTP 200 found        has_record=true  AAAA  facebook.com                                   serves IPv6 | facebook.com has 1 AAAA record: 2a03:2880:f38c:1:face:b00c:0:25de.
+ok   HTTP 200 found        has_record=true  NS    bbc.co.uk                                      second-level country domain | bbc.co.uk has 8 NS records: dns0.bbc.co.uk., dns0.bbc.com., dns1.bbc.co.uk., ....
+ok   HTTP 200 found        has_record=true  A     cloudflare.com                                 plain A record | cloudflare.com has 2 A records: 104.16.133.229, 104.16.132.229.
+ok   HTTP 200 found        has_record=true  SOA   mozilla.org                                    zone apex | mozilla.org has 1 SOA record: ns5-65.akam.net. hostmaster.mozilla.com. 2024020888 180 180 1209600 60.
+ok   HTTP 200 found        has_record=true  SRV   _xmpp-client._tcp.jabber.org                   client SRV record, not the server one used as a control | _xmpp-client._tcp.jabber.org has 1 SRV record: 30 30 5222 scarlet.jabber.org.
+ok   HTTP 200 found        has_record=true  PTR   208.67.222.222                                 an IP address given for PTR | 222.222.67.208.in-addr.arpa has 4 PTR records: resolver1.opendns.com., dns.umbrella.com., dns.opendns.com., ....
+ok   HTTP 200 clear        has_record=false A     quillfern-bakery-alibi-test.com                made-up domain | quillfern-bakery-alibi-test.com has no A record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false MX    nosuchplace-alibi.org                          made-up domain | nosuchplace-alibi.org has no MX record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false CNAME example.com                                    a zone apex cannot carry a CNAME | example.com has no CNAME record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false SRV   _nothing._tcp.example.com                      SRV name that does not exist | _nothing._tcp.example.com has no SRV record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false PTR   192.0.2.1                                      documentation address with no reverse name | 1.2.0.192.in-addr.arpa has no PTR record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false TXT   kestrel-valley-alibi.net                       made-up domain | kestrel-valley-alibi.net has no TXT record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false AAAA  unused-label.iana.org                          a name under a real domain that does not exist | unused-label.iana.org has no AAAA record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        has_record=false NS    harbourline-freight-alibi.co.uk                made-up domain under a country domain | harbourline-freight-alibi.co.uk has no NS record. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 found        has_record=true  A     https://www.wikipedia.org/wiki/Domain_Name_System odd: a full URL | www.wikipedia.org has 1 A record: 198.35.26.224.
+ok   HTTP 200 found        has_record=true  mx    someone@gmail.com                              odd: an email address and a lower-case type | gmail.com has 5 MX records: 20 alt2.gmail-smtp-in.l.google.com., 30 alt3.gmail-smtp-in.l.google.com., 40 alt4.gmail-smtp-in.l.google.com., ....
+ok   HTTP 200 found        has_record=true  A     GITHUB.COM.                                    odd: upper case with a trailing dot | github.com has 1 A record: 4.236.95.112.
+ok   HTTP 400 bad_request  has_record=undefined A     not a domain                                   odd: makes no sense, must answer 400 | not a domain is not a domain name
+
+20 of 20 right. Records missed: 0. Slowest reply 843 ms, 95th percentile 252 ms.
+
+
+##### alibi-balance (test/fresh-balance.ts, 11 s)
+ok   HTTP 200 found        5.99403681984532   ETH    ethereum a well-known personal wallet, ETH | 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 holds 5.994036819845320368 ETH on ethereum at block 26757648.
+ok   HTTP 200 found        1352739.066219     USDT   ethereum an exchange hot wallet, USDT | 0x28C6c06298d514Db089934071355E5743bf21d60 holds 1352739.066219 USDT on ethereum at block 26757648.
+ok   HTTP 200 found        9709678.644706     USDC   ethereum a USDC/WETH trading pool, USDC | 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 holds 9709678.644706 USDC on ethereum at block 26757648.
+ok   HTTP 200 found        780915.6987651715  ETH    ethereum the Arbitrum bridge on Ethereum, ETH | 0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a holds 780915.69876517140422453 ETH on ethereum at block 26757648.
+ok   HTTP 200 found        6.575202304997973  WETH   arbitrum a trading vault on Arbitrum, WETH | 0x489ee077994B6658eAfA855C308275EAd8097C4A holds 6.575202304997972271 WETH on arbitrum at block 538659012.
+ok   HTTP 200 found        9028685.103540884  BNB    bnb      an exchange wallet, BNB | 0xF977814e90dA44bFA03b6295A0616a897441aceC holds 9028685.103540884106647456 BNB on bnb at block 142758034.
+ok   HTTP 200 found        11389194.354075    USDC   polygon  a lending pool's USDC on Polygon, token given by contract | 0xA4D94019934D8333Ef880ABFFbF2FDd611C762BD holds 11389194.354075 USDC on polygon at block 100069265.
+ok   HTTP 200 found        21607327.937697    USDC   base     a lending pool's USDC on Base | 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB holds 21607327.937697 USDC on base at block 78095340.
+ok   HTTP 200 clear        0                  ETH    ethereum a newly made address | 0x6dA6fCc86935e1E09E7A489A7fc030A2F87e88BD holds 0 ETH on ethereum at block 26757649. The same check caught 3 of 3 known entries tested the 
+ok   HTTP 200 clear        0                  USDC   base     a newly made address | 0x9E33001E6e6606C14C0c9d9A084c55ce68E64267 holds 0 USDC on base at block 78095345. The same check caught 3 of 3 known entries tested the sam
+ok   HTTP 200 clear        0                  USD₮0  arbitrum a newly made address | 0x027005D44dd40aebA723B1A1241d3977012621D2 holds 0 USD₮0 on arbitrum at block 538659024. The same check caught 3 of 3 known entries tested t
+ok   HTTP 200 clear        0                  WETH   optimism a newly made address | 0xA3295E5476b492Ec677A43aa7267Ce247d79Ef0b holds 0 WETH on optimism at block 161605331. The same check caught 3 of 3 known entries tested th
+ok   HTTP 200 clear        0                  DAI    polygon  a newly made address | 0x3dd265Edea694557Ea4333521F49B6a42478b124 holds 0 DAI on polygon at block 100069267. The same check caught 3 of 3 known entries tested the 
+ok   HTTP 200 clear        0                  USDT   bnb      a newly made address | 0xD8Cd52a0832F7BFd2eeB94fDBD350bE8965Ee505 holds 0 USDT on bnb at block 142758045. The same check caught 3 of 3 known entries tested the sam
+ok   HTTP 200 clear        0                  WBTC   ethereum a newly made address | 0x357B373C99C2B82579D4A5d9143efcBB7ac23dd3 holds 0 WBTC on ethereum at block 26757649. The same check caught 3 of 3 known entries tested the
+ok   HTTP 200 clear        0                  ETH    arbitrum a newly made address | 0xE75416ae26F73bBbdF8f776a6AafDF4D47099dCF holds 0 ETH on arbitrum at block 538659032. The same check caught 3 of 3 known entries tested the
+ok   HTTP 200 found        5.99403681984532   ETH    eth      odd: an ENS name and a short chain name | 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 holds 5.994036819845320368 ETH on ethereum at block 26757649.
+ok   HTTP 200 found        200000322.5900352  USDT   BSC      odd: lower case address, chain and token | 0xF977814e90dA44bFA03b6295A0616a897441aceC holds 200000322.590035192804451884 USDT on bnb at block 142758050.
+ok   HTTP 200 cannot_clear null               null   solana   odd: a chain this miner does not read, must not say 0 | solana is not covered. This miner reads ethereum, base, arbitrum, optimism, polygon, bnb.
+ok   HTTP 400 bad_request  undefined          undefined ethereum odd: makes no sense, must answer 400 | not-an-address is not a wallet address (0x and 40 hex characters) or a name such as vitalik.eth
+
+20 of 20 right. Wrong zeros: 0. Slowest reply 782 ms, 95th percentile 745 ms.
+
+
+##### alibi-tls (test/fresh-tls.ts, 6 s)
+ok   HTTP 200 valid=true  clear        github.com                       valid                                | The certificate of github.com is valid and trusted for 85 more days, issued by Let's Encrypt, YE2. The same check caught
+ok   HTTP 200 valid=true  clear        www.wikipedia.org                valid                                | The certificate of www.wikipedia.org is valid and trusted for 61 more days, issued by Let's Encrypt, YE1. The same check
+ok   HTTP 200 valid=true  clear        letsencrypt.org                  valid                                | The certificate of letsencrypt.org is valid and trusted for 65 more days, issued by Let's Encrypt, YE1. The same check c
+ok   HTTP 200 valid=true  clear        www.cloudflare.com               valid                                | The certificate of www.cloudflare.com is valid and trusted for 87 more days, issued by Let's Encrypt, YE1. The same chec
+ok   HTTP 200 valid=true  clear        www.gov.uk                       valid                                | The certificate of www.gov.uk is valid and trusted for 157 more days, issued by GlobalSign nv-sa, GlobalSign Atlas R46 O
+ok   HTTP 200 valid=true  clear        www.mozilla.org                  valid                                | The certificate of www.mozilla.org is valid and trusted for 77 more days, issued by Let's Encrypt, YR1. The same check c
+ok   HTTP 200 valid=true  clear        www.python.org                   valid                                | The certificate of www.python.org is valid and trusted for 197 more days, issued by GlobalSign nv-sa, GlobalSign Atlas R
+ok   HTTP 200 valid=true  clear        www.digicert.com                 valid                                | The certificate of www.digicert.com is valid and trusted for 25 more days, issued by DigiCert, Inc., DigiCert G5 TLS RSA
+ok   HTTP 200 valid=false found        assured-id-root-g2-expired.chain-demos.digicert.com expired, DigiCert test site          | The certificate of assured-id-root-g2-expired.chain-demos.digicert.com is not valid: expired. Browsers will warn or refu
+ok   HTTP 200 valid=false found        expired.gsr4.demosite.pki.goog   expired, Google test site            | The certificate of expired.gsr4.demosite.pki.goog is not valid: expired. Browsers will warn or refuse.
+ok   HTTP 200 valid=false found        expired.e46.roots.globalsign.com expired, GlobalSign test site        | The certificate of expired.e46.roots.globalsign.com is not valid: expired. Browsers will warn or refuse.
+ok   HTTP 200 valid=false found        expired.gdig2.catest.godaddy.com expired, GoDaddy test site           | The certificate of expired.gdig2.catest.godaddy.com is not valid: expired. Browsers will warn or refuse.
+ok   HTTP 200 valid=false found        expired-certumtlsrsarootca.certificates.certum.pl expired, Certum test site            | The certificate of expired-certumtlsrsarootca.certificates.certum.pl is not valid: expired. Browsers will warn or refuse
+ok   HTTP 200 valid=false found        certdemo-ov-expired.tls.d-trust.net expired, D-Trust test site           | The certificate of certdemo-ov-expired.tls.d-trust.net is not valid: expired. Browsers will warn or refuse.
+ok   HTTP 200 valid=false found        ev-root-expired.chain-demos.digicert.com expired, DigiCert EV test site       | The certificate of ev-root-expired.chain-demos.digicert.com is not valid: expired. Browsers will warn or refuse.
+ok   HTTP 200 valid=false found        expired.business.ca22.ssl.buypass.no:443 expired, Buypass, with a port        | The certificate of expired.business.ca22.ssl.buypass.no is not valid: expired. Browsers will warn or refuse.
+ok   HTTP 200 valid=true  clear        https://GitHub.com/login         odd: a full link in capitals         | The certificate of github.com is valid and trusted for 85 more days, issued by Let's Encrypt, YE2. The same check caught
+ok   HTTP 200 valid=true  clear        github.com.                      odd: a trailing dot                  | The certificate of github.com is valid and trusted for 85 more days, issued by Let's Encrypt, YE2. The same check caught
+ok   HTTP 200 valid=null  cannot_clear no-such-host.alibi-test.invalid  odd: does not exist, must not say false | The source could not answer: no-such-host.alibi-test.invalid: ENOTFOUND.
+ok   HTTP 400 valid=undefined bad_request  not a host                       odd: makes no sense, must answer 400 | not a host is not a host name such as github.com
+
+20 of 20 right. Broken certificates called valid: 0. Slowest reply 586 ms, 95th percentile 564 ms.
+
+
+##### alibi-papers (test/fresh-papers.ts, 48 s)
+ok   HTTP 200 found        n=19   topic                      CRISPR gene editing in rice                        | CRISPR Technology in Rice Gene Editing
+ok   HTTP 200 found        n=20   topic                      microplastics in drinking water                    | Microplastics in drinking-water
+ok   HTTP 200 found        n=20   a real title               Attention Is All You Need                          | Attention Is All You Need
+ok   HTTP 200 found        n=19   a real title               Deep Residual Learning for Image Recognition       | Deep Residual Learning for Image Recognition
+ok   HTTP 200 found        n=16   topic                      transformer models for protein structure predictio | Protein Structure Prediction with Lattice Models
+ok   HTTP 200 found        n=6    topic                      malaria vaccine efficacy in children               | GSK's malaria vaccine shows 45% efficacy in children
+ok   HTTP 200 found        n=19   a real title from 1953     Molecular structure of nucleic acids: a structure  | Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid
+ok   HTTP 200 found        n=16   topic                      urban heat islands and tree canopy cover           | TREE CANOPY COVER VARIATION EFFECTS ON URBAN HEAT ISLAND IN ENUGU CITY, NIGERIA
+ok   HTTP 200 clear        n=0    a made-up title            Ultrasonic resonance of migrating penguin colonies | No paper matches "Ultrasonic resonance of migrating penguin colonies in Saharan salt lakes
+ok   HTTP 200 clear        n=0    a made-up title            Graphene-reinforced violin bows improve sonata tem | No paper matches "Graphene-reinforced violin bows improve sonata tempo stability". Not fou
+ok   HTTP 200 clear        n=0    a made-up title            Lunar tidal forcing of espresso crema thickness in | No paper matches "Lunar tidal forcing of espresso crema thickness in Milan cafes". Not fou
+ok   HTTP 200 clear        n=0    a made-up title            Quantum annealing of sourdough starter fermentatio | No paper matches "Quantum annealing of sourdough starter fermentation kinetics". Not found
+ok   HTTP 200 clear        n=0    a made-up citation         Smith J. (2021) "Bioluminescent ferns as streetlig | No paper matches "Bioluminescent ferns as streetlight replacements in Oslo suburbs". Not f
+ok   HTTP 200 clear        n=0    a made-up title            Blockchain ledgers for tracking hedgehog hibernati | No paper matches "Blockchain ledgers for tracking hedgehog hibernation in Danish gardens".
+ok   HTTP 200 clear        n=0    a made-up title            Magnetic levitation of tortoise shells during equa | No paper matches "Magnetic levitation of tortoise shells during equatorial monsoons". Not 
+ok   HTTP 200 clear        n=0    a made-up title            Origami folding patterns predict glacier calving i | No paper matches "Origami folding patterns predict glacier calving in Patagonian fjords". 
+ok   HTTP 200 found        n=20   odd: a question, not a title what papers exist on long covid fatigue?           | Diagnosis of Long COVID Fatigue
+ok   HTTP 200 found        n=20   odd: hyphens and digits    SARS-CoV-2 spike protein                           | Spike of SARS-CoV-2 spike protein(1 up)
+ok   HTTP 200 found        n=1    odd: an accent             Lévy flights in animal foraging                    | Levy flights are not evolved behavior
+ok   HTTP 400 bad_request  n=undefined odd: no words, must answer 400 ?? !!                                              | ?? !! has no words to search for
+
+20 of 20 right. Real topics answered as having no papers: 0. Slowest reply 4859 ms, 95th percentile 3231 ms.
+
+
+##### alibi-cve (test/fresh-cve.ts, 164 s)
+ok   HTTP 200 found        score=10    CVE-2021-44228               Log4Shell | CVE-2021-44228 has a CVSS 3.1 base score of 10.0 out of 10, scored by NVD.
+ok   HTTP 200 found        score=7.5   CVE-2014-0160                Heartbleed, from 2014 but rescored with v3 | CVE-2014-0160 has a CVSS 3.1 base score of 7.5 out of 10, scored by CISA-ADP, read from CVE.org because NVD could not answer.
+ok   HTTP 200 found        score=9.8   CVE-2017-5638                Apache Struts | CVE-2017-5638 has a CVSS 3.1 base score of 9.8 out of 10, scored by CISA-ADP, read from CVE.org because NVD could not answer.
+ok   HTTP 200 found        score=9.8   CVE-2019-0708                BlueKeep | CVE-2019-0708 has a CVSS 3.1 base score of 9.8 out of 10, scored by CISA-ADP, read from CVE.org because NVD could not answer.
+ok   HTTP 200 found        score=8.8   CVE-2023-4863                libwebp | CVE-2023-4863 has a CVSS 3.1 base score of 8.8 out of 10, scored by NVD.
+ok   HTTP 200 found        score=10    CVE-2024-3094                xz backdoor | CVE-2024-3094 has a CVSS 3.1 base score of 10.0 out of 10, scored by redhat, read from CVE.org because NVD could not answer.
+ok   HTTP 200 found        score=9.8   CVE-2022-22965               Spring4Shell | CVE-2022-22965 has a CVSS 3.1 base score of 9.8 out of 10, scored by CISA-ADP, read from CVE.org because NVD could not answer.
+ok   HTTP 200 found        score=5.5   CVE-2020-1472                Zerologon | CVE-2020-1472 has a CVSS 3.1 base score of 5.5 out of 10, scored by microsoft, read from CVE.org because NVD could not answer.
+ok   HTTP 200 clear        score=null  CVE-2015-99999               number never assigned | No published record of CVE-2015-99999 was found. It may not be published yet, or the number may be wrong.
+ok   HTTP 200 clear        score=null  CVE-2024-999999              number never assigned | No published record of CVE-2024-999999 was found. It may not be published yet, or the number may be wrong.
+MISS HTTP 200 cannot_clear score=null  CVE-2031-0001                a future year | The check missed 3 of 3 entries that are known to exist, so its no means nothing right now.
+ok   HTTP 200 clear        score=null  CVE-2019-88888               number never assigned | No published record of CVE-2019-88888 was found. It may not be published yet, or the number may be wrong.
+ok   HTTP 200 clear        score=null  CVE-1999-0001                1999, before CVSS v3 existed | CVE-1999-0001 exists but has no CVSS v3 score yet (status: Modified).
+ok   HTTP 200 clear        score=null  CVE-2002-0001                2002, before CVSS v3 existed | CVE-2002-0001 exists but has no CVSS v3 score yet (status: Modified).
+ok   HTTP 200 clear        score=null  CVE-2023-77777               number never assigned | No published record of CVE-2023-77777 was found. It may not be published yet, or the number may be wrong.
+MISS HTTP 200 cannot_clear score=null  CVE-2025-66666               number never assigned | The check missed 2 of 3 entries that are known to exist, so its no means nothing right now.
+ok   HTTP 200 found        score=8.1   cve-2018-11776               odd: lower case | CVE-2018-11776 has a CVSS 3.1 base score of 8.1 out of 10, scored by NVD.
+ok   HTTP 200 found        score=7     CVE 2016 5195                odd: spaces instead of dashes (Dirty COW) | CVE-2016-5195 has a CVSS 3.1 base score of 7.0 out of 10, scored by CISA-ADP, read from CVE.org because NVD could not answer.
+ok   HTTP 200 found        score=9     Log4Shell, CVE-2021-45046    odd: a name before the identifier | CVE-2021-45046 has a CVSS 3.1 base score of 9.0 out of 10, scored by NVD.
+ok   HTTP 400 bad_request  score=undefined not-a-cve                    odd: makes no sense, must answer 400 | not-a-cve is not a CVE identifier such as CVE-2021-44228
+
+18 of 20 right. Scored CVEs answered as unscored: 0. Slowest reply 3929 ms, 95th percentile 3882 ms.
+
+
+##### alibi-indicator (test/fresh-indicator.ts, 5 s)
+ok   HTTP 200 malicious=true  found        185.220.101.108                            listed address, drawn from IPsum             | 185.220.101.108 is flagged: IPsum, on 3 public blocklists; Tor exit list, a Tor exit node.
+ok   HTTP 200 malicious=true  found        205.210.31.141                             listed address, drawn from IPsum             | 205.210.31.141 is flagged: IPsum, on 5 public blocklists.
+ok   HTTP 200 malicious=true  found        192.42.116.15                              listed address, drawn from IPsum             | 192.42.116.15 is flagged: IPsum, on 4 public blocklists; Tor exit list, a Tor exit node.
+ok   HTTP 200 malicious=true  found        hddfxvefdga.top                            listed domain, drawn from Phishing.Database  | hddfxvefdga.top is flagged: Phishing.Database, an active phishing domain; Cloudflare security DNS, b
+ok   HTTP 200 malicious=true  found        bt-101268.weeblysite.com                   listed domain, drawn from Phishing.Database  | bt-101268.weeblysite.com is flagged: Phishing.Database, an active phishing domain; Cloudflare securi
+ok   HTTP 200 malicious=true  found        55100-55100.xyz                            listed domain, drawn from Phishing.Database  | 55100-55100.xyz is flagged: Phishing.Database, an active phishing domain; Cloudflare security DNS, b
+ok   HTTP 200 malicious=true  found        CVE-2023-34362                             on the CISA exploited list                   | CVE-2023-34362 is flagged: CISA KEV, known to be exploited in the wild.
+ok   HTTP 200 malicious=true  found        CVE-2021-26855                             on the CISA exploited list                   | CVE-2021-26855 is flagged: CISA KEV, known to be exploited in the wild.
+ok   HTTP 200 malicious=false clear        4.2.2.2                                    public resolver address                      | 4.2.2.2 is on none of the lists checked. Not found. The same check caught 3 of 3 known entries teste
+ok   HTTP 200 malicious=false clear        149.112.112.112                            public resolver address                      | 149.112.112.112 is on none of the lists checked. Not found. The same check caught 3 of 3 known entri
+ok   HTTP 200 malicious=false clear        76.76.2.0                                  public resolver address                      | 76.76.2.0 is on none of the lists checked. Not found. The same check caught 3 of 3 known entries tes
+ok   HTTP 200 malicious=false clear        github.com                                 well-known domain                            | github.com is on none of the lists checked. Not found. The same check caught 3 of 3 known entries te
+ok   HTTP 200 malicious=false clear        cloudflare.com                             well-known domain                            | cloudflare.com is on none of the lists checked. Not found. The same check caught 3 of 3 known entrie
+ok   HTTP 200 malicious=false clear        apple.com                                  well-known domain                            | apple.com is on none of the lists checked. Not found. The same check caught 3 of 3 known entries tes
+ok   HTTP 200 malicious=false clear        CVE-2023-38000                             not on the CISA list                         | CVE-2023-38000 is on none of the lists checked. Not found. The same check caught 3 of 3 known entrie
+ok   HTTP 200 malicious=false clear        CVE-2019-10000                             not on the CISA list                         | CVE-2019-10000 is on none of the lists checked. Not found. The same check caught 3 of 3 known entrie
+ok   HTTP 200 malicious=true  found        https://hddfxvefdga.top/login?next=1       odd: a listed domain as a full link          | hddfxvefdga.top is flagged: Phishing.Database, an active phishing domain; Cloudflare security DNS, b
+ok   HTTP 200 malicious=null  cannot_clear d41d8cd98f00b204e9800998ecf8427e           odd: a file hash, not covered, must not say false | File hashes are not checked by this miner yet, so d41d8cd98f00b204e9800998ecf8427e is neither cleare
+ok   HTTP 200 malicious=null  cannot_clear Lazarus Group                              odd: an actor name, not covered              | Threat actor names are not checked by this miner, so "Lazarus Group" is neither cleared nor flagged.
+ok   HTTP 400 malicious=undefined bad_request  %%%                                        odd: makes no sense, must answer 400         | %%% is not an IP address, domain, file hash, CVE or actor name
+
+20 of 20 right. Listed indicators called clean: 0. Slowest reply 420 ms, 95th percentile 306 ms.
+
+
+##### alibi-url-live (test/fresh-urlscan.ts, 10 s)
+ok   HTTP 200 safe=true  clear        https://github.com/                          a well-known page                                | No warning for https://github.com/: not on the phishing list, not blocked by Cloudflare's security resolver, a
+ok   HTTP 200 safe=true  clear        https://www.gov.uk/                          a well-known page                                | No warning for https://www.gov.uk/: not on the phishing list, not blocked by Cloudflare's security resolver, a
+ok   HTTP 200 safe=true  clear        https://www.bbc.com/news                     a well-known page                                | No warning for https://www.bbc.com/news: not on the phishing list, not blocked by Cloudflare's security resolv
+ok   HTTP 200 safe=true  clear        https://developer.mozilla.org/en-US/         a well-known page                                | No warning for https://developer.mozilla.org/en-US/: not on the phishing list, not blocked by Cloudflare's sec
+ok   HTTP 200 safe=true  clear        https://www.rust-lang.org/                   a well-known page                                | No warning for https://www.rust-lang.org/: not on the phishing list, not blocked by Cloudflare's security reso
+ok   HTTP 200 safe=true  clear        https://archive.org/                         a well-known page                                | No warning for https://archive.org/: not on the phishing list, not blocked by Cloudflare's security resolver, 
+ok   HTTP 200 safe=true  clear        https://www.nasa.gov/                        a well-known page                                | No warning for https://www.nasa.gov/: not on the phishing list, not blocked by Cloudflare's security resolver,
+ok   HTTP 200 safe=true  clear        https://www.who.int/                         a well-known page                                | No warning for https://www.who.int/: not on the phishing list, not blocked by Cloudflare's security resolver, 
+ok   HTTP 200 safe=false found        http://auth-ttrezorsuite.webflow.io/         a listed phishing domain, drawn now              | Not safe: auth-ttrezorsuite.webflow.io is an active phishing domain.
+ok   HTTP 200 safe=false found        http://javadpk42.github.io/                  a listed phishing domain, drawn now              | Not safe: javadpk42.github.io is an active phishing domain; javadpk42.github.io is blocked as malware or phish
+ok   HTTP 200 safe=false found        http://dev-accoyota.pantheonsite.io/         a listed phishing domain, drawn now              | Not safe: dev-accoyota.pantheonsite.io is an active phishing domain; dev-accoyota.pantheonsite.io is blocked a
+ok   HTTP 200 safe=false found        http://content-gny3waws42.contextura.co/     a listed phishing domain, drawn now              | Not safe: content-gny3waws42.contextura.co is an active phishing domain; content-gny3waws42.contextura.co is b
+ok   HTTP 200 safe=false found        http://angelssr69.github.io/                 a listed phishing domain, drawn now              | Not safe: angelssr69.github.io is an active phishing domain; angelssr69.github.io is blocked as malware or phi
+ok   HTTP 200 safe=false found        https://malware.testcategory.com/download    Cloudflare's malware test name, another path     | Not safe: malware.testcategory.com is blocked as malware or phishing.
+ok   HTTP 200 safe=false found        https://phishing.testcategory.com/login      Cloudflare's phishing test name, another path    | Not safe: phishing.testcategory.com is blocked as malware or phishing.
+ok   HTTP 200 safe=false found        http://malware.wicar.org/data/eicar.com      the EICAR file over plain http                   | Not safe: malware.wicar.org is blocked as malware or phishing.
+ok   HTTP 200 safe=true  clear        GitHub.com/features                          odd: no scheme, capitals                         | No warning for https://github.com/features: not on the phishing list, not blocked by Cloudflare's security res
+ok   HTTP 200 safe=null  cannot_clear http://127.0.0.1.nip.io/                     odd: a public name pointing to 127.0.0.1, must not be fetched | The source could not answer: 127.0.0.1.nip.io points to a private or reserved address.
+ok   HTTP 200 safe=null  cannot_clear https://no-such-host.alibi-test.invalid/     odd: does not exist, must not say safe           | The source could not answer: getaddrinfo ENOTFOUND no-such-host.alibi-test.invalid.
+ok   HTTP 400 safe=undefined bad_request  javascript:alert(1)                          odd: not a web address, must answer 400          | javascript:alert(1) is not a public http or https address
+
+20 of 20 right. Unsafe or unchecked addresses called safe: 0. Slowest reply 1494 ms, 95th percentile 1058 ms.
+
+
+##### alibi-registry (test/fresh-registry.ts, 39 s)
+ok   HTTP 200 found        active=true  Telenor ASA                Norway         Norwegian telecom, Brreg | TELENOR ASA (982463718) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being 
+ok   HTTP 200 found        active=true  DNB Bank ASA               Norway         Norwegian bank, Brreg | DNB BANK ASA (984851006) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being
+ok   HTTP 200 found        active=true  Bayer AG                   Germany        short legal form, GLEIF has the long one | Bayer Aktiengesellschaft (549300J4U55H3WP1XT59) is active in GLEIF (Global Legal Entity Identifier Foundation)
+ok   HTTP 200 found        active=true  BP p.l.c.                  United Kingdom dots in the legal form | BP P.L.C. (213800LH1BZH3DI6G760) is active in GLEIF (Global Legal Entity Identifier Foundation): entity active
+ok   HTTP 200 found        active=true  Unilever PLC               UK             UK as a short name | UNILEVER PLC (549300MKFYEKVRWML317) is active in GLEIF (Global Legal Entity Identifier Foundation): entity act
+ok   HTTP 200 found        active=true  Microsoft Corporation      Washington     a US state | MICROSOFT CORPORATION (INR2EJN1ERAN0W5ZP974) is active in GLEIF (Global Legal Entity Identifier Foundation): e
+ok   HTTP 200 found        active=true  Nestlé S.A.                Switzerland    an accent | NESTLÉ S.A. (KY37LUS27QQX7BB93L28) is active in GLEIF (Global Legal Entity Identifier Foundation): entity acti
+ok   HTTP 200 found        active=true  Sony Group Corporation     Japan          English name of a company registered in Japanese | ソニーグループ株式会社 (529900R5WX9N2OI2N910) is active in GLEIF (Global Legal Entity Identifier Foundation): entity acti
+ok   HTTP 200 clear        active=false Pellmoor Freight AS 2210   Norway         a made-up name | No entity named "Pellmoor Freight AS 2210" is in Norway's register of all entities, so it is not registered in
+ok   HTTP 200 clear        active=null  Varnholt Optics AG 310     Germany        a made-up name | No company named "Varnholt Optics AG 310" in Germany holds an LEI. GLEIF lists only companies with an LEI, so 
+ok   HTTP 200 clear        active=null  Ostrevane Audio Ltd 77     United Kingdom a made-up name | No company named "Ostrevane Audio Ltd 77" in United Kingdom holds an LEI. GLEIF lists only companies with an L
+ok   HTTP 200 clear        active=null  Tessaline Ceramics SAS 9   France         a made-up name | No company named "Tessaline Ceramics SAS 9" in France holds an LEI. GLEIF lists only companies with an LEI, so
+ok   HTTP 200 clear        active=null  Brackenwyn Textiles Inc 64 Delaware       a made-up name | No company named "Brackenwyn Textiles Inc 64" in Delaware, United States holds an LEI. GLEIF lists only compan
+ok   HTTP 200 clear        active=null  Quillfern Lumber BV 15     Netherlands    a made-up name | No company named "Quillfern Lumber BV 15" in Netherlands holds an LEI. GLEIF lists only companies with an LEI,
+ok   HTTP 200 clear        active=null  Varnholt Ceramics AB 8     Sweden         a made-up name | No company named "Varnholt Ceramics AB 8" in Sweden holds an LEI. GLEIF lists only companies with an LEI, so i
+ok   HTTP 200 clear        active=null  Pellmoor Optics SpA 4      Italy          a made-up name | No company named "Pellmoor Optics SpA 4" in Italy holds an LEI. GLEIF lists only companies with an LEI, so it 
+ok   HTTP 200 found        active=true  923 609 016                NO             odd: a Norwegian org number with spaces | EQUINOR ASA (923609016) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being 
+ok   HTTP 200 found        active=true  HWUPKR0MPOU8FGXBT394       US             odd: an LEI instead of a name | Apple Inc. (HWUPKR0MPOU8FGXBT394) is active in GLEIF (Global Legal Entity Identifier Foundation): entity activ
+ok   HTTP 200 found        active=true  telenor asa                norway         odd: lower case with spaces | TELENOR ASA (982463718) is active in Brønnøysund Register Centre (Enhetsregisteret): registered and not being 
+ok   HTTP 400 bad_request  active=undefined Apple Inc.                 Atlantis       odd: a place that does not exist, must answer 400 | Atlantis is not a country or US state this miner knows, such as Norway, Germany or Delaware
+
+20 of 20 right. Active companies called not active: 0. Slowest reply 2549 ms, 95th percentile 2477 ms.
+
+
+##### alibi-filings (test/fresh-filings.ts, 22 s)
+ok   HTTP 200 found        count=20    Pfizer                           last 12 months           named in the Federal Register | 20 Federal Register document(s) mention "Pfizer" between 2026-01-01 and 2027-01-01; the newest is "G
+ok   HTTP 200 found        count=236   Airbus                           2026                     named in the Federal Register | 236 Federal Register document(s) mention "Airbus" between 2026-01-01 and 2026-12-31; the newest is "
+ok   HTTP 200 found        count=177   Duke Energy                      last 12 months           named in the Federal Register | 177 Federal Register document(s) mention "Duke Energy" between 2026-01-01 and 2027-01-01; the newest
+ok   HTTP 200 found        count=22    Pacific Gas and Electric         2026-Q2                  named in the Federal Register | 22 Federal Register document(s) mention "Pacific Gas and Electric" between 2026-04-01 and 2026-06-30
+ok   HTTP 200 found        count=30    Amtrak                           2026                     named in the Federal Register | 30 Federal Register document(s) mention "Amtrak" between 2026-01-01 and 2026-12-31; the newest is "P
+ok   HTTP 200 found        count=113   Medicare                         last 3 months            named in the Federal Register | 113 Federal Register document(s) mention "Medicare" between 2026-10-01 and 2027-01-01; the newest is
+ok   HTTP 200 found        count=13    Exxon Mobil                      last 12 months           named in the Federal Register | 13 Federal Register document(s) mention "Exxon Mobil" between 2026-01-01 and 2027-01-01; the newest 
+ok   HTTP 200 found        count=91    Nasdaq                           2026-11                  named in the Federal Register | 91 Federal Register document(s) mention "Nasdaq" between 2026-11-01 and 2026-11-30; the newest is "S
+ok   HTTP 200 clear        count=0     Quillfern Lumber Group 77        last 12 months           a made-up name | No Federal Register document mentions "Quillfern Lumber Group 77" between 2026-01-01 and 2027-01-01.
+ok   HTTP 200 clear        count=0     Pellmoor Optics 2210             2026                     a made-up name | No Federal Register document mentions "Pellmoor Optics 2210" between 2026-01-01 and 2026-12-31. The 
+ok   HTTP 200 clear        count=0     Varnholt Textiles Holdings 9     2025                     a made-up name | No Federal Register document mentions "Varnholt Textiles Holdings 9" between 2025-01-01 and 2025-12-
+ok   HTTP 200 clear        count=0     Ostrevane Ceramics 31            2026-Q1                  a made-up name | No Federal Register document mentions "Ostrevane Ceramics 31" between 2026-01-01 and 2026-03-31. The
+ok   HTTP 200 clear        count=0     Brackenwyn Freight 640           last 6 months            a made-up name | No Federal Register document mentions "Brackenwyn Freight 640" between 2026-07-01 and 2027-01-01. Th
+ok   HTTP 200 clear        count=0     Tessaline Audio 18               2024                     a made-up name | No Federal Register document mentions "Tessaline Audio 18" between 2024-01-01 and 2024-12-31. The sa
+ok   HTTP 200 clear        count=0     Morrowgate Lumber 5              2026-07                  a made-up name | No Federal Register document mentions "Morrowgate Lumber 5" between 2026-07-01 and 2026-07-31. The s
+ok   HTTP 200 clear        count=0     Elvenbrook Optics 402            last 30 days             a made-up name | No Federal Register document mentions "Elvenbrook Optics 402" between 2026-12-02 and 2027-01-01. The
+ok   HTTP 200 found        count=182   boeing                           LAST 12 MONTHS           odd: lower case name, upper case period | 182 Federal Register document(s) mention "boeing" between 2026-01-01 and 2027-01-01; the newest is "
+ok   HTTP 200 found        count=161   Federal Aviation Administration  2026-01-01 to 2026-03-31 odd: an agency and a date range | 161 Federal Register document(s) mention "Federal Aviation Administration" between 2026-01-01 and 20
+ok   HTTP 200 found        count=20    Tesla                            Q3 2026                  odd: quarter written the other way round | 20 Federal Register document(s) mention "Tesla" between 2026-07-01 and 2026-09-30; the newest is "Se
+ok   HTTP 200 found        count=20    Pfizer                           sometime soon            odd: a period it cannot read, answered for the last 12 months with a note | 20 Federal Register document(s) mention "Pfizer" between 2026-01-01 and 2027-01-01; the newest is "G
+
+20 of 20 right. Named entities answered 0: 0. Slowest reply 1064 ms, 95th percentile 976 ms.
+
+
+##### alibi-tx (test/fresh-tx.ts, 17 s)
+ok   HTTP 200 found        confirmed  26490099   ethereum     a real transaction 1% back | 0x3a33067f63b0e7d17db00cd73b18e91f497adeea1defbcff2f43aeba6c8b31dd is confirmed on ethereum in block 26490099: 0 ETH from 0x0cc733
+ok   HTTP 200 found        confirmed  18730373   ethereum     a real transaction 30% back | 0xac16038b29d68d4775b7e962279a04b182a1a7b525ea8120d1531601fd3c5869 is confirmed on ethereum in block 18730373: 0.05919946423047924
+ok   HTTP 200 found        confirmed  62477477   base         a real transaction 20% back | 0x8c5f016dbbe1c74cc2e80b3cb49728e3a589a5276bb2f99009a6bd5d902f0d4e is confirmed on base in block 62477477: 0 ETH from 0x2b9a94b2ad
+ok   HTTP 200 found        confirmed  430928020  arbitrum     a real transaction 20% back | 0x50641f40568794cb0366e7071215eada023e33285ee1d3f10bc1512c37545b0d is confirmed on arbitrum in block 430928020: 0 ETH from 0x1fe5b
+ok   HTTP 200 found        confirmed  48481645   optimism     a real transaction 70% back | 0x4ce09430ca00daca66223e06cd2c6a20680414a63ba84626283791cc8fa0914f is confirmed on optimism in block 48481645: 0 ETH from 0xd5826b
+ok   HTTP 200 found        confirmed  114206968  bnb          a real transaction 20% back | 0xcbe2eb5df1f80ee3c9d5396ba584c9b0983738e8b5bde2f9294007b87bf1e609 is confirmed on bnb in block 114206968: 0.001099711196853991 BN
+ok   HTTP 200 found        confirmed  99969399   polygon      a real transaction 0.1% back | 0x76603cc32a29d4726dbb66dcd30e055c1d1aa59031455d66cc53e02a62d88df6 is confirmed on polygon in block 99969399: 0 POL from 0x1bc4a35
+ok   HTTP 200 found        confirmed  77315886   base         a real transaction 1% back | 0x16f5fedbdd74134e3c041a88e0705e13b88096bf182c0fa6a6f291b59259faf4 is confirmed on base in block 77315886: 0 ETH from 0xf76a62326d
+ok   HTTP 200 clear        not_found  null       ethereum     a made-up hash | No transaction 0x7888aee91ff709ae84727b124768d7a99fa1bb386b621edafa4c988829315279 exists on ethereum. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       base         a made-up hash | No transaction 0x455a0996d53a0c57d8b8c2f3488363c219f8c4ed7809565459241a203d77dabb exists on base. The same check caught 3 of 3 kno
+ok   HTTP 200 clear        not_found  null       arbitrum     a made-up hash | No transaction 0xee15771f05e80fa02333534ce1d36542023ced9207c4ae5c0a0c28d6f88287eb exists on arbitrum. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       optimism     a made-up hash | No transaction 0x96b181555fce4651fe54f0e087680bca70c3ab73ea8dcb84c67f265f56347e88 exists on optimism. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       bnb          a made-up hash | No transaction 0x489164adc31e61aa3c5e48730ded6940d8caf98d29851f3addcded10e6dd7bef exists on bnb. The same check caught 3 of 3 know
+ok   HTTP 200 clear        not_found  null       ethereum     a made-up hash | No transaction 0x6ea14819ac5481978e5788c6371488e8bb8d52fc74672b062914409ae9a38609 exists on ethereum. The same check caught 3 of 3
+ok   HTTP 200 clear        not_found  null       base         a made-up hash | No transaction 0x897f502268322de6c6d6a6ed89870b780c429b93642f37a82a18a2e7d3b5f593 exists on base. The same check caught 3 of 3 kno
+ok   HTTP 200 clear        not_found  null       bnb          a made-up hash | No transaction 0x9e12c42a22bf5869890823594b5b40935fe726702719083f1f315c3306e4d9ef exists on bnb. The same check caught 3 of 3 know
+ok   HTTP 200 found        reverted   538121370  Arbitrum One odd: upper case hash and a long chain name | 0x99933194f7286bceb5ba0b8e23ca08ed2217f4bc4203ee8973d25652802802ce is in a block but reverted, so it changed nothing on arbitrum i
+ok   HTTP 200 clear        not_found  null       polygon      odd: a made-up hash on polygon, read from a node that keeps history | No transaction 0x77004b36b7052d518a47e77e1007dca3d678e6f743ca70666e8275a904f15fe4 exists on polygon. The same check caught 3 of 3 
+ok   HTTP 200 cannot_clear null       null       solana       odd: a chain this miner does not read | solana is not covered. This miner reads ethereum, base, arbitrum, optimism, polygon, bnb, sepolia, hoodi, base sepolia, arbitrum s
+ok   HTTP 400 undefined    bad_request undefined  ethereum     odd: too short, must answer 400 | 0x1234 is not a transaction hash (64 hex characters, with 0x on EVM chains)
+
+20 of 20 right. Real transactions answered not_found: 0. Slowest reply 2268 ms, 95th percentile 1443 ms.
+
+
+##### alibi-hash (test/fresh-hash.ts, 4 s)
+ok   HTTP 200 found        malicious=true  027cc450ef5f8c5f6533 NotPetya, SHA-256 | 027cc450ef5f8c5f653329641ec1fed91f694e0d229928963b30f6b0d7d3a745 is listed as malware: 93% of the antivirus engines Team Cymru runs flag it, last seen
+ok   HTTP 200 found        malicious=true  71b6a493388e7d0b40c8 NotPetya, MD5 | 71b6a493388e7d0b40c83ce903bc6b04 is listed as malware: 93% of the antivirus engines Team Cymru runs flag it, last seen 2026-11-22.
+ok   HTTP 200 found        malicious=true  64b0b58a2c030c77fdb2 NotPetya variant, SHA-256 | 64b0b58a2c030c77fdb2b537b2fcc4af432bc55ffb36599a31d418c7c69e94b1 is listed as malware: 44% of the antivirus engines Team Cymru runs flag it, last seen
+ok   HTTP 200 found        malicious=true  630325cac09ac3fab908 Bad Rabbit, SHA-256 | 630325cac09ac3fab908f903e3b00d0dadd5fdaa0875ed8496fcbb97a558d0da is listed as malware: 58% of the antivirus engines Team Cymru runs flag it, last seen
+ok   HTTP 200 found        malicious=true  09a46b3e1be080745a6d WannaCry, another sample, SHA-256 | 09a46b3e1be080745a6d8d88d6b5bd351b1c7586ae0dc94d0c238ee36421cafa is listed as malware: 47% of the antivirus engines Team Cymru runs flag it, last seen
+ok   HTTP 200 found        malicious=true  edb1ff2521fb4bf74811 Olympic Destroyer, SHA-256 | edb1ff2521fb4bf748111f92786d260d40407a2e8463dcd24bb09f908ee13eb9 is listed as malware: 93% of the antivirus engines Team Cymru runs flag it, last seen
+ok   HTTP 200 found        malicious=true  34f917aaba5684fbe56d NotPetya, SHA-1 | 34f917aaba5684fbe56d3c57d48ef2a1aa7cf06d is listed as malware: 93% of the antivirus engines Team Cymru runs flag it, last seen 2026-11-22.
+ok   HTTP 200 found        malicious=true  fbbdc39af1139aebba4d Bad Rabbit dropper, MD5 | fbbdc39af1139aebba4da004475e8839 is listed as malware: 58% of the antivirus engines Team Cymru runs flag it, last seen 2024-10-13.
+ok   HTTP 200 clear        malicious=false 34ca1a4ad8a5a1b3a9b4 made up, SHA-256 length | 34ca1a4ad8a5a1b3a9b4c7d8d7f9e8b0a1b2c3d4e5f60718293a4b5c6d7e8f90 is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entr
+ok   HTTP 200 clear        malicious=false d2cc3e7c0b1a4f5e6d7c made up, MD5 length | d2cc3e7c0b1a4f5e6d7c8b9a0f1e2d3c is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entries tested the same way. Not lis
+ok   HTTP 200 clear        malicious=false 3033f6bf60b565aaaf7f random, 32 hex | 3033f6bf60b565aaaf7f5df5d0e4cbd7 is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entries tested the same way. Not lis
+ok   HTTP 200 clear        malicious=false 806242eab80f7d0249f3 random, 40 hex | 806242eab80f7d0249f3c7442d56f3012eca5d41 is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        malicious=false c5c1b38c2e76d4c40f56 random, 64 hex | c5c1b38c2e76d4c40f56ad792f5bfd9da329d311165956a6e299e1cc5f3f2120 is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entr
+ok   HTTP 200 clear        malicious=false 754038a61e96cc7c3b9b random, 32 hex | 754038a61e96cc7c3b9b5c61bf40361f is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entries tested the same way. Not lis
+ok   HTTP 200 clear        malicious=false 2406ea467803e6d8f3ae random, 40 hex | 2406ea467803e6d8f3ae258cdde6ecc35e4846c4 is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entries tested the same way.
+ok   HTTP 200 clear        malicious=false ff50c50541fc2b4d3afb random, 64 hex | ff50c50541fc2b4d3afbe5479a63781a099c40bc42b74428a6ca4e135c56b902 is not in Team Cymru's malware hash registry. The same check caught 3 of 3 known entr
+ok   HTTP 200 found        malicious=true  71B6A493388E7D0B40C8 odd: upper case with spaces around it | 71b6a493388e7d0b40c83ce903bc6b04 is listed as malware: 93% of the antivirus engines Team Cymru runs flag it, last seen 2026-11-22.
+ok   HTTP 200 clear        malicious=false e3b0c44298fc1c149afb odd: the empty file, flagged by some engines | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 is the SHA-256 of an empty file, which is harmless, although 37% of engines in the re
+ok   HTTP 200 clear        malicious=false da39a3ee5e6b4b0d3255 odd: the empty file as SHA-1 | da39a3ee5e6b4b0d3255bfef95601890afd80709 is the SHA-1 of an empty file, which is harmless. The same check caught 3 of 3 known malware hashes.
+ok   HTTP 400 bad_request  malicious=undefined not a hash           odd: makes no sense, must answer 400 | not a hash is not a file hash (MD5, SHA-1 or SHA-256), a domain or an IP address
+
+20 of 20 right. Listed malware called clean: 0. Slowest reply 318 ms, 95th percentile 250 ms.
+
+
+##### alibi-packages (test/fresh-packages.ts, 11 s)
+ok   HTTP 200 found        count=20   Insecure      handlebars@4.0.10                      known advisories | npm handlebars 4.0.10 has 20 known vulnerabilities in OSV, the worst rated critical: GHSA-2cf5-4w76-
+ok   HTTP 200 found        count=3    Insecure      moment@2.18.1                          known advisories | npm moment 2.18.1 has 3 known vulnerabilities in OSV, the worst rated high: GHSA-446m-mv8f-q348, GHS
+ok   HTTP 200 found        count=2    Insecure      underscore@1.12.0                      known advisories | npm underscore 1.12.0 has 2 known vulnerabilities in OSV, the worst rated critical: GHSA-cf4h-3jhx-x
+ok   HTTP 200 found        count=41   Insecure      tar@4.4.1                              known advisories | npm tar 4.4.1 has 41 known vulnerabilities in OSV, the worst rated critical: GHSA-23hp-3jrh-7fpw, GH
+ok   HTTP 200 found        count=4    Insecure      pypi:flask==0.12                       known advisories | PyPI Flask 0.12 has 4 known vulnerabilities in OSV, the worst rated high: GHSA-562c-5r94-xh97, GHSA-
+ok   HTTP 200 found        count=14   Insecure      pypi:cryptography==2.0                 known advisories | PyPI cryptography 2.0 has 14 known vulnerabilities in OSV, the worst rated high: GHSA-3ww4-gg4f-jr7f
+ok   HTTP 200 found        count=5    Insecure      pypi:numpy==1.16.0                     known advisories | PyPI numpy 1.16.0 has 5 known vulnerabilities in OSV, the worst rated critical: GHSA-5545-2q6w-2gh6,
+ok   HTTP 200 found        count=12   Insecure      pypi:werkzeug==0.14                    known advisories | PyPI Werkzeug 0.14 has 12 known vulnerabilities in OSV, the worst rated high: GHSA-29vq-49wr-vm6x, G
+ok   HTTP 200 clear        count=0    Secure        npm:is-even@1.0.0                      no advisory expected | npm is-even 1.0.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries test
+ok   HTTP 200 clear        count=0    Secure        npm:has-flag@4.0.0                     no advisory expected | npm has-flag 4.0.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries tes
+ok   HTTP 200 clear        count=0    Secure        npm:color-name@1.1.4                   no advisory expected | npm color-name 1.1.4 has no known vulnerability in OSV. The same check caught 3 of 3 known entries t
+ok   HTTP 200 clear        count=0    Secure        npm:camelcase@6.3.0                    no advisory expected | npm camelcase 6.3.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries te
+ok   HTTP 200 clear        count=0    Secure        pypi:tomli==2.0.2                      no advisory expected | PyPI tomli 2.0.2 has no known vulnerability in OSV. The same check caught 3 of 3 known entries teste
+ok   HTTP 200 clear        count=0    Secure        pypi:pluggy==1.5.0                     no advisory expected | PyPI pluggy 1.5.0 has no known vulnerability in OSV. The same check caught 3 of 3 known entries test
+ok   HTTP 200 clear        count=0    Secure        pypi:wheel-filename==1.4.1             no advisory expected | PyPI wheel-filename 1.4.1 has no known vulnerability in OSV. The same check caught 3 of 3 known entr
+ok   HTTP 200 clear        count=0    Secure        pypi:typing-extensions==4.12.2         no advisory expected | PyPI typing-extensions 4.12.2 has no known vulnerability in OSV. The same check caught 3 of 3 known 
+ok   HTTP 200 cannot_clear count=null null          lodahs@4.17.15                         odd: a misspelled name, must not be called clean | lodahs is on npm but has no version 4.17.15; the latest is 0.0.1-security. Nothing was reviewed.
+ok   HTTP 200 cannot_clear count=null null          react@99.0.0                           odd: a version never published | react is on npm and PyPI but has no version 99.0.0; the latest is 19.3.1 / 4.3.0. Nothing was review
+ok   HTTP 200 cannot_clear count=null null          https://github.com/expressjs/express   odd: a web address, not a package | This miner reviews published npm and PyPI package versions, such as lodash@4.17.15 or requests==2.19
+ok   HTTP 200 found        count=2    Insecure      pkg:npm/minimist@0.0.8                 odd: a package URL | npm minimist 0.0.8 has 2 known vulnerabilities in OSV, the worst rated critical: GHSA-vh95-rmgr-6w4m
+
+20 of 20 right. Flawed or unknown packages called clean: 0. Slowest reply 1437 ms, 95th percentile 839 ms.
+
+
+##### alibi-uptime (test/fresh-uptime.ts, 27 s)
+ok   HTTP 200 found        up=true  200  https://www.nasa.gov/                      a site that is up | www.nasa.gov is up: it answered HTTP 200 in 25 ms.
+ok   HTTP 200 found        up=true  200  https://www.bbc.com/                       a site that is up | www.bbc.com is up: it answered HTTP 200 in 225 ms.
+ok   HTTP 200 found        up=true  301  https://www.rust-lang.org/                 a site that is up | www.rust-lang.org is up: it answered HTTP 301 in 87 ms.
+ok   HTTP 200 found        up=true  200  https://nodejs.org/en                      a site that is up | nodejs.org is up: it answered HTTP 200 in 88 ms.
+ok   HTTP 200 found        up=true  200  https://www.openstreetmap.org/             a site that is up | www.openstreetmap.org is up: it answered HTTP 200 in 503 ms.
+ok   HTTP 200 found        up=true  200  https://www.who.int/                       a site that is up | www.who.int is up: it answered HTTP 200 in 28 ms.
+ok   HTTP 200 found        up=true  200  https://archive.org/                       a site that is up | archive.org is up: it answered HTTP 200 in 33 ms.
+MISS HTTP 200 cannot_clear up=null  null https://www.gnu.org/                       a site that is up | The source could not answer: www.gnu.org took the connection but sent no HTTP answer (ETIMEDOUT).
+ok   HTTP 200 clear        up=false null https://alibi-fresh-1.invalid/             a name that does not exist | alibi-fresh-1.invalid is down: the name does not exist (ENOTFOUND), twice, half a second apart, while 3 of 3 s
+ok   HTTP 200 clear        up=false null https://no-site-here.example/              a name that does not exist | no-site-here.example is down: the name does not exist (ENOTFOUND), twice, half a second apart, while 3 of 3 si
+ok   HTTP 200 clear        up=false null http://does-not-exist.alibi-fresh.test/    a name that does not exist | does-not-exist.alibi-fresh.test is down: the name does not exist (ENOTFOUND), twice, half a second apart, whil
+ok   HTTP 200 clear        up=false null https://qqq-gone.invalid/status            a name that does not exist | qqq-gone.invalid is down: the name does not exist (ENOTFOUND), twice, half a second apart, while 3 of 3 sites 
+ok   HTTP 200 clear        up=false null https://alibi-z.invalid/                   a name that does not exist | alibi-z.invalid is down: the name does not exist (ENOTFOUND), twice, half a second apart, while 3 of 3 sites t
+ok   HTTP 200 clear        up=false null https://nothing.alibi-fresh.invalid/       a name that does not exist | nothing.alibi-fresh.invalid is down: the name does not exist (ENOTFOUND), twice, half a second apart, while 3 
+MISS HTTP 200 cannot_clear up=null  null https://github.com:81/                     a port nothing listens on | The source could not answer: no answer within 4 seconds.
+MISS HTTP 200 cannot_clear up=null  null http://example.com:9/                      the discard port, closed | The source could not answer: no answer within 4 seconds.
+ok   HTTP 200 found        up=true  200  www.iana.org                               odd: no scheme | www.iana.org is up: it answered HTTP 200 in 32 ms.
+ok   HTTP 200 found        up=true  300  HTTPS://WWW.W3.ORG/STATUS                  odd: upper case, a page that may not exist (any HTTP answer is up) | www.w3.org is up: it answered HTTP 300 in 127 ms.
+ok   HTTP 200 cannot_clear up=null  null http://192.168.1.1/                        odd: a private address, not checked | 192.168.1.1 is a private or reserved address, which this miner does not check from the public internet.
+ok   HTTP 400 bad_request  up=undefined undefined not a host at all                          odd: makes no sense, must answer 400 | not a host at all is not a public host or web address such as example.com or https://example.com/health
+
+17 of 20 right. Up sites called down: 0. Slowest reply 8161 ms, 95th percentile 4086 ms.
+
+
+##### alibi-storm (test/fresh-storm.ts, 30 s)
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       Santa Barbara County, CA   | SEVERE storm risk for Santa Barbara County, California, United States: NWS has 18 storm alert(s) in force in this window: Severe Thunderstorm Warning 
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       San Luis Obispo County, CA | SEVERE storm risk for San Luis Obispo County, California, United States: NWS has 7 storm alert(s) in force in this window: Flood Advisory until 2027-0
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       Kings County, CA           | SEVERE storm risk for Kings County, California, United States: NWS has 2 storm alert(s) in force in this window: Flood Advisory until 2027-01-01T07:45
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       San Diego County, CA       | SEVERE storm risk for San Diego County, California, United States: NWS has 12 storm alert(s) in force in this window: Flood Advisory until 2027-01-01T
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       Hamilton County, FL        | SEVERE storm risk for Hamilton County, Florida, United States: NWS has 3 storm alert(s) in force in this window: Flood Warning until 2027-01-05T00:15:
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       Orange County, CA          | SEVERE storm risk for Orange County, California, United States: NWS has 7 storm alert(s) in force in this window: Flood Advisory until 2027-01-01T08:4
+ok   HTTP 200 found        SEVERE   US county under an NWS storm alert       Los Angeles County, CA     | SEVERE storm risk for Los Angeles County, California, United States: NWS has 13 storm alert(s) in force in this window: Tornado Watch until 2027-01-01
+ok   HTTP 200 found        HIGH     US county under an NWS storm alert       Sonoma County, CA          | HIGH storm risk for Sonoma County, California, United States: NWS has 4 storm alert(s) in force in this window: Flood Advisory until 2027-01-01T14:00:
+ok   HTTP 200 clear        LOW      US city with no storm alert at its point Dallas, TX                 | LOW storm risk for Dallas, Dallas County, Texas, United States: no NWS storm alert is active for zones TXZ119 and TXC113 (3 of 3 zones under current a
+ok   HTTP 200 clear        LOW      US city with no storm alert at its point Omaha, NE                  | LOW storm risk for Omaha, Douglas County, Nebraska, United States: no NWS storm alert is active for zones NEZ052 and NEC055 (3 of 3 zones under curren
+ok   HTTP 200 clear        LOW      US city with no storm alert at its point Albuquerque, NM            | LOW storm risk for Albuquerque, Bernalillo County, New Mexico, United States: no NWS storm alert is active for zones NMZ219 and NMC001 (3 of 3 zones u
+ok   HTTP 200 clear        LOW      US city with no storm alert at its point Minneapolis, MN            | LOW storm risk for Minneapolis, Hennepin County, Minnesota, United States: no NWS storm alert is active for zones MNZ060 and MNC053 (3 of 3 zones unde
+ok   HTTP 200 found        LOW      city outside the US, forecast only       Nairobi                    | LOW storm risk for Nairobi, Kenya from the forecast alone: peak wind 26 km/h (MET gives no gusts here), 5.9 mm of rain in the next 24 hours. No offici
+ok   HTTP 200 found        LOW      city outside the US, forecast only       Madrid, Spain              | LOW storm risk for Madrid, Comunidad de Madrid, España from the forecast alone: peak wind 30 km/h (MET gives no gusts here), 0.0 mm of rain in the nex
+ok   HTTP 200 found        LOW      city outside the US, forecast only       Hanoi                      | LOW storm risk for Thành phố Hà Nội, Việt Nam from the forecast alone: peak wind 14 km/h (MET gives no gusts here), 0.0 mm of rain in the next 24 hour
+ok   HTTP 200 found        LOW      city outside the US, forecast only       Reykjavik                  | LOW storm risk for Reykjavíkurborg, Höfuðborgarsvæðið, Ísland from the forecast alone: peak wind 38 km/h (MET gives no gusts here), 0.0 mm of rain in 
+ok   HTTP 200 clear        LOW      odd: lower case, longest window          dallas, tx                 | LOW storm risk for Dallas, Dallas County, Texas, United States: no NWS storm alert is active for zones TXZ119 and TXC113 (3 of 3 zones under current a
+ok   HTTP 200 found        LOW      odd: spaces around it, 6 hours             tokyo                    | LOW storm risk for 東京都, 日本 from the forecast alone: peak wind 33 km/h (MET gives no gusts here), 0.0 mm of rain in the next 6 hours. No official alert
+ok   HTTP 200 cannot_clear null     odd: a place that does not exist         Zqxvbn Fjordplatz Nowhere  | No place called "Zqxvbn Fjordplatz Nowhere" was found in OpenStreetMap, so no forecast or alert could be read. Try adding the region or country.
+ok   HTTP 400 bad_request  undefined odd: window of 0 hours, must answer 400  Chicago, IL                | window_hours must be 1 to 240
+
+20 of 20 right. Places under an alert graded as quiet: 0. Slowest reply 2088 ms, 95th percentile 2013 ms.
+
+
+##### alibi-transfer (test/fresh-transfer-3.ts, 29 s)
+ok   13419 ms HTTP 200 found        verified=true  succeeded conf=5       fee=0.00013687243698795    USDC on Ethereum, hash alone           | 0x8b52b1ce0fcee10396499599d854d4395ac7c2d0817e4c089bb620f4c2775626 on ethereum (found by asking 24 chains, since none was named): the transaction exists and succeeded. Status: succeeded in block 26,757,681 at 2027-01-01 13:23:11 UTC, 5 confirmations. Sent by 0
+ok     586 ms HTTP 200 found        verified=true  succeeded conf=77      fee=0.000004126632842074   plain question, Base                   | 0x2b269042605619e413c15e0d75c2cb6da78cc275eac6bbbc8fa987c6214a2144 on base: the transaction exists and succeeded. Status: succeeded in block 78,097,290 at 2027-01-01 13:23:53 UTC, 77 confirmations. Sent by 0xc18fb95792fe0619a402ae969be209e694e23a3a to 0x03a520
+ok    1083 ms HTTP 200 found        verified=true  succeeded conf=55      fee=0.00006166784          POST body, Arbitrum                    | 0xfdecd5413c890acaecdb819786b6a34fbbadd345cf9109d66063a392480f5ae3 on arbitrum: the transaction exists and succeeded. Status: succeeded in block 538,660,328 at 2027-01-01 13:23:52 UTC, 55 confirmations. Sent by 0xa17a86388bbce9fd73a67f66d87fb0222a824c3f to 0x2
+ok    1856 ms HTTP 200 found        verified=true  succeeded conf=12      fee=0.000000736083495725   USDC claim on Optimism                 | Verified: 0x7a70f52bb9f8b96b2aef8675ac221e11ce5479bf0188ead220e629b7099580d5 on optimism moved 15.7 USDC from 0x3a6a724595184dda4be69db1ce726f2ac3d66b87 to 0xfd2be386a06dc7046f1bb736b9a667ac2bf544f0. Status: succeeded in block 161,605,526 at 2027-01-01 13:23:4
+ok    1402 ms HTTP 200 found        verified=true  succeeded conf=45      fee=0.00003803502          USDT claim on BNB Chain, sender too    | Verified: 0xfae2caef7dbf540912045790a422152ad363d17c03414e2c1790c1a802365409 on bnb moved 0.031729641043743158 USDT from 0x9cdeed1f1c1a2993a7c2c43a84d23d46f9060d26 to 0xdf2c029a43d2b8640a44ad5451bb8ea9a76b0664. Status: succeeded in block 142,758,904 at 2027-01
+ok     436 ms HTTP 200 found        verified=true  succeeded conf=2       fee=0.00000126             plain question, ETH, no chain          | 0xc2e985d19996086652635b75b3b08a92d73220330a52308d971add5a5054c26c on ethereum (found by asking 24 chains, since none was named): the transaction exists and succeeded. Status: succeeded in block 26,757,684 at 2027-01-01 13:23:47 UTC, 2 confirmations. Sent by 0
+ok    2370 ms HTTP 200 found        verified=true  succeeded conf=1       fee=0.00010925             Bitcoin, hash alone                    | b095d38c07679cb264d5587354af98538e28f6a3b98b7dcae98a6b395d867f89 on bitcoin: the transaction exists and succeeded. Status: succeeded in block 982,620 at 2027-01-01 13:14:35 UTC, 1 confirmation. Fee paid: 0.00010925 BTC. It moved 0.00474798 BTC to bc1q7sg6y4t8g
+ok     385 ms HTTP 200 found        verified=true  succeeded conf=19      fee=0.18911086417664       USDC on Polygon, hash alone            | 0xfebcc412df14424518e3b71c62d3149202a77d44059471596a653cb71325fd04 on polygon: the transaction exists and succeeded. Status: succeeded in block 100,069,525 at 2027-01-01 13:23:49 UTC, 19 confirmations. Sent by 0xb9eac2b0ce7954455ed746df3ce00e2e5d652899 to 0x7c
+ok     618 ms HTTP 200 clear        verified=false null      conf=null    fee=null                   hash nobody made, no chain named       | Not verified: no transaction 0x667486ae2a58ba231dcdad555193a099f61180030b7324547b727eb4cb7e253c was found on any of the 24 chains asked (21 answered). The same check caught 3 of 3 known entries tested the same way.
+ok     406 ms HTTP 200 clear        verified=false null      conf=null    fee=null                   hash nobody made, Ethereum             | Not verified: no transaction 0x23d9ba1ad4b7571bf654d222bd101b1b3d23514bd51d285e4d2b15737722b016 exists on ethereum. The same check caught 3 of 3 known entries tested the same way.
+ok     533 ms HTTP 200 clear        verified=false succeeded conf=6       fee=0.000005508920803698   wrong amount, USDT on Ethereum         | Not verified: 0x454337b3a757e90aa75dca643edddde1d4633826186d5ba590bec783a54bc6f6 on ethereum (found by asking 24 chains, since none was named) does not move 2.00 to 0x71197965f65d8c62c03cef2948971d1e3dd5cb59. What it did move: 0.000001 USDT from 0x07c2eff63651
+ok     885 ms HTTP 200 clear        verified=false succeeded conf=126     fee=0.000004126632842074   wrong recipient on Base                | Not verified: 0x2b269042605619e413c15e0d75c2cb6da78cc275eac6bbbc8fa987c6214a2144 on base does not move a transfer to 0xb22ce56550f981caf506f0cfe432f2386bf086a1. What it did move: 273.325315 USDC from 0x9331f571f79d1e186a095c93756b5680a43932ac to 0xc18fb95792fe
+ok     721 ms HTTP 200 found        verified=false failed    conf=5       fee=0.000028612796109716   a failed transaction, hash alone       | 0xe04299cff3c8aaebb53028864b8431635c40b37741091a69de78617aa1e241dc on ethereum (found by asking 24 chains, since none was named): the transaction exists but failed, so it moved nothing. Status: failed (reverted) in block 26,757,682 at 2027-01-01 13:23:23 UTC, 
+ok     534 ms HTTP 200 clear        verified=false succeeded conf=3       fee=0.00000126             sender and recipient swapped           | Not verified: 0xc2e985d19996086652635b75b3b08a92d73220330a52308d971add5a5054c26c on ethereum does not move 0.00934864 from 0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f to 0xa63c9f6ef5025724f36f85843cd2c739d58b7728. What it did move: 0.00934864 ETH from 0xa63c9f6
+ok     642 ms HTTP 200 clear        verified=false succeeded conf=22      fee=0.18911086417664       wrong token on Polygon                 | Not verified: 0xfebcc412df14424518e3b71c62d3149202a77d44059471596a653cb71325fd04 on polygon does not move 35.79 USDT. What it did move: 35.79 USDC from 0x66dbff2ce099d19b4e8c5dc8b254ec7aeaf5e642 to 0x7c57a44474ddd74c055ae5ad08b3c9d22d64e50e; 35.79 USDC from 0x
+ok    1262 ms HTTP 200 clear        verified=false null      conf=null    fee=null                   real hash, wrong chain named           | Not verified: no transaction 0xfdecd5413c890acaecdb819786b6a34fbbadd345cf9109d66063a392480f5ae3 exists on optimism. The same check caught 3 of 3 known entries tested the same way.
+ok      72 ms HTTP 400 bad_request  verified=undefined undefined conf=undefined fee=undefined              odd: question with no hash, must answer 400 | tx_hash is missing
+ok     374 ms HTTP 200 found        verified=true  succeeded conf=6       fee=0.000005508920803698   odd: no 0x, upper case, alias names    | 0x454337b3a757e90aa75dca643edddde1d4633826186d5ba590bec783a54bc6f6 on ethereum: the transaction exists and succeeded. Status: succeeded in block 26,757,681 at 2027-01-01 13:23:11 UTC, 6 confirmations. Sent by 0xaa021efd64ac733bfea5590ad0cd993c1356f10d to 0x07c
+ok      71 ms HTTP 200 cannot_clear verified=null  undefined conf=undefined fee=undefined              odd: a chain not covered               | solana is not covered. This miner reads ethereum, base, arbitrum, optimism, polygon, bnb, sepolia, hoodi, base sepolia, arbitrum sepolia, optimism sepolia, polygon amoy, bnb testnet, linea sepolia, avalanche fuji, gnosis chiado, avalanche, gnosis, linea, scrol
+ok      72 ms HTTP 400 bad_request  verified=undefined undefined conf=undefined fee=undefined              odd: makes no sense, must answer 400   | not-a-hash is not a transaction hash (64 hex characters, with 0x on EVM chains)
+
+20 of 20 right. False claims confirmed: 0. Slowest reply 13419 ms, 95th percentile 2370 ms.
+
+
+===== SUMMARY 2027-01-01T13:24:22.565Z
+alibi-sanctions: 20 of 20 right. False clears: 0. cannot_clear: 0 of 20. 95th percentile 133 ms.
+alibi-dns: 20 of 20 right. Records missed: 0. cannot_clear: 0 of 20. 95th percentile 252 ms.
+alibi-balance: 20 of 20 right. Wrong zeros: 0. cannot_clear: 1 of 20. 95th percentile 745 ms.
+alibi-tls: 20 of 20 right. Broken certificates called valid: 0. cannot_clear: 1 of 20. 95th percentile 564 ms.
+alibi-papers: 20 of 20 right. Real topics answered as having no papers: 0. cannot_clear: 0 of 20. 95th percentile 3231 ms.
+alibi-cve: 18 of 20 right. Scored CVEs answered as unscored: 0. cannot_clear: 2 of 20. 95th percentile 3882 ms.
+alibi-indicator: 20 of 20 right. Listed indicators called clean: 0. cannot_clear: 2 of 20. 95th percentile 306 ms.
+alibi-url-live: 20 of 20 right. Unsafe or unchecked addresses called safe: 0. cannot_clear: 2 of 20. 95th percentile 1058 ms.
+alibi-registry: 20 of 20 right. Active companies called not active: 0. cannot_clear: 0 of 20. 95th percentile 2477 ms.
+alibi-filings: 20 of 20 right. Named entities answered 0: 0. cannot_clear: 0 of 20. 95th percentile 976 ms.
+alibi-tx: 20 of 20 right. Real transactions answered not_found: 0. cannot_clear: 1 of 20. 95th percentile 1443 ms.
+alibi-hash: 20 of 20 right. Listed malware called clean: 0. cannot_clear: 0 of 20. 95th percentile 250 ms.
+alibi-packages: 20 of 20 right. Flawed or unknown packages called clean: 0. cannot_clear: 3 of 20. 95th percentile 839 ms.
+alibi-uptime: 17 of 20 right. Up sites called down: 0. cannot_clear: 4 of 20. 95th percentile 4086 ms.
+alibi-storm: 20 of 20 right. Places under an alert graded as quiet: 0. cannot_clear: 1 of 20. 95th percentile 2013 ms.
+alibi-transfer: 20 of 20 right. False claims confirmed: 0. cannot_clear: 1 of 20. 95th percentile 2370 ms.
+ALL: 315 of 320 right on 16 miners. Listed or real entries answered as not there: 0. cannot_clear answers: 18.

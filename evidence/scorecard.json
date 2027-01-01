@@ -10,10 +10,10 @@
     },
     {
       "measure": "Listed entries cleared by mistake, all miners",
-      "result": "2 of 320 answers on a live rerun of all 16 approved miners on 1 January (alibi-papers 1, alibi-uptime 1)",
+      "result": "0 of 320 on the live rerun after the fixes on 1 January; 2 of 320 on the rerun before them",
       "target": "0",
-      "pass": false,
-      "proof": "evidence/quality/live-all-2027-01-01.json"
+      "pass": true,
+      "proof": "evidence/quality/live-all-2027-01-01-after-fix.json"
     },
     {
       "measure": "Same test on other live sanctions miners",
@@ -113,7 +113,7 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 3836,
       "proof": "evidence/registrations/alibi-cve-approved.json",
-      "refusals": "3 of 20, live rerun on 1 January"
+      "refusals": "2 of 20, live rerun on 1 January"
     },
     "alibi-indicator": {
       "id": 7803,
@@ -129,7 +129,7 @@
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 1016,
       "proof": "evidence/registrations/alibi-url-live-approved.json",
-      "refusals": "3 of 20, live rerun on 1 January"
+      "refusals": "2 of 20, live rerun on 1 January"
     },
     "alibi-registry": {
       "id": 7847,
@@ -197,7 +197,7 @@
       "p95_ms": 679,
       "proof": "evidence/registrations/alibi-uptime-approved.json",
       "note": "3 of 4 graded questions passed, after its YAML was fixed on 31 December. Fresh run: 19 of 20, no up site called down",
-      "refusals": "2 of 20, live rerun on 1 January"
+      "refusals": "4 of 20, live rerun on 1 January"
     },
     "alibi-vat": {
       "id": 7872,
@@ -251,6 +251,11 @@
     }
   },
   "misses": [
+    "Second live rerun on 1 January, after the fixes below: 315 of 320 right, 0 wrong answers, 5 refusals. Proof: evidence/raw/quality/live-all-2027-01-01-after-fix.txt.",
+    "Fixed: alibi-papers now drops the words a question wraps around its topic (\"what papers exist on\"), so a question finds the same papers as the topic alone.",
+    "Fixed, and it touched every miner: when a lookup failed with an error that had no message, withAlibi read it as \"no error\" and the empty result could become clear. Node gives such an error when every address of a host fails at once. This is how alibi-uptime called www.gnu.org down. Such a failure is now a refusal with its error code, and a test covers it.",
+    "alibi-uptime now calls a site down only when every address fails with a down error, twice, half a second apart; an IPv6 address the host machine has no route to does not count, and a timeout is a refusal. After this, www.gnu.org (slow to connect from the host) and the closed ports github.com:81 and example.com:9 (dropped without an answer) are refused instead of answered. Earlier runs called those two ports down; part of that may have come from the empty-error bug above.",
+    "alibi-cve still refused 2 of 20 on the second rerun: NVD's rate limit left the controls unanswered, so the check would not say \"no score\".",
     "Live rerun on 1 January, 312 of 320 right: each approved miner's last 20-input test was asked again of the hosted service. The inputs were used before, so this checks today's service, not new inputs.",
     "alibi-papers cleared a question written as a sentence, \"what papers exist on long covid fatigue?\", with 0 papers. It passed the same input on its earlier run. Counted as a false clear.",
     "alibi-uptime said www.gnu.org was down while 3 of 3 control sites answered. gnu.org gave no HTTP answer within the time limit at that moment. Counted as a wrong answer.",

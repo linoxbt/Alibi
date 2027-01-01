@@ -1,0 +1,12 @@
+{
+  "id": "quality/live-all-2027-01-01-after-fix",
+  "claim": "Each approved miner's last 20-input test, run again against the hosted service after the papers, uptime and empty-error fixes",
+  "command": "node scripts/live-all.mjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T13:17:13.636Z",
+  "ms": 428932,
+  "commit": "9508f9f98abd74082a6afe95cb29ec3caf5df5fc",
+  "dirty": false,
+  "raw": "evidence/raw/quality/live-all-2027-01-01-after-fix.txt",
+  "sha256": "a01d5781a656d6d819a4a162ac0e28730253a6d81926177bf4e2de137a0b5717"
+}

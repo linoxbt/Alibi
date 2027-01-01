@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Telegraph-16%20of%2022%20approved-6a2cf0" alt="16 of 22 approved on Telegraph" />
-  <img src="https://img.shields.io/badge/tests-137%20passing-0d7a5c" alt="137 tests passing" />
+  <img src="https://img.shields.io/badge/tests-142%20passing-0d7a5c" alt="142 tests passing" />
   <img src="https://img.shields.io/badge/Node-22-c9d1e0" alt="Node 22" />
   <img src="https://img.shields.io/badge/updated-1%20January%202027-c9d1e0" alt="Updated 1 January 2027" />
 </p>
@@ -94,7 +94,7 @@ and approves it only if enough answers are right. Every verdict below is saved w
 | First miner, alibi-sanctions (7579), approved on its third try: 4 of 5 graded answers | [verdict](evidence/registrations/alibi-sanctions-approved.json) |
 | 16 of 22 miners approved by 1 January 2027 | [miner table](#the-checks), [registrations](evidence/registrations/) |
 | 0 of 20 new inputs cleared by mistake on each approved miner (40 for sanctions) | [quality runs](evidence/quality/) |
-| The same 320 inputs asked again of the hosted service on 1 January: 312 right, 2 wrong answers, 18 refusals | [live rerun](evidence/raw/quality/live-all-2027-01-01.txt), [points lost](#points-lost) |
+| The same 320 inputs asked again of the hosted service on 1 January: 312 right and 2 wrong answers, then after fixing both, 315 right, 0 wrong answers, 5 refusals | [first rerun](evidence/raw/quality/live-all-2027-01-01.txt), [after the fixes](evidence/raw/quality/live-all-2027-01-01-after-fix.txt), [points lost](#points-lost) |
 | 4 questions asked through Telegraph MCP on 31 December and 1 January, paid from the account with the balance before and after | [mcp/03](evidence/raw/mcp/03.txt), [mcp/04](evidence/raw/mcp/04.txt) |
 | 16 hackathon entries filed, each signed by the wallet that registered the miner, 16 of 16 accepted | [receipts](evidence/submission/receipts/) |
 
@@ -143,7 +143,7 @@ git clone https://github.com/linoxbt/Alibi && cd Alibi
 npm ci
 npm run lists      # downloads the four sanctions lists into data/
 npm start          # serves every check and the page on http://localhost:8787
-npm test           # 137 tests
+npm test           # 142 tests
 ```
 
 ## How it works
@@ -224,7 +224,7 @@ Each rule is enforced in code and attacked by a named test.
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
 | Miners past the network's entry test | 16 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
-| Listed entries cleared by mistake, all miners | 2 of 320 answers on a live rerun of all 16 approved miners on 1 January (alibi-papers 1, alibi-uptime 1) | 0 | FAIL | [proof](evidence/quality/live-all-2027-01-01.json) |
+| Listed entries cleared by mistake, all miners | 0 of 320 on the live rerun after the fixes on 1 January; 2 of 320 on the rerun before them | 0 | pass | [proof](evidence/quality/live-all-2027-01-01-after-fix.json) |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
 | Ordinary companies refused by mistake | 0 of 7,940 | under 0.5% | pass | [proof](evidence/quality/sanctions.json) |
@@ -237,9 +237,9 @@ Each rule is enforced in code and attacked by a named test.
 
 | Miner | Intent | Id | Entry test | False clears | Refusals | p95 ms | Proof |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Alibi CVE Score | `CVE_LOOKUP_CVSS` | 7806 | approved | 0 of 20 new inputs | 3 of 20, live rerun on 1 January | 3836 | [proof](evidence/registrations/alibi-cve-approved.json) |
+| Alibi CVE Score | `CVE_LOOKUP_CVSS` | 7806 | approved | 0 of 20 new inputs | 2 of 20, live rerun on 1 January | 3836 | [proof](evidence/registrations/alibi-cve-approved.json) |
 | Alibi TLS Certificate | `SSL_VERIFICATION_CERT` | 7802 | approved | 0 of 20 new inputs | 1 of 20, live rerun on 1 January | 615 | [proof](evidence/registrations/alibi-tls-approved.json) |
-| Alibi Live URL Check | `URL_SCAN_VERDICT` | 7804 | approved | 0 of 20 new inputs | 3 of 20, live rerun on 1 January | 1016 | [proof](evidence/registrations/alibi-url-live-approved.json) |
+| Alibi Live URL Check | `URL_SCAN_VERDICT` | 7804 | approved | 0 of 20 new inputs | 2 of 20, live rerun on 1 January | 1016 | [proof](evidence/registrations/alibi-url-live-approved.json) |
 | Alibi Threat Indicator | `THREAT_INTELLIGENCE_INDICATOR` | 7803 | approved | 0 of 20 new inputs | 2 of 20, live rerun on 1 January | 229 | [proof](evidence/registrations/alibi-indicator-approved.json) |
 | Alibi DNS Record | `DNS_RECORD_LOOKUP_GENERAL` | 7807 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 750 | [proof](evidence/registrations/alibi-dns-approved.json) |
 | Alibi Sanctions Screen | `SANCTIONS_SCREENING_MATCH_GENERAL` | 7579 | approved | 0 of 40 new inputs | 0 of 20, live rerun on 1 January | 153 | [proof](evidence/registrations/alibi-sanctions-approved.json) |
@@ -251,7 +251,7 @@ Each rule is enforced in code and attacked by a named test.
 | Alibi Vulnerability Triage | `VULNERABILITY_TRIAGE_GENERAL` | 7895 | registered, not tested yet | 0 of 20 new inputs | not measured | 818 | [proof](evidence/quality/triage-fresh-live-2.json) |
 | Alibi Blocklist Count | `URL_SAFE_GENERAL` | 7846 | rejected | 0 of 20 new inputs | not measured | 2580 | [proof](evidence/registrations/alibi-blocklists-rejection-3.json) |
 | Alibi File Hash | `MALWARE_DETECTION_HASH` | 7845 | approved | 0 of 20 new inputs | 0 of 20, live rerun on 1 January | 221 | [proof](evidence/registrations/alibi-hash-approved.json) |
-| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | approved | 0 of 20 new inputs | 2 of 20, live rerun on 1 January | 679 | [proof](evidence/registrations/alibi-uptime-approved.json) |
+| Alibi Uptime Check | `SERVER_UPTIME_MONITOR_GENERAL` | 7848 | approved | 0 of 20 new inputs | 4 of 20, live rerun on 1 January | 679 | [proof](evidence/registrations/alibi-uptime-approved.json) |
 | Alibi Transaction Risk | `TRANSACTION_RISK_GENERAL` | 7873 | rejected | 0 of 20 new inputs graded LOW when risky; 19 of 20 right | not measured | 234 | [proof](evidence/registrations/alibi-txrisk-rejection-2.json) |
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | active and routable, not graded (inconclusive) | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
@@ -289,6 +289,11 @@ What each one answers and where it reads from:
 
 ## Points lost
 
+- Second live rerun on 1 January, after the fixes below: 315 of 320 right, 0 wrong answers, 5 refusals. Proof: evidence/raw/quality/live-all-2027-01-01-after-fix.txt.
+- Fixed: alibi-papers now drops the words a question wraps around its topic ("what papers exist on"), so a question finds the same papers as the topic alone.
+- Fixed, and it touched every miner: when a lookup failed with an error that had no message, withAlibi read it as "no error" and the empty result could become clear. Node gives such an error when every address of a host fails at once. This is how alibi-uptime called www.gnu.org down. Such a failure is now a refusal with its error code, and a test covers it.
+- alibi-uptime now calls a site down only when every address fails with a down error, twice, half a second apart; an IPv6 address the host machine has no route to does not count, and a timeout is a refusal. After this, www.gnu.org (slow to connect from the host) and the closed ports github.com:81 and example.com:9 (dropped without an answer) are refused instead of answered. Earlier runs called those two ports down; part of that may have come from the empty-error bug above.
+- alibi-cve still refused 2 of 20 on the second rerun: NVD's rate limit left the controls unanswered, so the check would not say "no score".
 - Live rerun on 1 January, 312 of 320 right: each approved miner's last 20-input test was asked again of the hosted service. The inputs were used before, so this checks today's service, not new inputs.
 - alibi-papers cleared a question written as a sentence, "what papers exist on long covid fatigue?", with 0 papers. It passed the same input on its earlier run. Counted as a false clear.
 - alibi-uptime said www.gnu.org was down while 3 of 3 control sites answered. gnu.org gave no HTTP answer within the time limit at that moment. Counted as a wrong answer.
@@ -363,7 +368,7 @@ docs/                 build spec, page notes, demo notes
 
 ### Quality
 
-- **Tests:** `npm test` runs 137 tests. `npm run types` type-checks the code with strict TypeScript.
+- **Tests:** `npm test` runs 142 tests. `npm run types` type-checks the code with strict TypeScript.
 - **Evidence:** `npm run evidence` fails if a raw proof changed after it was recorded, if a result has no proof, or
   if anything looks like a secret.
 - **Words:** `npm run words` fails on any entry in `banned-words.json` in the README, docs, YAML, page or

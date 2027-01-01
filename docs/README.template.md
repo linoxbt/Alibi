@@ -94,7 +94,7 @@ and approves it only if enough answers are right. Every verdict below is saved w
 | First miner, alibi-sanctions (7579), approved on its third try: 4 of 5 graded answers | [verdict](evidence/registrations/alibi-sanctions-approved.json) |
 | {{LIVE}} of {{TOTAL}} miners approved by 1 January 2027 | [miner table](#the-checks), [registrations](evidence/registrations/) |
 | 0 of 20 new inputs cleared by mistake on each approved miner (40 for sanctions) | [quality runs](evidence/quality/) |
-| The same 320 inputs asked again of the hosted service on 1 January: 312 right, 2 wrong answers, 18 refusals | [live rerun](evidence/raw/quality/live-all-2027-01-01.txt), [points lost](#points-lost) |
+| The same 320 inputs asked again of the hosted service on 1 January: 312 right and 2 wrong answers, then after fixing both, 315 right, 0 wrong answers, 5 refusals | [first rerun](evidence/raw/quality/live-all-2027-01-01.txt), [after the fixes](evidence/raw/quality/live-all-2027-01-01-after-fix.txt), [points lost](#points-lost) |
 | 4 questions asked through Telegraph MCP on 31 December and 1 January, paid from the account with the balance before and after | [mcp/03](evidence/raw/mcp/03.txt), [mcp/04](evidence/raw/mcp/04.txt) |
 | {{LIVE}} hackathon entries filed, each signed by the wallet that registered the miner, {{LIVE}} of {{LIVE}} accepted | [receipts](evidence/submission/receipts/) |
 
