@@ -38,4 +38,4 @@ Neither route changes how any check answers. The code is in `src/console.ts`.
 ## Proof
 
 - `test/console.test.ts`: the page is served as HTML, `/catalog` lists all 22 checks without plants, duds or traps, and an unreachable network is reported as unreachable.
-- `test/run-console.cjs` opens the page in a browser and runs every check with its example: `evidence/quality/console-local-2.json` and `evidence/quality/console-live.json`.
+- `test/run-console.cjs` opens the page in a browser and runs every check with its example: `evidence/quality/console-local-2.json` and `evidence/quality/console-live.json`, and after the case-record layout, `evidence/quality/console-live-2.json`.

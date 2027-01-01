@@ -1,0 +1,12 @@
+{
+  "id": "quality/console-live-2",
+  "claim": "The case-record console page on the hosted service: every check run in a browser with its example shows an answer and its proof",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app node test/run-console.cjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T07:24:02.186Z",
+  "ms": 28774,
+  "commit": "e947af263f212ea2300eb462d956f74fabae541e",
+  "dirty": false,
+  "raw": "evidence/raw/quality/console-live-2.txt",
+  "sha256": "07a5f894094c413bc77f92c0fd66e1156d0c301afa08958b54687fddac7c0352"
+}
