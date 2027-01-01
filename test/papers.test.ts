@@ -20,3 +20,8 @@ test("both sources failing gives cannot_clear", async () => expect((await withAl
 test("the closest title comes first", async () => {
   const idx = crossref(() => ["Multiple butterflies recognition based on deep residual learning and image analysis", "Deep Residual Learning for Image Recognition", ...[...real].slice(0, 0)]);
   const c = papersCheck(idx, NOGAP); const h = await c.lookup("Deep Residual Learning for Image Recognition"); expect(h[0].papers[0].title).toBe("Deep Residual Learning for Image Recognition"); });
+
+test("a topic asked as a question keeps only the topic's words", () => {
+  expect(keyWords("what papers exist on long covid fatigue?")).toEqual(keyWords("long covid fatigue"));
+  expect(keyWords("Are there any published articles regarding microplastics in rivers?")).toEqual(keyWords("microplastics in rivers"));
+});
