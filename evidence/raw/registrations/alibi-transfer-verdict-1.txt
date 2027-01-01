@@ -1,0 +1,1 @@
+{"registration_id":7888,"slug":"alibi-transfer","activation_status":"pending","mode":"enforce","intents":[{"intent_id":"CRYPTO_TRANSFER_VERIFY_GENERAL","state":"approved","basis":"graded","asked":4,"answered":4,"graded":3,"passed":2,"reason":"passed 2 of 3 graded questions; needed 2","decided_at":"2027-01-01T07:14:56Z","attempts":1,"routable":false}]}

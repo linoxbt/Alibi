@@ -1,12 +1,12 @@
 # Alibi
 
-**Every "clear" needs an alibi.** 15 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 31 December 2026.
+**Every "clear" needs an alibi.** 15 of 22 checks live on Telegraph. 3 of 9 targets met. Updated 1 January 2027.
 
 ## Score
 
 | Measure | Result | Target | Pass | Proof |
 | --- | --- | --- | --- | --- |
-| Miners past the network's entry test | 15 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
+| Miners past the network's entry test | 16 of 22 | 18 or more | FAIL | [proof](evidence/registrations/) |
 | Listed entries cleared by mistake, all miners | not measured | 0 | - | - |
 | Same test on other live sanctions miners | not measured | reported, not scored | - | - |
 | Broken matcher refused to clear | 4 of 4 runs | every run | pass | [proof](evidence/quality/sanctions.json) |
@@ -39,7 +39,7 @@
 | Alibi VAT Check | `VENDOR_VERIFY_GENERAL` | 7872 | active and routable, not graded (inconclusive) | 0 of 20 new inputs | not measured | 2626 | [proof](evidence/quality/vat-fresh-live-2.json) |
 | Alibi Mail Security | `EMAIL_SECURITY_GENERAL` | 7850 | rejected | 0 of 20 new inputs | not measured | 277 | [proof](evidence/registrations/alibi-mail-rejection-2.json) |
 | Alibi IP Reputation | `THREAT_IP_REPUTATION_GENERAL` | 7890 | rejected three times, stopped | 0 of 20 new inputs | not measured | 181 | [proof](evidence/quality/ip-fresh-6-live.json) |
-| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | update sent, waiting for the network (third try) | 0 of 20 new inputs | not measured | 2448 | [proof](evidence/quality/transfer-fresh-5-live.json) |
+| Alibi Transfer Proof | `CRYPTO_TRANSFER_VERIFY_GENERAL` | 7888 | approved on the third try (2 of 3 graded), activation pending | 0 of 20 new inputs | not measured | 2448 | [proof](evidence/quality/transfer-fresh-5-live.json) |
 | Alibi Package Review | `SECURITY_REVIEW_GENERAL` | 7851 | approved | 0 of 20 new inputs | not measured | 837 | [proof](evidence/registrations/alibi-packages-approved.json) |
 | Alibi Storm Alert | `STORM_ALERT_GENERAL` | 7874 | approved | 0 of 20 new inputs | not measured | 2266 | [proof](evidence/registrations/alibi-storm-approved.json) |
 

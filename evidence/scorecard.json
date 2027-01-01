@@ -1,9 +1,9 @@
 {
-  "updated": "31 December 2026",
+  "updated": "1 January 2027",
   "rows": [
     {
       "measure": "Miners past the network's entry test",
-      "result": "15 of 22",
+      "result": "16 of 22",
       "target": "18 or more",
       "pass": false,
       "proof": "evidence/registrations/"
@@ -212,11 +212,11 @@
     },
     "alibi-transfer": {
       "id": 7888,
-      "state": "update sent, waiting for the network (third try)",
+      "state": "approved on the third try (2 of 3 graded), activation pending",
       "false_clears": "0 of 20 new inputs",
       "p95_ms": 2448,
       "proof": "evidence/quality/transfer-fresh-5-live.json",
-      "note": "rejected twice (0 of 4 each). Tried a third time on 31 December at the owner's request: each answer now gives status, confirmations, sender and recipient, the fee paid and the base fee burned, the four things the intent describes. Hosted run: 20 of 20, slowest 2.5 s. Update: evidence/registrations/alibi-transfer-update-4.json"
+      "note": "rejected twice (0 of 4 each). Tried a third time on 31 December at the owner's request: each answer now gives status, confirmations, sender and recipient, the fee paid and the base fee burned, the four things the intent describes. Hosted run: 20 of 20, slowest 2.5 s. Update: evidence/registrations/alibi-transfer-update-4.json. Verdict on 1 January, 07:14 UTC: passed 2 of 3 graded questions, needed 2: evidence/registrations/alibi-transfer-verdict-1.json"
     },
     "alibi-ip": {
       "id": 7890,
