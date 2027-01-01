@@ -1,0 +1,12 @@
+{
+  "id": "quality/console-live",
+  "claim": "The console page on the hosted service runs every check with its example inputs",
+  "command": "env BASE=https://alibi-sanctions-production.up.railway.app node test/run-console.cjs",
+  "exit_code": 0,
+  "ran_at": "2027-01-01T06:47:58.184Z",
+  "ms": 24626,
+  "commit": "e05b8aabd2417d05de48352140a795cba42a1d29",
+  "dirty": false,
+  "raw": "evidence/raw/quality/console-live.txt",
+  "sha256": "be8ec0157bc9e9161da92f6249692551e7533c9a75bdbc5717b7fa39321490d7"
+}
